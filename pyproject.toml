@@ -24,6 +24,8 @@ dependencies = [
 indra = ["indra-ocr==1.1.2", "onnxruntime==1.32.0", "opencv-python-headless==5.1.0.95"]
 # the line reader (CPU)
 lines = ["paddlepaddle==3.3.1"]
+# the page reader (one GPU; tested on an NVIDIA L4)
+page_reader = ["vllm==0.33.0"]
 
 [project.scripts]
 gz = "mkgazette.cli:main"
