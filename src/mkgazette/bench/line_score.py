@@ -9,7 +9,8 @@ What it measures (both sides in the comparison form compare.fold; case counts)
                letter runs holding one;  rare_false_per_1000_chars  such letters in the reading that are not in the truth
   line_exact   lines read exactly
 A line with no reading counts as read empty (every character wrong) and is counted as missing. Lines without a decided truth,
-[NO TEXT] lines, lines holding ⍰ and the blind controls are left out; so are lines holding a held-out token.
+[NO TEXT] lines, lines holding ⍰ and the blind controls are left out. Lines holding a held-out token are counted (the headline) and,
+apart, left out (truth_lines' held_out).
 
 Intervals: 95% bootstrap over pages (whole pages drawn together: the lines of one page are not independent), 2,000 draws, seed fixed.
 
@@ -153,11 +154,12 @@ def by_half_stratum(r):
 
 
 # ---------------------------------------------------------------------------------------------------- output
-CSV_COLUMNS = (["reader", "group", "lines", "pages"] + [f"{m}_{x}" for m in RATES for x in ("v", "lo", "hi", "k", "n")])
+HELD = ("counted", "left out")      # lines holding a held-out token counted against the readers (the headline), or left out
+CSV_COLUMNS = (["held_out_tokens", "reader", "group", "lines", "pages"] + [f"{m}_{x}" for m in RATES for x in ("v", "lo", "hi", "k", "n")])
 
 
-def flat(reader, group, v):
-    out = {"reader": reader, "group": group, "lines": v.get("lines"), "pages": v.get("clusters")}
+def flat(reader, group, v, held="counted"):
+    out = {"held_out_tokens": held, "reader": reader, "group": group, "lines": v.get("lines"), "pages": v.get("clusters")}
     for m in RATES:
         x = v.get(m) or {}
         for f in ("v", "lo", "hi", "k", "n"):
@@ -165,43 +167,54 @@ def flat(reader, group, v):
     return out
 
 
-def table(res, names=None):
-    """{reader: score()} -> a Markdown table, one row per reader and group"""
-    def f(x):
-        return "-" if not x or x.get("v") is None else f"{100 * x['v']:.2f} ({100 * x['lo']:.2f}-{100 * x['hi']:.2f})"
-    out = ["| reader | group | lines | CER % | WER % | digit-run % | ѓќѕџљњ-word % (n) | ѓќѕџљњ letters % (n) | exact lines % |",
-           "|---|---|---|---|---|---|---|---|---|"]
+def table(res, names=None, alt=None):
+    """{reader: score()} -> a Markdown table, one row per reader and group; `alt`: the same with the held-out lines left out"""
+    def f(x, ci=True):
+        if not x or x.get("v") is None:
+            return "-"
+        return f"{100 * x['v']:.2f}" + (f" ({100 * x['lo']:.2f}-{100 * x['hi']:.2f})" if ci else "")
+    out = ["| reader | group | lines | CER % | CER %, held out | WER % | WER %, held out | digit-run % | ѓќѕџљњ-word % (n) | ѓќѕџљњ letters % (n) | "
+           "exact lines % |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for name in names or sorted(res):
         s = res[name]
+        h = (alt or {}).get(name) or {"by": {}, "all": {}}
         for k, v in list(s["by"].items()) + [("all", s["all"])]:
             if not v.get("lines"):
                 continue
+            w = h["all"] if k == "all" else h["by"].get(k, {})
             rr, rt = v.get("rare") or {}, v.get("rare_token") or {}
-            out.append(f"| {name} | {k} | {v['lines']} | {f(v.get('cer'))} | {f(v.get('wer'))} | {f(v.get('digit'))} | {f(rt)} ({rt.get('n', 0)}) | "
-                       f"{f(rr)} ({rr.get('n', 0)}) | {'-' if not v.get('line_exact') else format(100 * v['line_exact']['v'], '.1f')} |")
+            out.append(f"| {name} | {k} | {v['lines']} | {f(v.get('cer'))} | {f(w.get('cer'), False)} | {f(v.get('wer'))} | {f(w.get('wer'), False)} | "
+                       f"{f(v.get('digit'))} | {f(rt)} ({rt.get('n', 0)}) | {f(rr)} ({rr.get('n', 0)}) | "
+                       f"{'-' if not v.get('line_exact') else format(100 * v['line_exact']['v'], '.1f')} |")
     return "\n".join(out) + "\n"
 
 
 def run(truth_dir, bench_dir, out_dir):
-    """every reader of <bench>/readings/lines/ on the truth crops -> line_readers.csv, line_readers.md; returns {reader: by era}"""
+    """every reader of <bench>/readings/lines/ on the truth crops -> line_readers.csv (held-out lines counted and left out),
+    line_readers.md; returns {counted, left out: {reader: by era}}"""
     from pathlib import Path
     from . import load_held_out, load_truth, read_jsonl, write_csv
     truth_dir, out_dir = Path(truth_dir), Path(out_dir)
     truth = load_truth(truth_dir / "lines.jsonl")
-    rows, left = truth_lines(truth, load_held_out(truth_dir / "held_out_tokens.jsonl"))
-    by_era, by_str, flats = {}, {}, []
+    sets = {"counted": truth_lines(truth), "left out": truth_lines(truth, load_held_out(truth_dir / "held_out_tokens.jsonl"))}
+    by_era, by_str, flats = {h: {} for h in HELD}, {h: {} for h in HELD}, []
     for f in sorted((Path(bench_dir) / "readings" / "lines").glob("*.jsonl")):
         reads = {r["id"]: r["text"] for r in read_jsonl(f)}
-        by_era[f.stem], by_str[f.stem] = score(rows, reads, by_half_era), score(rows, reads, by_half_stratum)
-        flats += [flat(f.stem, g, v) for g, v in list(by_era[f.stem]["by"].items()) + [("all", by_era[f.stem]["all"])]]
-        flats += [flat(f.stem, g, v) for g, v in by_str[f.stem]["by"].items()]
+        for h in HELD:
+            rows = sets[h][0]
+            e, s_ = by_era[h][f.stem], by_str[h][f.stem] = score(rows, reads, by_half_era), score(rows, reads, by_half_stratum)
+            flats += [flat(f.stem, g, v, h) for g, v in list(e["by"].items()) + [("all", e["all"])]]
+            flats += [flat(f.stem, g, v, h) for g, v in s_["by"].items()]
     write_csv(out_dir / "line_readers.csv", flats, CSV_COLUMNS)
     drawn = collections.Counter((r["stratum"], r.get("gold") is None) for r in truth.values() if r.get("set") != "control")
     und = {s: drawn[s, True] / (drawn[s, True] + drawn[s, False]) for s in sorted({s for s, _ in drawn})}
+    rows, left = sets["counted"]
     (out_dir / "line_readers.md").write_text(
-        f"# Line readers on the truth crops\n\nTruth lines scored: {len(rows)}; left out: {left}. Share of the drawn lines left undecided, "
-        "by stratum: " + ", ".join(f"{s} {100 * v:.1f}%" for s, v in und.items()) + ".\n\n## By half and era\n\n" + table(by_era) +
-        "\n## By half and stratum\n\n" + table(by_str), encoding="utf-8")
+        f"# Line readers on the truth crops\n\nTruth lines scored: {len(rows)}; left out: {left}. {len(sets['left out'][0])} when the lines "
+        "holding a held-out token are left out (the `held out` columns; the headline counts them against the readers). Share of the "
+        "drawn lines left undecided, by stratum: " + ", ".join(f"{s} {100 * v:.1f}%" for s, v in und.items()) +
+        ".\n\n## By half and era\n\n" + table(by_era["counted"], alt=by_era["left out"]) +
+        "\n## By half and stratum\n\n" + table(by_str["counted"], alt=by_str["left out"]), encoding="utf-8")
     return by_era
 
 

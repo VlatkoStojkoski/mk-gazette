@@ -34,10 +34,13 @@ def test_cut(tmp_path):
     f.write_text("issue,part,first_page,last_page\nrm-1999-001,main,1,30\nrm-1999-001,ads,31,40\n", encoding="utf-8")
     inside, before = P.advertisement_pages(f)
     assert ("rm-1999-001", 31) in inside and ("rm-1999-001", 30) in before and ("rm-1999-001", 29) not in inside | before
-    pages = [{"issue": "rm-1999-001", "page": p} for p in (5, 30, 33)]
-    kept, dropped = P.cut(pages, inside, before)
+    pages = [{"pid": f"x-{p:04d}", "issue": "rm-1999-001", "page": p} for p in (5, 6, 30, 33)]
+    ex = tmp_path / "exclude.txt"
+    ex.write_text("x-0006  # a reason\n\n", encoding="utf-8")
+    assert P.excluded_pages(ex) == {"x-0006": "a reason"}
+    kept, dropped = P.cut(pages, inside, before, P.excluded_pages(ex))
     assert [p["page"] for p in kept] == [5]
-    assert dropped == {"advertisements part": 1, "page before the advertisements part": 1}
+    assert dropped == {"advertisements part": 1, "page before the advertisements part": 1, "excluded by name": 1}
 
 
 def test_summary():

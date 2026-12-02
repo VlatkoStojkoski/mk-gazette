@@ -1,13 +1,15 @@
 """Benchmarks: how well each reader reads the Gazette, measured against the truth set.
 
 The truth set
-  5,006 printed lines drawn at random from the scanned pages (none from the advertisements part of an issue), each cut out of its
-  page as an image (a crop) and typed by two vision models that never saw each other's answer, a third deciding where they differ.
+  5,001 printed lines drawn at random from the scanned pages (none from the advertisements part of an issue, none from the pages
+  of exclude_pages.txt), each cut out of its page as an image (a crop) and typed by two vision models that never saw each other's
+  answer, a third deciding where they differ.
   A line's truth (`gold`) is the text two keyers typed alike in the comparison form (compare.fold); lines no two keyers agree on are
   `undecided` and left out of every score. Files (one row per line, JSON Lines):
     lines.jsonl          id, issue, sha256, page, pid, set, stratum, half, held_out, box, box_dpi, line_key, crop, gold, decided_by,
                          unreadable, no_text, keyers {k1, k2, k3}, layer_text (blind controls only: the PDF's own text of that line)
-    held_out_tokens.jsonl   id, token, gold: words whose truth an audit doubted; every token-level score leaves them out
+    held_out_tokens.jsonl   id, token, gold: words several readers agree on against the truth, under audit; every table gives each
+                         figure with them counted as reader errors (the headline) and left out
     crops/<id>.png       the line images the keyers saw
   `set` says how a line was drawn: `random` (one line from a random page), `hard` (a line two Tesseract models disagree on, or of
   lowest confidence), `page` (every line of a whole page) and `control` (a line of a born-digital page whose text is known exactly,

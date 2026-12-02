@@ -19,7 +19,8 @@ The token table
        several truth tokens, one reading token each gets the joined token with a mark of its place (JOIN): never equal to the truth
        a truth token tied to nothing           MISSING for that reader (also every token of a line the reader does not have)
   4. A DIGIT token holds a digit; a SPECIAL token one of ѓ ќ ѕ џ љ њ (either case).
-  Tokens of held_out_tokens.jsonl (truth an audit doubted) are left out of the table.
+  Tokens of held_out_tokens.jsonl (truth an audit doubted) can be left out of the table (token_table's held_out); run() reports
+  every panel both ways, counting them against the readers as the headline.
 
 A panel, on the pages every member has an answer for (a line a member dropped counts as missing tokens):
   cov    coverage: truth tokens on which every member gives the same token / truth tokens
@@ -454,15 +455,16 @@ def tier(m, folded=False):
 
 
 # ---------------------------------------------------------------------------------------------------- output
-PANEL_COLUMNS = ["panel", "size", "how", "group", "half", "pages", "pages_whole", "tokens", "coverage", "coverage_lo", "coverage_hi",
-                 "agreed", "agreed_wrong", "error", "error_lo", "error_hi", "error_upper", "error_folded", "wrong_truth_given_by_none",
-                 "digit_tokens", "digit_coverage", "digit_agreed", "digit_wrong", "digit_error", "digit_error_lo", "digit_error_hi",
-                 "digit_error_upper", "special_error", "tier", "tier_folded"]
+HELD = ("counted", "left out")      # the held-out tokens counted against the readers (the headline), or left out
+PANEL_COLUMNS = ["held_out_tokens", "panel", "size", "how", "group", "half", "pages", "pages_whole", "tokens", "coverage", "coverage_lo",
+                 "coverage_hi", "agreed", "agreed_wrong", "error", "error_lo", "error_hi", "error_upper", "error_folded",
+                 "wrong_truth_given_by_none", "digit_tokens", "digit_coverage", "digit_agreed", "digit_wrong", "digit_error", "digit_error_lo",
+                 "digit_error_hi", "digit_error_upper", "special_error", "tier", "tier_folded"]
 
 
-def flat(r):
+def flat(r, held="counted"):
     m = r["m"]
-    return {"panel": " + ".join(r["panel"]), "size": r["size"], "how": r["how"], "group": r["group"], "half": r["half"],
+    return {"held_out_tokens": held, "panel": " + ".join(r["panel"]), "size": r["size"], "how": r["how"], "group": r["group"], "half": r["half"],
             "pages": r["pages"], "pages_whole": r["pages_whole"], "tokens": m["cov"][4], "coverage": m["cov"][0], "coverage_lo": m["cov"][1],
             "coverage_hi": m["cov"][2], "agreed": m["err"][4], "agreed_wrong": m["err"][3], "error": m["err"][0], "error_lo": m["err"][1],
             "error_hi": m["err"][2], "error_upper": upper(m["err"]), "error_folded": m["err_x"][0], "wrong_truth_given_by_none": m["wng"][3],
@@ -489,16 +491,18 @@ def cell(x, d=2, counts=False, up=False):
     return s
 
 
-PANEL_HEAD = ("| panel | how | pages (whole) | truth tokens | coverage | error of agreement | error, look-alikes folded | wrong with a truth "
-              "token no reader gives | digits: coverage | digits: error | tier (folded) |\n|---|---|---|---|---|---|---|---|---|---|---|")
+PANEL_HEAD = ("| panel | how | pages (whole) | truth tokens | coverage | error of agreement | error, held out | error, look-alikes folded | "
+              "wrong with a truth token no reader gives | digits: coverage | digits: error | digits: error, held out | tier (held out) |\n"
+              "|---|---|---|---|---|---|---|---|---|---|---|---|---|")
 
 
-def panel_line(r, half=False):
-    m = r["m"]
+def panel_line(r, half=False, alt=None):
+    """a panel row (held-out tokens counted) as a table line; `alt`: the same panel with them left out"""
+    m, h = r["m"], (alt or {}).get("m") or {}
     name = " + ".join(r["panel"]) + (f" [{r['half']}]" if half else "")
-    return (f"| {name} | {r['how']} | {r['pages']} "
-            f"({r['pages_whole']}) | {m['cov'][4]} | {cell(m['cov'])} | {cell(m['err'], 3, True, True)} | {cell(m['err_x'], 3, False, True)} | "
-            f"{m['wng'][3]} | {cell(m['dcov'])} | {cell(m['derr'], 3, True, True)} | {tier(m)} ({tier(m, True)}) |")
+    return (f"| {name} | {r['how']} | {r['pages']} ({r['pages_whole']}) | {m['cov'][4]} | {cell(m['cov'])} | {cell(m['err'], 3, True, True)} | "
+            f"{cell(h.get('err'), 3, True, True)} | {cell(m['err_x'], 3, False, True)} | {m['wng'][3]} | {cell(m['dcov'])} | "
+            f"{cell(m['derr'], 3, True, True)} | {cell(h.get('derr'), 3, True, True)} | {tier(m)} ({tier(h) if h else '-'}) |")
 
 
 def named_panels(readers):
@@ -511,9 +515,8 @@ def named_panels(readers):
 
 
 def run(truth_dir, bench_dir, out_dir, jobs=1):
-    """every whole-page reader of <bench>/readings/ (a page read in halves left out) -> panel_readers_alone.csv, panels.csv,
-    panels.md (the named panels per era group, both halves; and the recorded panels with the held-out tokens put back). Returns
-    the token table."""
+    """every whole-page reader of <bench>/readings/ (a page read in halves left out) -> panel_readers_alone.csv, panels.csv (held-out
+    tokens counted and left out), panels.md (the named panels per era group, both halves). Returns {counted, left out: token table}."""
     from pathlib import Path
     from . import load_held_out, load_pages, load_readings, load_truth, parallel_map, undecided_on_pages, write_csv
     truth_dir, out_dir = Path(truth_dir), Path(out_dir)
@@ -523,34 +526,39 @@ def run(truth_dir, bench_dir, out_dir, jobs=1):
     gold = panel_gold(pages, truth)
     names = sorted(readings)
     aligned = dict(zip(names, parallel_map(align_reader, [(readings[n], gold) for n in names], jobs)))
-    T = token_table(pages, truth, aligned, held)
-    singles = [x for r in T["readers"] for x in single_rows(T, r)]
-    write_csv(out_dir / "panel_readers_alone.csv", singles, ["reader", "kind", "family", "group", "half", "pages", "pages_whole", "tok", "right",
-                                                             "missing", "dtok", "dright"])
-    rows = [r for era, p in named_panels(T["code"]) for r in panel_rows(T, list(p)) if r["group"] == era]
-    write_csv(out_dir / "panels.csv", [flat(r) for r in rows], PANEL_COLUMNS)
+    tabs = {"counted": token_table(pages, truth, aligned), "left out": token_table(pages, truth, aligned, held)}
+    singles = [{"held_out_tokens": h, **x} for h in HELD for r in tabs[h]["readers"] for x in single_rows(tabs[h], r)]
+    write_csv(out_dir / "panel_readers_alone.csv", singles, ["held_out_tokens", "reader", "kind", "family", "group", "half", "pages",
+                                                             "pages_whole", "tok", "right", "missing", "dtok", "dright"])
+    named = named_panels(tabs["counted"]["code"])
+    rows = {h: [r for era, p in named for r in panel_rows(tabs[h], list(p)) if r["group"] == era] for h in HELD}
+    write_csv(out_dir / "panels.csv", [flat(r, h) for h in HELD for r in rows[h]], PANEL_COLUMNS)
+    alt = {(tuple(r["panel"]), r["group"], r["half"]): r for r in rows["left out"]}
+    T = tabs["counted"]
     pu = undecided_on_pages(truth, pages)
     md = ["# Panels of readers on the truth tokens", "",
-          f"Truth tokens: {len(T['gold'])} on {len(T['pids'])} pages ({len(held)} held-out tokens left out). Percent; [interval] = 95% bootstrap "
-          "over pages; `<x` = the larger of its upper end and the exact binomial one; (k/n) = tokens. Tier 1: at most 0.1% wrong with the "
-          "upper end at most 0.3%, on all tokens and on digits; 2: so on all tokens, digits within it on the point; 3: all tokens only; 4: "
-          "fails. Dev and test together; panels.csv has each half.", ""]
+          f"Truth tokens: {len(T['gold'])} on {len(T['pids'])} pages, of which {len(held)} are held-out tokens: words several readers agree "
+          "on against the truth, some judged truth errors on their crops by an audit that is not finished. The headline columns count "
+          "them against the readers; `held out` columns leave them out. Percent; [interval] = 95% bootstrap over pages; `<x` = the larger "
+          "of its upper end and the exact binomial one; (k/n) = tokens. Tier 1: at most 0.1% wrong with the upper end at most 0.3%, on all "
+          "tokens and on digits; 2: so on all tokens, digits within it on the point; 3: all tokens only; 4: fails. Dev and test together; "
+          "panels.csv has each half.", ""]
     for gi, era in enumerate(GROUPS[1:], 1):
         md += [f"## {era}", "", f"Truth tokens {int((T['era'] == gi)[T['page']].sum())}; truth lines left undecided on these pages: "
                f"{100 * pu.get(era, {}).get('share', 0):.1f}%.", "", PANEL_HEAD]
-        md += [panel_line(r) for r in rows if r["group"] == era and r["half"] == "both"] + [""]
-    T_in = token_table(pages, truth, aligned)
-    md += ["## Sensitivity: the recorded panels with the held-out tokens put back", "",
-           "The held-out tokens are words an audit doubted because several kinds of reader agreed against the truth; leaving them out "
-           "lowers every error of agreement by construction. With them in:", "", PANEL_HEAD]
-    md += [panel_line(r) for era in ERAS for p in RECORDED_PANELS[era] if all(m in T_in["code"] for m in p)
-           for r in panel_rows(T_in, list(p)) if r["group"] == era and r["half"] == "both"]
-    md += ["", "## Readers alone", "", "| reader | kind | family | era | pages | truth tokens | right % | missing % | digits right % |",
-           "|---|---|---|---|---|---|---|---|---|"]
-    md += [f"| {x['reader']} | {x['kind']} | {x['family']} | {x['group']} | {x['pages']} | {x['tok']} | {pct(x['right'] / x['tok'])} | "
-           f"{pct(x['missing'] / x['tok'])} | {pct(x['dright'] / x['dtok']) if x['dtok'] else '-'} |" for x in singles if x["half"] == "both"]
+        md += [panel_line(r, alt=alt.get((tuple(r["panel"]), r["group"], r["half"])))
+               for r in rows["counted"] if r["group"] == era and r["half"] == "both"] + [""]
+    sl = {(x["reader"], x["group"], x["half"]): x for x in singles if x["held_out_tokens"] == "left out"}
+    md += ["## Readers alone", "", "| reader | kind | family | era | pages | truth tokens | right % | right %, held out | missing % | digits right % |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    for x in singles:
+        if x["half"] == "both" and x["held_out_tokens"] == "counted":
+            y = sl.get((x["reader"], x["group"], "both"))
+            md.append(f"| {x['reader']} | {x['kind']} | {x['family']} | {x['group']} | {x['pages']} | {x['tok']} | {pct(x['right'] / x['tok'])} | "
+                      f"{pct(y['right'] / y['tok']) if y and y['tok'] else '-'} | {pct(x['missing'] / x['tok'])} | "
+                      f"{pct(x['dright'] / x['dtok']) if x['dtok'] else '-'} |")
     (out_dir / "panels.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    return T
+    return tabs
 
 
 if __name__ == "__main__":

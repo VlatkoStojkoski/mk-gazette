@@ -7,8 +7,9 @@ code is `mkgazette.bench`; each module's docstring gives the full rules.
 
 ## The truth set
 
-5,006 printed lines drawn from the scanned pages, none from the advertisements part of an issue (it names private
-persons) and none from the page just before it. Each line was cut out of its page as an image and typed by two vision
+5,001 printed lines drawn from the scanned pages, none from the advertisements part of an issue (it names private
+persons), none from the page just before it, and none from the five pages named in the truth set's `exclude_pages.txt`
+(they print e-mail addresses of persons or companies on sanctions or professional lists, which a benchmark does not need). Each line was cut out of its page as an image and typed by two vision
 models that never saw each other's answer, and by a third where they differ (`bench.keying`: the instructions they got
 and the rule are there). A line's truth is the text two of them typed alike in the comparison form (`compare.fold`:
 dashes, quotation marks, apostrophes and leader dots as one each, look-alike Latin letters as the Cyrillic ones). A line
@@ -18,11 +19,14 @@ The lines were drawn per stratum (era and kind of page) and half (dev, test) in 
 random page), `hard` (a line two Tesseract models disagree on, or of lowest confidence), `page` (every line of a whole
 page) and `control` (lines of born-digital pages rendered to look scanned, whose text is known exactly).
 
-**Held-out tokens.** An audit set aside 39 truth words that several kinds of reader agreed against: read on their crops,
-some truth words are plainly wrong and most stand on damaged print where either reading can be defended. They are listed in `held_out_tokens.jsonl` and left out of every score: token scores
-drop the token, line scores drop the line that holds it. Because they were chosen where readers agreed against the
-truth, leaving them out lowers the panels' error of agreement by construction; `panels.md` repeats the recorded panels
-with them put back.
+**Held-out tokens.** 39 truth words are listed in `held_out_tokens.jsonl`. They are tokens on which several readers, of
+different kinds, agree against the truth. A look at their crops judged some of them errors of the truth (the keyers
+misread them) and most of the rest damaged print where either reading can be defended; but that audit is not done. So
+every table gives both figures and the headline is the conservative one: the held-out tokens are **counted as reader
+errors** (the truth as keyed stands), and a `held out` column gives the same figure with them left out (token scores drop
+the token, line scores drop the line that holds it). The gap between the two is large exactly where it matters most, the
+error of agreement of a panel on old print: these tokens were found because readers agreed against the truth, so
+leaving them out lowers that error by construction.
 
 ## The benchmarks
 
@@ -46,6 +50,7 @@ target an `agreed` token is held to (at most 0.1% wrong, upper end at most 0.3%)
 - The truth lines were cut on stock Tesseract's line boxes, and the line reader reads exactly those boxes. Its page
   reading holds every truth line as one line, which no page reader is given; its figures on pages favour it.
 - Most truth tokens come from the 16 whole pages; a `random` page gives one line. The intervals stand on few pages.
+- The held-out tokens: see above; the headline counts them against the readers.
 - A line box that spans two columns cannot be one span of a reading in reading order; such a line counts as not found
   for every page reader.
 - The undecided lines are the hardest ones. Leaving them out understates every error.
@@ -62,7 +67,13 @@ The benchmark folder holds the page list and every stored reading the scores nee
 <bench>/readings/grade_inputs.jsonl.gz     what the grader read for those pages (readings, line record, Tesseract words)
 ```
 
-Each module runs alone, in a few seconds to a minute:
+All of them, in order, in about a minute:
+
+```
+python -m mkgazette.bench all --truth TRUTH --bench BENCH --out OUT --jobs 8
+```
+
+Or each module alone:
 
 ```
 python -m mkgazette.bench.keying      --truth TRUTH --out OUT

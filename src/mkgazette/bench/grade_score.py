@@ -5,7 +5,7 @@ What it does
   then found in the chosen text the way the panels find it (page_score.score_line on the chosen text written as lines, the span
   moved out to whole tokens and aligned token by token as panel_score does) and given the grade of the chosen token(s) it falls on:
   the lowest, when it spans several (`закон,` is two chosen tokens). A truth token the chosen text does not hold is `missing`; one
-  whose words cannot be mapped to chosen tokens is `unmapped`. Held-out tokens are left out.
+  whose words cannot be mapped to chosen tokens is `unmapped`. Held-out tokens are counted (run(): the headline) and, apart, left out.
   Per era group and half (dev, test, both): the share of truth tokens by grade, and the error of each grade (the chosen text differs
   from the truth token in the comparison form), with 95% bootstrap intervals over pages (BOOT resamples, seed fixed) and the exact
   binomial upper end. Digit tokens apart. The target: agreed tokens at most 0.1% wrong, the larger upper end at most 0.3%. Coverage
@@ -232,15 +232,21 @@ def pc(x, d=2):
     return "-" if not x or x[0] is None else f"{100 * x[0]:.{d}f} [{100 * (x[1] or 0):.{d}f}-{100 * (x[2] or 0):.{d}f}] ({x[3]}/{x[4]})"
 
 
-def markdown(res, title):
+def markdown(res, title, alt=None):
+    """summarize() -> a Markdown table; `alt`: the same with the held-out tokens left out (its agreed share and error are shown)"""
     md = [f"# {title}", "",
-          "| era | half | tokens (pages) | agreed share | agreed error | upper | digits agreed error | disputed share / error | single share / error | missing | target | coverage target |",
-          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+          "| era | half | tokens (pages) | agreed share | agreed error | upper | agreed error, held out | upper, held out | digits agreed error | "
+          "disputed share / error | single share / error | missing | target | coverage target |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for k, g in res.items():
         era, half = k.split("|")
         ct = g.get("coverage_target")
+        h = (alt or {}).get(k)
+        h_err = pc(h["err:agreed"], 3) if h else "-"
+        h_up = f"{100 * (h['A1']['upper'] or 0):.3f}" if h else "-"
         md.append(f"| {era} | {half} | {g['tokens']} ({g['pages']}) | {pc(g['share:agreed'])} | {pc(g['err:agreed'], 3)} | "
-                  f"{100 * (g['A1']['upper'] or 0):.3f} | {pc(g['derr:agreed'], 3)} | {pc(g['share:disputed'])} / {pc(g['err:disputed'])} | "
+                  f"{100 * (g['A1']['upper'] or 0):.3f} | {h_err} | {h_up} | "
+                  f"{pc(g['derr:agreed'], 3)} | {pc(g['share:disputed'])} / {pc(g['err:disputed'])} | "
                   f"{pc(g['share:single'])} / {pc(g['err:single'])} | {pc(g['share:missing'])} | "
                   f"point {'ok' if g['A1']['point_ok'] else 'FAIL'}, upper {'ok' if g['A1']['upper_ok'] else 'FAIL'} | "
                   f"{(str(int(100 * ct['target'])) + '%: ' + ('met' if ct['met'] else 'NOT met')) if ct else '-'} |")
@@ -256,29 +262,37 @@ GRADER_COLUMNS = ("share:agreed", "err:agreed", "derr:agreed", "share:disputed",
                   "share:unmapped")
 
 
+HELD = ("counted", "left out")      # the held-out tokens counted against the grader (the headline), or left out
+
+
 def run(truth_dir, bench_dir, out_dir):
-    """<bench>/readings/graded_pages.jsonl.gz on the benchmark pages -> grader.csv, grader.md; returns summarize()"""
+    """<bench>/readings/graded_pages.jsonl.gz on the benchmark pages -> grader.csv (held-out tokens counted and left out), grader.md;
+    returns {counted, left out: summarize()}"""
     from pathlib import Path
     from . import load_held_out, load_pages, load_truth, read_jsonl, undecided_on_pages, write_csv
     truth_dir, out_dir = Path(truth_dir), Path(out_dir)
     truth, held = load_truth(truth_dir / "lines.jsonl"), load_held_out(truth_dir / "held_out_tokens.jsonl")
     pages = load_pages(bench_dir)
     graded = {r["pid"]: r for r in read_jsonl(Path(bench_dir) / "readings" / "graded_pages.jsonl.gz")}
-    rows, _ = score_pages(graded, pages, truth, held)
-    res = summarize(rows)
+    res, n = {}, {}
+    for h, ho in (("counted", ()), ("left out", held)):
+        rows, _ = score_pages(graded, pages, truth, ho)
+        res[h], n[h] = summarize(rows), len(rows)
     pu = undecided_on_pages(truth, pages)
     flats = []
-    for key, g in res.items():
-        era, half = key.split("|")
-        row = {"era": era, "half": half, "tokens": g["tokens"], "pages": g["pages"]}
-        for f in GRADER_COLUMNS:
-            row.update({f"{f}_{x}": v for x, v in zip(("v", "lo", "hi", "k", "n"), g[f])})
-        row["agreed_error_upper"] = g["A1"]["upper"]
-        row["undecided_share"] = pu.get(era, {}).get("share")
-        flats.append(row)
+    for h in HELD:
+        for key, g in res[h].items():
+            era, half = key.split("|")
+            row = {"held_out_tokens": h, "era": era, "half": half, "tokens": g["tokens"], "pages": g["pages"]}
+            for f in GRADER_COLUMNS:
+                row.update({f"{f}_{x}": v for x, v in zip(("v", "lo", "hi", "k", "n"), g[f])})
+            row["agreed_error_upper"] = g["A1"]["upper"]
+            row["undecided_share"] = pu.get(era, {}).get("share")
+            flats.append(row)
     write_csv(out_dir / "grader.csv", flats, list(flats[0]) if flats else ["era"])
-    title = f"The grader on the truth tokens ({len(graded)} benchmark pages, {len(rows)} truth tokens, {len(held)} held-out tokens left out)"
-    (out_dir / "grader.md").write_text(markdown(res, title) + "\nTruth lines left undecided on these pages: " +
+    title = (f"The grader on the truth tokens ({len(graded)} benchmark pages, {n['counted']} truth tokens; the headline counts the "
+             f"{len(held)} held-out tokens against the grader, the `held out` columns leave them out)")
+    (out_dir / "grader.md").write_text(markdown(res["counted"], title, res["left out"]) + "\nTruth lines left undecided on these pages: " +
                                        ", ".join(f"{k} {100 * pu[k]['share']:.1f}%" for k in ("pooled", *ERAS) if k in pu) + ".\n", encoding="utf-8")
     return res
 

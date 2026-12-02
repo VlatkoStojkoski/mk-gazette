@@ -1,4 +1,5 @@
 """every benchmark end to end on a tiny synthetic truth set and benchmark folder"""
+import gzip
 import json
 
 from mkgazette import grade as G
@@ -46,20 +47,29 @@ def test_every_benchmark_runs(tmp_path):
     for pid, t in text.items():
         g = G.grade_page({"pdf_layer": t, "tess_ft": t, "indra": t}, None, None, era="old_1990_2001", page_class="abbyy_layer")
         graded.append({"pid": pid, **g})
-    write_jsonl(bench / "readings" / "graded_pages.jsonl.gz.tmp", graded)
-    import gzip
-    (bench / "readings" / "graded_pages.jsonl.gz").write_bytes(gzip.compress((bench / "readings" / "graded_pages.jsonl.gz.tmp").read_bytes()))
+    with gzip.open(bench / "readings" / "graded_pages.jsonl.gz", "wt", encoding="utf-8") as f:
+        f.write("".join(json.dumps(g, ensure_ascii=False) + "\n" for g in graded))
 
     k = keying.run(truth, out)
     assert k["truth"]["char_errors"] == 0 and (out / "truth_undecided.csv").exists()
     rows = page_score.run(truth, bench, out)
-    pooled = next(r for r in rows if r["reader"] == "tess_ft" and r["subset"] == "all" and r["set"] == "all" and r["half"] == "both" and r["by"] == "pooled")
-    assert pooled["lines"] == 3 and pooled["cer_located"]["num"] == 1                 # g1 holds a held-out token: left out
+
+    def pooled(rs):
+        return next(r for r in rs if r["reader"] == "tess_ft" and r["subset"] == "all" and r["set"] == "all" and r["half"] == "both"
+                    and r["by"] == "pooled")
+    assert pooled(rows["counted"])["lines"] == 4 and pooled(rows["left out"])["lines"] == 3       # g1 holds a held-out token
+    assert pooled(rows["left out"])["cer_located"]["num"] == 1
+    assert "WER, held out" in (out / "page_readers.md").read_text(encoding="utf-8")
     T = panel_score.run(truth, bench, out)
-    assert len(T["gold"]) == 2 + 9 + 4 + 4 - 1                                     # whitespace tokens, one held out
+    assert len(T["counted"]["gold"]) == 2 + 9 + 4 + 4 and len(T["left out"]["gold"]) == 2 + 9 + 4 + 4 - 1
     assert "pdf_layer + tess_ft + indra" in (out / "panels.md").read_text(encoding="utf-8")
     res = line_score.run(truth, bench, out)
-    assert res["line_reader"]["all"]["lines"] == 3 and res["line_reader"]["all"]["cer"]["v"] == 0.0
+    assert res["counted"]["line_reader"]["all"]["lines"] == 4 and res["left out"]["line_reader"]["all"]["lines"] == 3
+    assert res["counted"]["line_reader"]["all"]["cer"]["v"] == 0.0
     g = grade_score.run(truth, bench, out)
-    assert g["pooled|both"]["tokens"] == 18 and g["pooled|both"]["err:agreed"][3] == 0
+    assert g["counted"]["pooled|both"]["tokens"] == 19 and g["left out"]["pooled|both"]["tokens"] == 18
+    assert g["counted"]["pooled|both"]["err:agreed"][3] == 0
+    from mkgazette.bench.__main__ import main
+    main(["all", "--truth", str(truth), "--bench", str(bench), "--out", str(tmp_path / "all")])
+    assert (tmp_path / "all" / "grader.md").exists() and (tmp_path / "all" / "keying_error.csv").exists()
     assert json.loads(json.dumps(g))                                                 # plain data

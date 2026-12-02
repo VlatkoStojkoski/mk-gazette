@@ -9,7 +9,8 @@ The rule (as drawn)
            half, the first `random` page.
 The draw needs no state: choose() redraws it from the drawn lines and the seed. The pages were drawn once, from the truth-set draw
 before the advertisements part was cut out of it; the published list (pages.jsonl) is that draw with the pages of an advertisements
-part, and the page just before one, removed (cut()). Drawing again on the published truth set would not give the same pages, because
+part, the page just before one, and the pages the truth set excludes by name (excluded_pages(): pages printing e-mail addresses of
+persons or companies on sanctions or professional lists) removed (cut()). Drawing again on the published truth set would not give the same pages, because
 the lines of the advertisements part are no longer in it; the list, not a new draw, is the benchmark.
 
 pages.jsonl, one row per page:
@@ -69,12 +70,25 @@ def advertisement_pages(parts_csv):
     return inside, before
 
 
-def cut(pages, inside, before):
-    """benchmark pages with `issue` and `page` -> (the pages kept, Counter of why the others were dropped)"""
+def excluded_pages(path):
+    """an exclusion list (one pid per line, `# reason` after it) -> {pid: reason}"""
+    out = {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            pid, _, why = line.partition("#")
+            if pid.strip():
+                out[pid.strip()] = why.strip()
+    return out
+
+
+def cut(pages, inside, before, excluded=()):
+    """benchmark pages with `pid`, `issue` and `page` -> (the pages kept, Counter of why the others were dropped)"""
     kept, dropped = [], Counter()
     for p in pages:
         k = (p["issue"], p["page"])
-        if k in inside:
+        if p["pid"] in excluded:
+            dropped["excluded by name"] += 1
+        elif k in inside:
             dropped["advertisements part"] += 1
         elif k in before:
             dropped["page before the advertisements part"] += 1

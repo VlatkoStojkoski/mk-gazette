@@ -10,6 +10,7 @@ What it measures
     special_err   the same for truth words holding ѓ ќ ѕ џ љ њ (either case)
     dropped       lines not found / lines
   Lines whose truth holds ⍰ (an unreadable character) are left out and counted; undecided lines are not truth and are left out.
+  Every figure is given twice: with the lines holding a held-out token counted against the readers (the headline) and left out.
 
 How a truth line is found (fixed before any score was read)
   1. Both sides are put in the comparison form (compare.compare_form: fold(), cell separators out, superscript and subscript digits
@@ -373,15 +374,28 @@ def tables(scores, pages, undecided=None):
     return out
 
 
+def leave_out(scores, ids):
+    """score_reader rows with the lines of `ids` taken out and the page sums made again (the held-out tokens' lines)"""
+    out = {}
+    for reader, rows in scores.items():
+        out[reader] = []
+        for r in rows:
+            lines = [x for x in r["lines"] if x["id"] not in ids]
+            out[reader].append({**r, "lines": lines, "sums": page_sums(lines)})
+    return out
+
+
 # ---------------------------------------------------------------------------------------------------- output
-CSV_COLUMNS = (["reader", "subset", "set", "half", "by", "group", "pages", "no_answer", "lines", "unreadable_lines", "undecided_lines",
-                "undecided_share", "validator_fail", "refused"] + [f"{m}_{x}" for m in METRICS for x in ("v", "lo", "hi", "num", "den")]
+HELD = ("counted", "left out")      # the held-out tokens' lines counted against the readers (the headline), or left out
+CSV_COLUMNS = (["held_out_tokens", "reader", "subset", "set", "half", "by", "group", "pages", "no_answer", "lines", "unreadable_lines",
+                "undecided_lines", "undecided_share", "validator_fail", "refused"] + [f"{m}_{x}" for m in METRICS for x in ("v", "lo", "hi", "num", "den")]
                + ["no_text_lines", "no_text_measurable", "no_text_invented"])
 
 
-def flat(row):
+def flat(row, held="counted"):
     """a group row -> one CSV row"""
-    out = {k: row.get(k) for k in CSV_COLUMNS[:14]}
+    out = {k: row.get(k) for k in CSV_COLUMNS[1:15]}
+    out["held_out_tokens"] = held
     n = row["lines"] + row["unreadable_lines"] + row["no_text"]["nt_lines"] + row["undecided_lines"]
     out["undecided_share"] = round(row["undecided_lines"] / n, 5) if n else None
     for m in METRICS:
@@ -396,34 +410,43 @@ def pct(x, d=2):
 
 
 def cell(r, m, ci=True):
-    x = r.get(m) or {}
+    x = (r or {}).get(m) or {}
     if x.get("v") is None:
         return "-"
     return pct(x["v"]) + (f" [{pct(x['lo'])}-{pct(x['hi'])}]" if ci and x.get("lo") is not None else "")
 
 
-def markdown(rows, title, subset="all"):
-    """the summary table: both halves together, one row per reader, sorted by CER all; era cells are `CER located / dropped (lines)`"""
+def _key(r):
+    return r["reader"], r["subset"], r["set"], r["half"], r["by"], r["group"]
+
+
+def markdown(rows, title, subset="all", held_rows=()):
+    """the summary table: both halves together, one row per reader, sorted by CER all; the headline columns count the held-out
+    tokens' lines against the readers, `held out` columns leave them out; era cells are `CER located / dropped (lines)`"""
     idx = {(r["reader"], r["group"]): r for r in rows if r["subset"] == subset and r["set"] == "all" and r["half"] == "both"
            and r["by"] in ("pooled", "era")}
+    alt = {_key(r): r for r in held_rows}
     readers = sorted({k[0] for k in idx}, key=lambda x: ((idx[(x, "pooled")]["cer_all"]["v"] is None), idx[(x, "pooled")]["cer_all"]["v"] or 0, x))
     out = [f"## {title}", "", "Percent, 95% intervals by bootstrap over pages. `lines` = truth lines with text scored; `undecided` = truth "
-           "lines on these pages that no two keyers agreed on (left out). Era cells: CER located / dropped (lines).", "",
-           "| reader | pages | lines | undecided | CER located | CER all | WER | digit words | ѓќѕџљњ words | dropped | validator fail | refused | "
-           "1945-1989 | 1990-2001 | 2002 on |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+           "lines on these pages that no two keyers agreed on (left out). Headline columns count the lines holding a held-out token "
+           "against the readers; `held out` columns leave those lines out. Era cells: CER located / dropped (lines).", "",
+           "| reader | pages | lines | undecided | CER located | CER all | CER all, held out | WER | WER, held out | digit words | ѓќѕџљњ words | "
+           "dropped | validator fail | refused | 1945-1989 | 1990-2001 | 2002 on |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for reader in readers:
         r = idx[(reader, "pooled")]
+        h = alt.get(_key(r))
         eras = [idx.get((reader, e)) for e in ERAS]
         out.append(f"| {reader} | {r['pages']}" + (f" ({r['no_answer']} no answer)" if r["no_answer"] else "") +
-                   f" | {r['lines']} | {r['undecided_lines']} | {cell(r, 'cer_located')} | {cell(r, 'cer_all')} | {cell(r, 'wer')} | "
-                   f"{cell(r, 'digit_err', False)} | {cell(r, 'special_err', False)} | {cell(r, 'dropped')} | {r['validator_fail']} | {r['refused']} | " +
+                   f" | {r['lines']} | {r['undecided_lines']} | {cell(r, 'cer_located')} | {cell(r, 'cer_all')} | {cell(h, 'cer_all', False)} | "
+                   f"{cell(r, 'wer')} | {cell(h, 'wer', False)} | {cell(r, 'digit_err', False)} | {cell(r, 'special_err', False)} | {cell(r, 'dropped')} | "
+                   f"{r['validator_fail']} | {r['refused']} | " +
                    " | ".join(f"{cell(e, 'cer_located', False)} / {cell(e, 'dropped', False)} ({e['lines']})" if e else "-" for e in eras) + " |")
     return "\n".join(out) + "\n"
 
 
 def run(truth_dir, bench_dir, out_dir, jobs=1):
-    """every reader of <bench>/readings/ on the benchmark pages -> page_readers.csv (every group row), page_readers.md (both halves,
-    all pages and the reference pages), page_readers_by_stratum.md; lines holding a held-out token are left out. Returns the rows."""
+    """every reader of <bench>/readings/ on the benchmark pages -> page_readers.csv (every group row, held-out tokens counted and left
+    out), page_readers.md (both halves, all pages and the reference pages), page_readers_by_stratum.md. Returns {counted, left out: rows}."""
     from pathlib import Path
     from . import load_held_out, load_pages, load_readings, load_truth, parallel_map, undecided_on_pages, write_csv
     truth_dir, out_dir = Path(truth_dir), Path(out_dir)
@@ -432,25 +455,29 @@ def run(truth_dir, bench_dir, out_dir, jobs=1):
     gold, undecided = page_gold(pages, truth)
     held_lines = {i for i, _ in held}
     n_held = sum(g["id"] in held_lines for gl in gold.values() for g in gl)
-    gold = {pid: [g for g in gl if g["id"] not in held_lines] for pid, gl in gold.items()}
     names = sorted(readings, key=lambda n: -len(readings[n]))
     scores = dict(zip(names, parallel_map(score_reader, [(readings[n], gold) for n in names], jobs)))
-    rows = tables(scores, pages, undecided)
-    write_csv(out_dir / "page_readers.csv", [flat(r) for r in rows], CSV_COLUMNS)
+    res = {"counted": tables(scores, pages, undecided), "left out": tables(leave_out(scores, held_lines), pages, undecided)}
+    write_csv(out_dir / "page_readers.csv", [flat(r, h) for h in HELD for r in res[h]], CSV_COLUMNS)
     pu = undecided_on_pages(truth, pages)
     note = ("Truth lines on the benchmark pages: " + ", ".join(f"{k} {pu[k]['lines']} ({100 * pu[k]['share']:.1f}% undecided)"
                                                               for k in ("pooled", *ERAS) if k in pu) +
-            f". Lines holding a held-out token are left out ({n_held}).\n\n")
-    (out_dir / "page_readers.md").write_text("# Page readers against the truth lines\n\n" + note + markdown(rows, "All benchmark pages each reader has")
-                                             + "\n" + markdown(rows, "The reference pages only", "reference"), encoding="utf-8")
-    md = ["# Page readers by stratum (both halves)", "", "| reader | stratum | pages | lines | undecided | CER located | CER all | WER | dropped |",
-          "|---|---|---|---|---|---|---|---|---|"]
+            f". Lines holding a held-out token: {n_held}.\n\n")
+    rows, alt = res["counted"], res["left out"]
+    (out_dir / "page_readers.md").write_text("# Page readers against the truth lines\n\n" + note +
+                                             markdown(rows, "All benchmark pages each reader has", held_rows=alt) + "\n" +
+                                             markdown(rows, "The reference pages only", "reference", alt), encoding="utf-8")
+    alt_idx = {_key(r): r for r in alt}
+    md = ["# Page readers by stratum (both halves)", "", "Headline columns count the lines holding a held-out token against the readers.", "",
+          "| reader | stratum | pages | lines | undecided | CER located | CER all | CER all, held out | WER | WER, held out | dropped |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in sorted((r for r in rows if r["by"] == "stratum" and r["subset"] == "all" and r["set"] == "all" and r["half"] == "both"),
                     key=lambda r: (r["reader"], r["group"])):
+        h = alt_idx.get(_key(r))
         md.append(f"| {r['reader']} | {r['group']} | {r['pages']} | {r['lines']} | {r['undecided_lines']} | {cell(r, 'cer_located')} | "
-                  f"{cell(r, 'cer_all')} | {cell(r, 'wer')} | {cell(r, 'dropped')} |")
+                  f"{cell(r, 'cer_all')} | {cell(h, 'cer_all', False)} | {cell(r, 'wer')} | {cell(h, 'wer', False)} | {cell(r, 'dropped')} |")
     (out_dir / "page_readers_by_stratum.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    return rows
+    return res
 
 
 if __name__ == "__main__":
