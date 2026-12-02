@@ -1,0 +1,88 @@
+"""Every number the case study's text quotes, read from the result files: case-study/out/numbers.json.
+
+    python case-study/quoted.py
+The text (main.typ) reads this file; no figure in it is typed by hand.
+"""
+import csv
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+RES = HERE.parent / "results"
+MAN = HERE.parent / "data" / "manifest"
+
+
+def rows(p):
+    with open(p, encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def pct(x, d=1):
+    return f"{100 * float(x):.{d}f}%" if x not in ("", None) else "–"
+
+
+def main():
+    n = {}
+    issues = rows(MAN / "issues.csv")
+    ok = [r for r in issues if r["status"] == "ok"]
+    n["listings"] = f"{len(issues):,}"
+    n["issues"] = f"{len(ok):,}"
+    n["pages"] = f"{sum(int(r['pages']) for r in ok):,}"
+    n["gb"] = f"{sum(int(r['bytes']) for r in ok) / 1e9:.1f}"
+    n["years"] = f"{min(int(r['year']) for r in ok)}–{max(int(r['year']) for r in ok)}"
+
+    s = json.loads((RES / "bench" / "summary.json").read_text())
+    n["truth_lines"] = f"{s['truth_lines']:,}"
+    n["truth_pages"] = str(s["pages"]["pages"])
+    n["held_out"] = str(s["held_out_tokens"])
+    k = {r["who"]: r for r in rows(RES / "bench" / "keying_error.csv")}
+    t = k["truth"]
+    n["keying_cer"] = pct(t["cer"], 3)
+    n["keying_errors"] = f"{int(t['char_errors'])} in {int(t['chars']):,}"
+    n["keying_controls"] = t["lines"]
+
+    pr = {}
+    for r in rows(RES / "bench" / "page_readers.csv"):
+        if r["subset"] == "all" and r["set"] == "all" and r["half"] == "both" and r["by"] == "pooled":
+            pr.setdefault(r["held_out_tokens"], {})[r["reader"]] = r
+    n["wer"] = {k: pct(v["wer_v"]) for k, v in pr["counted"].items()}
+    n["wer_held_out"] = {k: pct(v["wer_v"]) for k, v in pr["left out"].items()}
+
+    n["cer_old"] = {r["reader"]: pct(r["cer_all_v"], 2) for r in rows(RES / "bench" / "page_readers.csv")
+                    if r["held_out_tokens"] == "counted" and r["subset"] == "all" and r["set"] == "all" and r["half"] == "test"
+                    and r["by"] == "era" and r["group"] == "old_1945_1989"}
+    sp = {r["reader"]: r for r in rows(RES / "bench" / "speed.csv")}
+    n["gpu_s"] = {k: f"{float(v['gpu_seconds_per_page']):.2f}" for k, v in sp.items()}
+    n["usd_1000"] = {k: f"${float(v['usd_per_1000_pages']):.2f}" for k, v in sp.items()}
+
+    lr = {}
+    for r in rows(RES / "bench" / "line_readers.csv"):
+        if r["held_out_tokens"] == "counted" and r["group"].startswith("test "):
+            lr.setdefault(r["reader"], {})[r["group"][5:]] = pct(r["cer_v"], 2)
+    n["line_cer"] = lr
+
+    g = {}
+    for r in rows(RES / "bench" / "grader.csv"):
+        key = f"{r['held_out_tokens'].replace(' ', '_')}:{r['era']}:{r['half']}"
+        g[key] = {"agreed_share": pct(r["share:agreed_v"]), "agreed_error": pct(r["err:agreed_v"], 2),
+                  "wrong": f"{int(r['err:agreed_k'])} of {int(r['err:agreed_n']):,}",
+                  "upper": pct(r["agreed_error_upper"], 2), "tokens": f"{int(r['tokens']):,}"}
+    n["grader"] = g
+
+    pn = {}
+    for r in rows(RES / "bench" / "panels.csv"):
+        if r["half"] == "both":
+            pn.setdefault(r["held_out_tokens"].replace(" ", "_"), {})[f"{r['group']}|{r['panel']}"] = {
+                "coverage": pct(r["coverage"]), "error": pct(r["error"], 2), "wrong": f"{r['agreed_wrong']} of {int(r['agreed'] or 0):,}",
+                "upper": pct(r["error_upper"], 2)}
+    n["panels"] = pn
+
+    corpus = RES / "corpus" / "summary.json"
+    n["corpus"] = json.loads(corpus.read_text()) if corpus.exists() else None
+    (HERE / "out").mkdir(exist_ok=True)
+    (HERE / "out" / "numbers.json").write_text(json.dumps(n, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    print("numbers:", len(json.dumps(n)), "bytes")
+
+
+if __name__ == "__main__":
+    main()

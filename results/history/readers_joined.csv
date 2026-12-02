@@ -1,0 +1,11 @@
+reader,joined,kind,note
+pdf_layer,1945-01-01,classical,the Gazette's own OCR text layer under scanned issues (ABBYY FineReader); present before this work began
+tesseract,2026-10-30,classical,stock Tesseract 5 with its Macedonian model
+indra,2026-11-05,classical,indra-ocr on CPU
+tesseract_300,2026-11-06,classical,stock Tesseract on 300-dpi renders
+page_reader_08b,2026-11-06,ours,Qwen3.5-0.8B fine-tuned on page images
+haiku,2026-11-06,hosted,Claude Haiku 5.5 page reads
+tess_ft,2026-11-20,ours,Tesseract fine-tuned per print era
+page_reader,2026-11-20,ours,Qwen3.5-2B fine-tuned on page images
+page_reader_4b,2026-11-20,ours,Qwen3.5-4B fine-tuned on page images (not used for the corpus)
+line_reader,2026-12-02,ours,CTC line reader fine-tuned on 1.9 million line images

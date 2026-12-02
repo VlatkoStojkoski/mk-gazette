@@ -5,3 +5,4 @@ __pycache__/
 /pdfs/
 /out/
 .pytest_cache/
+/case-study/out/
