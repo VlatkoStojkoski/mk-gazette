@@ -9,7 +9,20 @@ description = "The Official Gazette of North Macedonia, 1945-2025: every free is
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.11"
-dependencies = ["pypdfium2>=4.30", "pymupdf==2.1.*", "huggingface_hub>=0.26"]
+dependencies = [
+    "pymupdf==2.1",
+    "pypdfium2==5.15.2",
+    "pillow==13.0.0",
+    "numpy==2.5.4",
+    "rapidfuzz==3.14.7",
+    "huggingface_hub>=0.26",
+]
+
+[project.optional-dependencies]
+# the CPU witness indra-ocr (its weights carry a modified OpenRAIL-M licence; see docs)
+indra = ["indra-ocr==1.1.2", "onnxruntime==1.32.0", "opencv-python-headless==5.1.0.95"]
+# the line reader (CPU)
+lines = ["paddlepaddle==3.3.1"]
 
 [project.scripts]
 gz = "mkgazette.cli:main"
