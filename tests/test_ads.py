@@ -41,4 +41,6 @@ def test_ads_pages_of_an_issue_with_ads():
 
 def test_leaks():
     assert ads.leaks("Се огласува за неважечка лична карта бр. 123")
+    assert ads.leaks("Свидетелството ... се огласува за неважно.")
+    assert ads.leaks("ПРОМЕНИ НА ИМИЊА")
     assert not ads.leaks("Закон за личната карта")

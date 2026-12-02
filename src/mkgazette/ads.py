@@ -101,7 +101,8 @@ def keep_lines(issue, page, lines):
 
 # Phrases that appear in notices and almost never in acts. Used only to check derived text for leaks.
 LEAK_PATTERNS = [
-    re.compile(r"се\s+огласува\s+за\s+неважечк", re.I),
+    re.compile(r"се\s+огласува(ат)?\s+за\s+неважн|се\s+огласува(ат)?\s+за\s+неважечк", re.I),
+    re.compile(r"промени\s+на\s+имиња", re.I),
     re.compile(r"неважечк[аио]\s+(лична\s+карта|пасош|возачка)", re.I),
     re.compile(r"\bизгубен[аио]?\b.{0,40}\b(лична\s+карта|пасош|возачка|сведителство|индекс)", re.I),
 ]
