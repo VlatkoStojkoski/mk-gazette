@@ -11,7 +11,21 @@ def main(argv=None):
     m.add_argument("action", choices=["build", "summary"])
     m.add_argument("--pdfs", type=Path, help="folder of <FileName>.pdf (for build)")
 
+    f = sub.add_parser("fetch", help="download PDFs (Hugging Face copy by default), checked against the manifest")
+    f.add_argument("--dest", type=Path, default=Path("."))
+    f.add_argument("--source", choices=["hf", "official"], default="hf")
+    f.add_argument("--series", nargs="*", help="series codes, e.g. rm rsm")
+    f.add_argument("--years", help="a range, e.g. 1990-2001")
+    f.add_argument("--issues", nargs="*", help="issue ids, e.g. rm-1995-012")
+
     a = ap.parse_args(argv)
+    if a.cmd == "fetch":
+        from . import fetch
+        years = tuple(int(x) for x in a.years.split("-")) if a.years else None
+        if years and len(years) == 1:
+            years = (years[0], years[0])
+        fetch.run(a.dest, a.source, a.series, years, a.issues)
+        return
     if a.cmd == "manifest":
         from . import manifest
         if a.action == "build":
