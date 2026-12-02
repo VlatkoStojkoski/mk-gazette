@@ -1,0 +1,26 @@
+{
+ "pages": 602311,
+ "pages_by_class": {
+  "abbyy_layer": 120992,
+  "bd_layer": 194132,
+  "blank": 2804,
+  "image_only_bd": 146280,
+  "image_only_scanned": 88423,
+  "layer_raster": 48498,
+  "other_layer": 1182
+ },
+ "pages_by_kind": {
+  "advertisements": 103457,
+  "blank": 2804,
+  "born_digital": 114233,
+  "image_only": 227685,
+  "ocr_layer": 154132
+ },
+ "pages_by_stratum": {
+  "blank": 2804,
+  "born_digital": 194132,
+  "modern_image": 254597,
+  "old_1945_1989": 106694,
+  "old_1990_2001": 44084
+ }
+}

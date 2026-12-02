@@ -15,6 +15,7 @@ status, source}]}, tesseract: {words: [...]}, line: {...}} (see corpus.PageInput
     gz assemble --root R [--jobs N]     every issue's rows (corpus.assemble)
     gz compact  --root R                Parquet tables by year
     gz search   --root R                the full-text search file
+    gz summary  --root R                results/corpus: the corpus figures the case study quotes
 """
 import gzip
 import json
@@ -143,3 +144,56 @@ def run_compact(root):
 
 def run_search(root):
     store.build_search(Path(root) / "store", Path(root) / "store" / "search.sqlite")
+
+
+PAGE_KIND = {"bd_layer": "born_digital", "abbyy_layer": "ocr_layer", "layer_raster": "ocr_layer", "other_layer": "ocr_layer",
+             "image_only_bd": "image_only", "image_only_scanned": "image_only", "blank": "blank"}
+
+
+def run_summary(root, out=None):
+    """results/corpus/pages_by_year.csv from the page table, and summary.json from the store's tables when they exist."""
+    import csv
+    from collections import Counter, defaultdict
+    out = Path(out) if out else Path(__file__).resolve().parents[2] / "results" / "corpus"
+    out.mkdir(parents=True, exist_ok=True)
+    by_year = defaultdict(Counter)
+    totals = Counter()
+    for issue in _issues():
+        ads_p = ads.ads_pages(issue["issue"])
+        for r in page_rows(root, issue):
+            kind = "advertisements" if r["page"] in ads_p else PAGE_KIND[r["page_class"]]
+            by_year[int(r["year"])][kind] += 1
+            totals[kind] += 1
+            totals["class:" + r["page_class"]] += 1
+            totals["stratum:" + r["stratum"]] += 1
+    cols = ["born_digital", "ocr_layer", "image_only", "blank", "advertisements"]
+    with (out / "pages_by_year.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["year", *cols])
+        for y in sorted(by_year):
+            w.writerow([y, *(by_year[y][c] for c in cols)])
+    summary = {"pages": sum(totals[c] for c in cols), "pages_by_kind": {c: totals[c] for c in cols},
+               "pages_by_class": {k[6:]: v for k, v in sorted(totals.items()) if k.startswith("class:")},
+               "pages_by_stratum": {k[8:]: v for k, v in sorted(totals.items()) if k.startswith("stratum:")}}
+    store_dir = Path(root) / "store"
+    if (store_dir / "pages").exists():
+        summary.update(_store_summary(store_dir))
+    (out / "summary.json").write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    print("summary:", summary["pages"], "pages")
+
+
+def _store_summary(store_dir):
+    """Grades and readings across the corpus, from the compacted tables."""
+    import duckdb
+    db = duckdb.connect()
+    p = str(store_dir / "pages" / "*.parquet")
+    t = str(store_dir / "tokens" / "*.parquet")
+    r = str(store_dir / "readings" / "*.parquet")
+    q = lambda sql: db.execute(sql).fetchall()  # noqa: E731
+    grades = {f"{s}|{g}": n for s, g, n in q(
+        f"SELECT p.stratum, t.grade, count(*) FROM '{t}' t JOIN '{p}' p USING (sha256, page) GROUP BY 1, 2")}
+    readings = {k: n for k, n in q(f"SELECT reader, count(DISTINCT sha256 || page) FROM '{r}' GROUP BY 1")}
+    text_pages = q(f"SELECT text_source, count(*) FROM '{p}' GROUP BY 1")
+    return {"tokens_by_stratum_and_grade": grades, "pages_read_by_reader": readings,
+            "pages_by_text_source": {str(k): v for k, v in text_pages},
+            "tokens": sum(grades.values())}

@@ -20,7 +20,8 @@ def main(argv=None):
 
     for name, helptext in (("pages", "the page table of every issue"), ("lexicon", "word lists of the typed text"),
                            ("assemble", "every issue's rows of every table"), ("compact", "Parquet tables by year"),
-                           ("search", "the full-text search file")):
+                           ("search", "the full-text search file"),
+                           ("summary", "results/corpus: the corpus figures the case study quotes")):
         s = sub.add_parser(name, help=helptext)
         s.add_argument("--root", type=Path, required=True, help="the working folder (see pipeline.py)")
         if name in ("pages", "lexicon", "assemble"):
@@ -29,7 +30,7 @@ def main(argv=None):
             s.add_argument("--issues", nargs="*")
 
     a = ap.parse_args(argv)
-    if a.cmd in ("pages", "lexicon", "assemble", "compact", "search"):
+    if a.cmd in ("pages", "lexicon", "assemble", "compact", "search", "summary"):
         from . import pipeline
         if a.cmd == "pages":
             pipeline.run_pages(a.root, a.jobs)
@@ -39,8 +40,10 @@ def main(argv=None):
             pipeline.run_assemble(a.root, a.jobs, a.issues)
         elif a.cmd == "compact":
             pipeline.run_compact(a.root)
-        else:
+        elif a.cmd == "search":
             pipeline.run_search(a.root)
+        else:
+            pipeline.run_summary(a.root)
         return
     if a.cmd == "fetch":
         from . import fetch
