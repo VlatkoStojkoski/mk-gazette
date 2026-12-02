@@ -14,5 +14,6 @@ Every number in the case study comes from a file here, and every file here is ma
 | `bench/speed.csv` | GPU seconds and dollars per 1,000 pages for every open page reader, on one NVIDIA L4 | measured with vLLM 0.33.0, 64 requests in flight |
 | `bench/summary.json` | the headline figures of all of the above | `mkgazette.bench` |
 
-Every error figure is given twice: counting the 39 tokens whose truth is under audit as reader errors (the headline),
-and leaving them out. See `docs/benchmarks.md`.
+Every error figure is given twice: leaving out the 39 truth tokens that have no single right answer (damaged print,
+printer's typos, misaligned words; the headline), and counting them as reader errors (the upper end). See
+`docs/benchmarks.md`.

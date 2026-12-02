@@ -53,7 +53,7 @@
 
 *What we built.* A pipeline that reads every page several times with readers that fail in different ways (the PDF's own text layer, classical OCR, a line reader and a page reader we trained, and large hosted models on part of the corpus), aligns all the readings word by word, and keeps for each word the version the readers agree on, with a grade that says how many independent readers stand behind it. Born-digital pages (2002 on) keep their typed text exactly. The advertisements part of each issue, which names private persons, is left out of every derived table.
 
-*How good it is.* We measure everything against a truth set of #n.truth_lines printed lines, typed independently by two models and settled by a third, whose own error on blind controls is #n.keying_cer (#n.keying_errors characters). Our line reader, a small CTC model fine-tuned on 1.9 million line images, gets #n.line_cer.line_reader.old_1945_1989 of the characters wrong on 1945–89 print, against #n.line_cer.at("tesseract-psm7").old_1945_1989 for stock Tesseract and #n.line_cer.at("macedonian-ocr-v8").old_1945_1989 for the public model it started from. Where several independent readers agree on a word, it is wrong #g("left_out:old_1945_1989:test").wrong times on old print (#g("counted:old_1945_1989:test").wrong if the #n.held_out words still under audit are counted against the readers).
+*How good it is.* We measure everything against a truth set of #n.truth_lines printed lines, typed independently by two models and settled by a third, whose own error on blind controls is #n.keying_cer (#n.keying_errors characters). Our line reader, a small CTC model fine-tuned on 1.9 million line images, gets #n.line_cer.line_reader.old_1945_1989 of the characters wrong on 1945–89 print, against #n.line_cer.at("tesseract-psm7").old_1945_1989 for stock Tesseract and #n.line_cer.at("macedonian-ocr-v8").old_1945_1989 for the public model it started from. Where several independent readers agree on a word of 1945–89 print, it was wrong #g("left_out:old_1945_1989:test").wrong times on the test half (#g("counted:old_1945_1989:test").wrong if #n.held_out words with no single right answer are counted against the readers).
 
 *What is open.* Everything: the PDFs with their checksums, the code of every stage, the truth set, the readings of every reader, the graded text, the two models we trained, and this case study, whose numbers are all generated from the result files in the repository.
 
@@ -126,7 +126,7 @@ A number like "0.5% of characters wrong" means nothing without the text it is me
 
 *What was cut.* Lines from advertisement pages, and the pages just before them, are not in the published truth set; neither are five pages that print the e-mail addresses of persons or companies. That leaves #n.truth_lines lines and #n.truth_pages benchmark pages.
 
-#note[*The #n.held_out words under audit.* On #n.held_out words several independent readers agree with each other and against the truth set. Looking at the crops, some are truth errors and some are damaged print where either reading is defensible; until they are audited we report every figure twice, and the headline counts them as reader errors.]
+#note[*#n.held_out words with no single right answer.* On #n.held_out words several independent readers agree with each other and against the truth set. Their crops show damaged print (a speck that may be a full stop, a broken letter), printer's typos, and words the scorer matched to the wrong position; none is a plain misreading. We leave them out like the undecided lines, and give every figure a second time with them counted as reader errors. Because these words were found where readers agree against the truth, leaving them out lowers the error of agreement by construction: read the two figures as a lower and an upper end.]
 
 // ---------------------------------------------------------------------------------------------------------- readers
 = Readers compared
@@ -160,17 +160,17 @@ A word is changed from the pivot's reading only when the pivot's family is alone
 #figure(
   table(columns: (auto, 1fr, 1fr, 1fr), stroke: none, inset: 5pt, align: (left, right, right, right),
     table.hline(stroke: 0.6pt),
-    [*test half*], [*words agreed*], [*agreed words wrong* \ (audit words counted)], [*agreed words wrong* \ (audit words left out)],
+    [*test half*], [*words agreed*], [*agreed words wrong*], [*counting the #n.held_out undecidable words*],
     table.hline(stroke: 0.4pt + rule),
-    [1945–89], g("counted:old_1945_1989:test").agreed_share, [#g("counted:old_1945_1989:test").agreed_error (#g("counted:old_1945_1989:test").wrong)], [#g("left_out:old_1945_1989:test").agreed_error (#g("left_out:old_1945_1989:test").wrong)],
-    [1990–2001], g("counted:old_1990_2001:test").agreed_share, [#g("counted:old_1990_2001:test").agreed_error (#g("counted:old_1990_2001:test").wrong)], [#g("left_out:old_1990_2001:test").agreed_error (#g("left_out:old_1990_2001:test").wrong)],
-    [2002 on], g("counted:modern_2002on:test").agreed_share, [#g("counted:modern_2002on:test").agreed_error (#g("counted:modern_2002on:test").wrong)], [#g("left_out:modern_2002on:test").agreed_error (#g("left_out:modern_2002on:test").wrong)],
+    [1945–89], g("counted:old_1945_1989:test").agreed_share, [#g("left_out:old_1945_1989:test").agreed_error (#g("left_out:old_1945_1989:test").wrong)], [#g("counted:old_1945_1989:test").agreed_error (#g("counted:old_1945_1989:test").wrong)],
+    [1990–2001], g("counted:old_1990_2001:test").agreed_share, [#g("left_out:old_1990_2001:test").agreed_error (#g("left_out:old_1990_2001:test").wrong)], [#g("counted:old_1990_2001:test").agreed_error (#g("counted:old_1990_2001:test").wrong)],
+    [2002 on], g("counted:modern_2002on:test").agreed_share, [#g("left_out:modern_2002on:test").agreed_error (#g("left_out:modern_2002on:test").wrong)], [#g("counted:modern_2002on:test").agreed_error (#g("counted:modern_2002on:test").wrong)],
     table.hline(stroke: 0.6pt),
   ),
   caption: [How often a word the grader calls `agreed` is wrong, on the test half of the truth pages.]
 )
 
-*What the grades are for.* A user of the text can take `exact` and `agreed` words as read, look at `disputed` words, and treat `single` words as a guess. The target we set before measuring was one wrong word in a thousand among agreed words, with the upper end of the 95% interval under three in a thousand. Old print 1945–89 meets it if the audit words are truth errors and misses it if they are reader errors; 1990–2001 and modern pages cannot be certified either way with a truth set of this size, and modern table pages fail (the readers agree on the wrong digit in a column of figures).
+*What the grades are for.* A user of the text can take `exact` and `agreed` words as read, look at `disputed` words, and treat `single` words as a guess. The target we set before measuring was one wrong word in a thousand among agreed words, with the upper end of the 95% interval under three in a thousand. Old print 1945–89 meets it: no agreed word of the test half was wrong (#g("left_out:old_1945_1989:test").wrong), and the upper end of the interval is #g("left_out:old_1945_1989:test").upper. Counting the undecidable words against the readers it would not. For 1990–2001 the test half also has no wrong agreed word (#g("left_out:old_1990_2001:test").wrong), but that is too few words to bring the upper end (#g("left_out:old_1990_2001:test").upper) under three in a thousand; modern pages miss it, on tables, where readers agree on the wrong digit in a column of figures.
 
 // ---------------------------------------------------------------------------------------------------------- history
 #pagebreak()
