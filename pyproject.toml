@@ -9,7 +9,7 @@ description = "The Official Gazette of North Macedonia, 1945-2025: every free is
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.11"
-dependencies = ["pypdfium2>=4.30", "huggingface_hub>=0.26"]
+dependencies = ["pypdfium2>=4.30", "pymupdf==2.1.*", "huggingface_hub>=0.26"]
 
 [project.scripts]
 gz = "mkgazette.cli:main"

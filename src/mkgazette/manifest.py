@@ -3,6 +3,7 @@
 Inputs
   data/source/GetIssuesByYear-<year>.json    the publisher's lists (see data/source/README.md)
   data/manifest/corrections.csv              listings whose PDF is not the issue the list says (read off the masthead)
+  data/manifest/split.csv                    each PDF's half (dev | test) and held_out group (see data/manifest/README.md)
   a folder of PDFs named <FileName>.pdf      only for `build`: hashes, sizes and page counts are measured from it
 Output
   data/manifest/issues.csv
@@ -24,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "data" / "source"
 MANIFEST = ROOT / "data" / "manifest"
 COLUMNS = ["issue", "series", "year", "number", "month", "status", "same_as", "file_name", "url",
-           "sha256", "bytes", "pages", "hf_path", "note"]
+           "sha256", "bytes", "pages", "half", "held_out", "hf_path", "note"]
 MONTHS = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER",
           "NOVEMBER", "DECEMBER"]
 
@@ -52,6 +53,12 @@ def read_corrections():
             for r in csv.DictReader(fh):
                 out[r["file_name"]] = r
     return out
+
+
+def read_split():
+    """sha256 -> (half, held_out)."""
+    with (MANIFEST / "split.csv").open(encoding="utf-8") as fh:
+        return {r["sha256"]: (r["half"], r["held_out"]) for r in csv.DictReader(fh)}
 
 
 def page_count(path: Path) -> int:
@@ -100,8 +107,10 @@ def build(pdf_dir: Path, out: Path = MANIFEST / "issues.csv"):
             r["status"], r["same_as"] = "duplicate", first_by_hash[m[0]]
         else:
             first_by_hash[m[0]] = r["issue"]
+    split = read_split()
     for r in rows:
         r["hf_path"] = f"pdf/{r['series']}/{r['year']}/{r['issue']}.pdf" if r["status"] == "ok" else ""
+        r["half"], r["held_out"] = split.get(r["sha256"], ("", "")) if r["status"] == "ok" else ("", "")
     ids = [r["issue"] for r in rows if r["status"] == "ok"]
     dup = {i for i in ids if ids.count(i) > 1}
     if dup:
