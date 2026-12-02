@@ -64,9 +64,15 @@
 
 An issue of the Gazette is a PDF of a few to a few hundred pages. Seven titles appear in the free collection: the republic's own gazette under the name of each state (Federal Macedonia 1945–46, the People's Republic 1945–63, the Socialist Republic 1963–91, the Republic of Macedonia 1991–2019, the Republic of North Macedonia since 2019) and the Macedonian edition of the federal Yugoslav gazette (1945–91). The publisher's own list of issues and every PDF's SHA-256 are in the repository (`data/source`, `data/manifest`); six listings point at the wrong PDF and are corrected from the printed mastheads.
 
-#if c != none [
-  #figure(image("out/corpus.svg", width: 100%), caption: [Pages per year and how their text is obtained.])
-]
+#figure(
+  grid(columns: (1fr, 1fr, 1fr), gutter: 8pt,
+    box(stroke: 0.5pt + rule, image("img/nrm-1952-035-p1.jpg", width: 100%)),
+    box(stroke: 0.5pt + rule, image("img/rm-1997-020-p1.jpg", width: 100%)),
+    box(stroke: 0.5pt + rule, image("img/rsm-2021-054-p1.jpg", width: 100%))),
+  caption: [First pages of three issues: 1952 (a scan with the Gazette's own OCR layer under it), 1997 (a scan), 2021 (typed text: copied exactly).]
+)
+
+#figure(image("out/corpus.svg", width: 100%), caption: [Pages per year and how their text is obtained. Advertisement pages are shown, but nothing is derived from them.])
 
 Pages come in three kinds, and each takes a different path:
 
