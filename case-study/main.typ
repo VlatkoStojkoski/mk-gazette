@@ -49,7 +49,7 @@
 // ------------------------------------------------------------------------------------------------------------ summary
 = In one page
 
-*What.* The Official Gazette (#emph[Службен весник]) is where North Macedonia publishes its laws, decrees, decisions of the Constitutional Court, appointments and treaties. Its publisher offers every issue from 1945 to the previous year free, as PDFs: #n.issues issues, #n.pages pages, #n.gb GB. About two thirds of those pages are pictures of print, scanned from bound volumes, in Macedonian Cyrillic, with Albanian, Serbo-Croatian and Latin-script passages. Machines read it badly: stock Tesseract gets #w("tesseract") of the words wrong on our truth pages.
+*What.* The Official Gazette (#emph[Службен весник]) is where North Macedonia publishes its laws, decrees, decisions of the Constitutional Court, appointments and treaties. Its publisher offers every issue from 1945 to the previous year free, as PDFs: #n.issues issues, #n.pages pages, #n.gb GB. #n.picture_share of those pages (#n.picture_pages) are pictures of print, scanned from bound volumes, in Macedonian Cyrillic, with Albanian, Serbo-Croatian and Latin-script passages. Machines read it badly: stock Tesseract gets #w("tesseract") of the words wrong on our truth pages.
 
 *What we built.* A pipeline that reads every page several times with readers that fail in different ways (the PDF's own text layer, classical OCR, a line reader and a page reader we trained, and large hosted models on part of the corpus), aligns all the readings word by word, and keeps for each word the version the readers agree on, with a grade that says how many independent readers stand behind it. Born-digital pages (2002 on) keep their typed text exactly. The advertisements part of each issue, which names private persons, is left out of every derived table.
 
@@ -57,7 +57,7 @@
 
 *What is open.* Everything: the PDFs with their checksums, the code of every stage, the truth set, the readings of every reader, the graded text, the two models we trained, and this case study, whose numbers are all generated from the result files in the repository.
 
-*What more compute buys.* Our best open page reader at full quality takes about 7.5 GPU-seconds a page; reading all #n.pages pages with it is about 840 L4-hours, out of reach of the GPUs we could rent. With a few hundred GPU-hours: every page read by the best open readers, a page reader fine-tuned on the 32 million clean lines this corpus now has, and the same pipeline applied to the other public records of the country and to other Cyrillic gazettes (§11).
+*What more compute buys.* The best open page reader we measured takes #n.gpu_s.at("dots.mocr") GPU-seconds a page; reading all #n.picture_pages picture pages with it is about #n.l4_hours.at("dots.mocr") L4-hours, out of reach of the GPUs we could rent. With a few hundred GPU-hours: every page read by the best open readers, a page reader fine-tuned on the 32 million clean lines this corpus now has, and the same pipeline applied to the other public records of the country and to other Cyrillic gazettes (§11).
 
 // --------------------------------------------------------------------------------------------------------- material
 = The material
@@ -74,7 +74,7 @@ Pages come in three kinds, and each takes a different path:
 - *Scans with the Gazette's own OCR layer* (1945–2001): a picture of the page, with an invisible text layer the publisher made with ABBYY FineReader. That layer is one reader among several; it gets #w("pdf_layer") of the words wrong on our truth pages.
 - *Pictures only*: scans with no layer, and born-digital pages whose content is an image (tables, forms, annexes). Everything on them must be read from the image.
 
-Before 2004, and again from 2022, the free PDFs include the advertisements part (#emph[Огласен дел]): court notices, bankruptcies, company registrations, changes of name, lists of lost identity documents. The PDFs are published as the publisher issued them; every table derived from them leaves that part out, using the part boundaries of each issue (`data/structure/parts.csv`) and, on the page where the acts end and the notices begin, the printed heading.
+Before 2004, and again from 2022, the free PDFs include the advertisements part (#emph[Огласен дел]): court notices, bankruptcies, company registrations, changes of name, lists of lost identity documents: #n.ads_pages pages in all. The PDFs are published as the publisher issued them; every table derived from them leaves that part out, using the part boundaries of each issue (`data/structure/parts.csv`) and, on the page where the acts end and the notices begin, the printed heading.
 
 // --------------------------------------------------------------------------------------------------------- pipeline
 #pagebreak()
@@ -235,7 +235,7 @@ The first month was spent finding out what works. Most of what we measured befor
 
 Everything above ran on rented cloud machines: a handful of L4 GPUs at a time, often fewer, and CPUs. The binding limit was GPU time, not ideas. With more of it:
 
-+ *Read every picture page with the best open readers.* dots.mocr on all 405,379 picture pages is about 840 L4-hours; a second strong reader (LightOnOCR-3 4B) about 415. Two more strong, independent families on every page would raise the agreed share on modern pages, where the panel is thinnest.
++ *Read every picture page with the best open readers.* dots.mocr on all #n.picture_pages picture pages is about #n.l4_hours.at("dots.mocr") L4-hours; a second strong reader (LightOnOCR-3 4B) about #n.l4_hours.at("lightonocr-3-4b"). Two more strong, independent families on every page would raise the agreed share on modern pages, where the panel is thinnest.
 + *Train a page reader on this corpus's own clean text.* The line pass left 32 million line images with text that several readers agree on. A page reader fine-tuned on hundreds of thousands of such pages, from a stronger base than 2B, is the step most likely to reach hosted-model accuracy at local cost.
 + *Make it fast.* Our 2B reader already does a page in 1.4 GPU-seconds; quantisation, speculative decoding and a smaller image grid are untested here and are exactly what a local-inference effort is for. The benchmark pages and scorer in this repository measure every such change.
 + *More truth.* Another 1,500 keyed lines per era (a few dollars of model time) would certify the 1990–2001 and modern grades.

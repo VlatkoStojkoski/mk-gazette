@@ -77,8 +77,14 @@ def main():
                 "upper": pct(r["error_upper"], 2)}
     n["panels"] = pn
 
+    cs = json.loads((RES / "corpus" / "summary.json").read_text())
+    pic = sum(v for k, v in cs["pages_by_stratum"].items() if k in ("old_1945_1989", "old_1990_2001", "modern_image"))
+    n["picture_pages"] = f"{pic:,}"
+    n["picture_share"] = f"{round(100 * pic / cs['pages'])}%"
+    n["ads_pages"] = f"{cs['pages_by_kind']['advertisements']:,}"
+    n["l4_hours"] = {k: f"{round(pic * float(v['gpu_seconds_per_page']) / 3600, -1):,.0f}" for k, v in sp.items()}
     corpus = RES / "corpus" / "summary.json"
-    n["corpus"] = json.loads(corpus.read_text()) if corpus.exists() else None
+    n["corpus"] = cs if "tokens" in cs else None
     (HERE / "out").mkdir(exist_ok=True)
     (HERE / "out" / "numbers.json").write_text(json.dumps(n, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     print("numbers:", len(json.dumps(n)), "bytes")
