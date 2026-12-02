@@ -31,4 +31,4 @@ gz = "mkgazette.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-mkgazette = ["certs/*.pem"]
+mkgazette = ["certs/*.pem", "grade_rules.json"]

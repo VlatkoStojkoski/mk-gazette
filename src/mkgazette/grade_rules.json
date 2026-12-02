@@ -1,0 +1,26 @@
+{
+ "about": "Frozen tables of the grader (grade.py). They were chosen once, on the truth set, and are not tuned per page or per issue. The procedure that derives them from the benchmark outputs is published with the benchmarks.",
+ "pivot_note": "Per era and page class, the readers in the order the chosen text is taken from: the first one that has a reading of the page is the pivot. Ranked by the share of truth-set tokens each reader gave right on the 162 benchmark pages (both halves of the truth set; 42 truth words whose keying was in doubt held out), among readers with at least 300 truth tokens on at least 2 pages of that era or class; the others follow in the era's order. Shares right: 1945-1989 line_reader .9841, page_reader .9643, pdf_layer .9470, tess_ft .9397, indra .9191; 1990-2001 line_reader .9885, indra .9785, page_reader .9691, pdf_layer .9424; 1990-2001 scans without a layer tess_ft .9637, line_reader .9431, tesseract .9400; modern image pages indra .9727, line_reader .9654, page_reader .9557; modern image_only_bd line_reader .9777 = page_reader .9777 (line_reader first: it drops no line); modern image_only_scanned line_reader .9881, page_reader .9684, indra .9674; modern layer_raster indra .9837, line_reader .9169, page_reader .9153. Haiku reads were made in two runs, ranked apart; `haiku` stands where the better ranked of the two stood. A page class with no row of its own uses its era's row.",
+ "pivot": {
+  "old_1945_1989": ["line_reader", "haiku", "page_reader", "pdf_layer", "tess_ft", "indra", "tesseract", "tesseract_300", "page_reader_08b"],
+  "old_1990_2001": ["line_reader", "pdf_layer", "page_reader", "indra", "tess_ft", "tesseract", "tesseract_300", "haiku", "page_reader_08b"],
+  "old_1990_2001/image_only_scanned": ["tess_ft", "line_reader", "tesseract", "page_reader", "tesseract_300", "haiku", "indra", "page_reader_08b", "pdf_layer"],
+  "modern_2002on": ["indra", "line_reader", "page_reader", "tesseract_300", "tesseract", "pdf_layer", "haiku", "page_reader_08b", "tess_ft"],
+  "modern_2002on/image_only_bd": ["line_reader", "page_reader", "indra", "tesseract", "tesseract_300", "haiku", "page_reader_08b", "pdf_layer", "tess_ft"],
+  "modern_2002on/image_only_scanned": ["line_reader", "page_reader", "indra", "tesseract_300", "tesseract", "haiku", "page_reader_08b", "pdf_layer", "tess_ft"],
+  "modern_2002on/layer_raster": ["indra", "line_reader", "page_reader", "tesseract_300", "tesseract", "pdf_layer", "haiku", "page_reader_08b", "tess_ft"]
+ },
+ "agree_note": "AGREE: when the families giving a token make it `agreed`. Each era has one or more alternatives; one is enough. `kinds` counts different kinds of reader, `families` different families. Chosen in two steps. (1) agree_benchmark: this grader's choice was simulated on every truth-set token of the 162 benchmark pages, with each reader's token through the truth line, and the loosest candidate rule was kept whose error of agreement was at most 0.3% both with the page readers the corpus has and with none. (2) The grader itself was then run on the truth set and each rule tightened while its error on the truth set's DEVELOPMENT half was above 0.1% and its development coverage stayed at least 75%; the TEST half is the independent figure. Development half, as frozen: 1945-1989 four families 0.067% wrong (2 of 2,980 agreed tokens) at 92.6% agreed; 1990-2001 four families 0.259% (3 of 1,159) at 87.1%, where the same three tokens (a truth line located in the wrong place) survive every tighter variant, so the loosest is kept; modern three kinds and four families 0% (0 of 795) at 79.8%.",
+ "agree": {
+  "old_1945_1989": [{"families": 4}],
+  "old_1990_2001": [{"families": 4}],
+  "modern_2002on": [{"kinds": 3, "families": 4}]
+ },
+ "agree_benchmark": {
+  "old_1945_1989": [{"kinds": 3}, {"families": 4}],
+  "old_1990_2001": [{"kinds": 3}, {"families": 3}],
+  "modern_2002on": [{"kinds": 3}, {"families": 3}]
+ },
+ "tie_note": "When several readings give the winning alternative of a vote, the text is taken from one that keeps the printed line breaks, then by this fixed order of readers, then the oldest read of a reader first.",
+ "tie_order": ["haiku", "indra", "pdf_layer", "line_reader", "page_reader", "page_reader_08b", "tesseract", "tesseract_300", "tess_ft"]
+}
