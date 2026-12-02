@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mk-gazette"
+version = "1.0.0.dev0"
+description = "The Official Gazette of North Macedonia, 1945-2025: every free issue, read and graded token by token"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+gz = "mkgazette.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

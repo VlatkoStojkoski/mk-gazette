@@ -1,0 +1,996 @@
+[
+ {
+  "file": "GetIssuesByYear-2007.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2007
+  },
+  "fetched_at": "2026-10-30T02:15:15+00:00",
+  "status": 200,
+  "sha256": "9b4ff3a3697607245044c605f3f575263f0d930ad5535f265c73eed4705c5cf2",
+  "bytes": 27854
+ },
+ {
+  "file": "GetIssuesByYear-1956.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1956
+  },
+  "fetched_at": "2026-10-30T02:17:16+00:00",
+  "status": 200,
+  "sha256": "f7672c49bf5b6dd64fd76e1cacaf0ac9d6e7bca4427e463adb57f83885d55f83",
+  "bytes": 15596
+ },
+ {
+  "file": "GetIssuesByYear-1950.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1950
+  },
+  "fetched_at": "2026-10-30T02:17:31+00:00",
+  "status": 200,
+  "sha256": "64ca391a79135e9cb74ea2ba932fb44eccd50ec7c9aa06d45cb89613707daa3d",
+  "bytes": 18480
+ },
+ {
+  "file": "GetIssuesByYear-2005.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2005
+  },
+  "fetched_at": "2026-10-30T02:15:20+00:00",
+  "status": 200,
+  "sha256": "4250dbd2e14ccea4a59b6cb619fd1b3b77f85fae29460bbe33790d7cf887f591",
+  "bytes": 20841
+ },
+ {
+  "file": "GetIssuesByYear-1945.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1945
+  },
+  "fetched_at": "2026-10-30T02:17:43+00:00",
+  "status": 200,
+  "sha256": "b9cfb1a766a80028aeb124c82ce0ea114e14af0a9aefc3bbbb5ca97734565071",
+  "bytes": 14382
+ },
+ {
+  "file": "GetIssuesByYear-1975.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1975
+  },
+  "fetched_at": "2026-10-30T02:16:29+00:00",
+  "status": 200,
+  "sha256": "182e9f5ea1d100352c21c6a112e8a178b7477bce4309c34e1e6d4766d7c30f39",
+  "bytes": 18858
+ },
+ {
+  "file": "GetIssuesByYear-2023.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2023
+  },
+  "fetched_at": "2026-10-30T02:14:35+00:00",
+  "status": 200,
+  "sha256": "fd70788d1250491a4530e4ac9abba452e215577be7764ffa3250f4ddf9efffe9",
+  "bytes": 50018
+ },
+ {
+  "file": "GetIssuesByYear-1995.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1995
+  },
+  "fetched_at": "2026-10-30T02:14:16+00:00",
+  "status": 200,
+  "sha256": "05d5aa7d7aa40bb85563193873cfb6eb18c56ed94fa10c65bdd8d5f5a4dc3b40",
+  "bytes": 11469
+ },
+ {
+  "file": "GetIssuesByYear-1961.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1961
+  },
+  "fetched_at": "2026-10-30T02:17:04+00:00",
+  "status": 200,
+  "sha256": "ffd0437be52a438b9726934bcf05c6bf31fe247b2683760bf606608416636c30",
+  "bytes": 16636
+ },
+ {
+  "file": "GetIssuesByYear-1983.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1983
+  },
+  "fetched_at": "2026-10-30T02:16:10+00:00",
+  "status": 200,
+  "sha256": "e47f4a68e4ea427216f0e52e84ec046e153334941fb6c8feed5a8618976e137e",
+  "bytes": 18666
+ },
+ {
+  "file": "GetIssuesByYear-1957.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1957
+  },
+  "fetched_at": "2026-10-30T02:17:13+00:00",
+  "status": 200,
+  "sha256": "c70eb8d939eb035cc225ccf2e1abfbc0377c03368401705f48d3dcf261647012",
+  "bytes": 16646
+ },
+ {
+  "file": "GetIssuesByYear-1985.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1985
+  },
+  "fetched_at": "2026-10-30T02:16:05+00:00",
+  "status": 200,
+  "sha256": "0e5d2eda259d20a4fcc8b85eb866cef5f038e403c05a8dc518d4ce98e232b3e2",
+  "bytes": 20912
+ },
+ {
+  "file": "GetIssuesByYear-1992.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1992
+  },
+  "fetched_at": "2026-10-30T02:15:48+00:00",
+  "status": 200,
+  "sha256": "9194892e8e166e0b2b04b6e69301570fd9f95290e9940daf0fee605bbc9ea3ea",
+  "bytes": 14533
+ },
+ {
+  "file": "GetIssuesByYear-1948.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1948
+  },
+  "fetched_at": "2026-10-30T02:17:36+00:00",
+  "status": 200,
+  "sha256": "e26e0bd7cae2fcb743244cacf85475f8ab353c58cd8fcbe8d9387cf7a39f37ef",
+  "bytes": 26525
+ },
+ {
+  "file": "GetIssuesByYear-1998.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1998
+  },
+  "fetched_at": "2026-10-30T02:15:37+00:00",
+  "status": 200,
+  "sha256": "c401169b0424ed51c8cfd73d7b18d4c4ee1ccd03877c2bfbc70c850197a8a8a7",
+  "bytes": 11290
+ },
+ {
+  "file": "GetIssuesByYear-1973.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1973
+  },
+  "fetched_at": "2026-10-30T02:16:34+00:00",
+  "status": 200,
+  "sha256": "fce0a0d8e233883e41f58e2bc38f0ec73eb9c32efb85de73e1112ac5a720192e",
+  "bytes": 20393
+ },
+ {
+  "file": "GetIssuesByYear-1964.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1964
+  },
+  "fetched_at": "2026-10-30T02:16:56+00:00",
+  "status": 200,
+  "sha256": "1b9485159e5536cafecded188e78a6beaac2ca593f552b03bc53004863d89c1d",
+  "bytes": 16810
+ },
+ {
+  "file": "GetIssuesByYear-1990.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1990
+  },
+  "fetched_at": "2026-10-30T02:15:53+00:00",
+  "status": 200,
+  "sha256": "7c54c2decf95ef7e2fcf004e7641f3eb22ec1686aadf4e922b064a6a8c933dab",
+  "bytes": 22969
+ },
+ {
+  "file": "GetIssuesByYear-2014.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2014
+  },
+  "fetched_at": "2026-10-30T02:14:58+00:00",
+  "status": 200,
+  "sha256": "fe2536a92e37745681eba1cf000d636faf4b85e54a980710a87a465a4366db44",
+  "bytes": 34916
+ },
+ {
+  "file": "GetIssuesByYear-2025.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2025
+  },
+  "fetched_at": "2026-10-30T02:14:13+00:00",
+  "status": 200,
+  "sha256": "981376ee418cee0322cb7a9cd939a48b05580af1079087f46baee2a2b727c8a4",
+  "bytes": 47062
+ },
+ {
+  "file": "GetIssuesByYear-1951.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1951
+  },
+  "fetched_at": "2026-10-30T02:17:28+00:00",
+  "status": 200,
+  "sha256": "68aa65de1e9df042d908ac5ddbe7b35a33b3eb4c71b5cd9746a76def1c1d389f",
+  "bytes": 15772
+ },
+ {
+  "file": "GetIssuesByYear-2002.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2002
+  },
+  "fetched_at": "2026-10-30T02:15:27+00:00",
+  "status": 200,
+  "sha256": "06bd617ca3b2bfdc636b10d2ba3a9ca624c7e443c3ccc3ee372836aa2968cfbc",
+  "bytes": 16882
+ },
+ {
+  "file": "GetIssuesByYear-2024.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2024
+  },
+  "fetched_at": "2026-10-30T02:14:32+00:00",
+  "status": 200,
+  "sha256": "665b64446294bbb5de3f5f452fa09e6b82e235c2b433ed0daf44d33e52a984a9",
+  "bytes": 48313
+ },
+ {
+  "file": "GetIssuesByYear-1994.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1994
+  },
+  "fetched_at": "2026-10-30T02:15:44+00:00",
+  "status": 200,
+  "sha256": "ea395f47c06082425170cf1ac808bd2f8f10ca1e3195c73931e47ee9297df5ec",
+  "bytes": 12316
+ },
+ {
+  "file": "GetIssuesByYear-1977.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1977
+  },
+  "fetched_at": "2026-10-30T02:16:24+00:00",
+  "status": 200,
+  "sha256": "88d23b61bc57089c20f2fb19c662e633f8443c7ad8fc2a26982afe754b524cfe",
+  "bytes": 19022
+ },
+ {
+  "file": "GetIssuesByYear-2016.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2016
+  },
+  "fetched_at": "2026-10-30T02:14:53+00:00",
+  "status": 200,
+  "sha256": "0b458b30ea2b3e22a34b3685bad12b8c702bdb2f2f75fa83353be1db3d63f1d5",
+  "bytes": 38959
+ },
+ {
+  "file": "GetIssuesByYear-2020.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2020
+  },
+  "fetched_at": "2026-10-30T02:14:43+00:00",
+  "status": 200,
+  "sha256": "1f6204a13f0cfd05a0bde0456f21671850611e5ecc05c536a55d360aac3caef9",
+  "bytes": 55364
+ },
+ {
+  "file": "GetIssueYears.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssueYears",
+  "method": "POST",
+  "body": {},
+  "fetched_at": "2026-10-30T02:14:05+00:00",
+  "status": 200,
+  "sha256": "95d17ac27ea6aeac80828a8a61a1bbe50201d74ffffe4ac13444b22cab485abe",
+  "bytes": 1313
+ },
+ {
+  "file": "GetIssuesByYear-1996.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1996
+  },
+  "fetched_at": "2026-10-30T02:15:42+00:00",
+  "status": 200,
+  "sha256": "57a504890d8934b2a29f7a6af35219205e5587dac35494a48b1eb3f6f8ab2388",
+  "bytes": 12663
+ },
+ {
+  "file": "GetIssuesByYear-1946.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1946
+  },
+  "fetched_at": "2026-10-30T02:17:41+00:00",
+  "status": 200,
+  "sha256": "fa89afe5ce2d6c7067289d584692260783aac68ff29bba71b32c6250db6779a6",
+  "bytes": 24274
+ },
+ {
+  "file": "GetIssuesByYear-1944.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1944
+  },
+  "fetched_at": "2026-10-30T02:17:46+00:00",
+  "status": 200,
+  "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "bytes": 2
+ },
+ {
+  "file": "GetIssuesByYear-2004.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2004
+  },
+  "fetched_at": "2026-10-30T02:15:22+00:00",
+  "status": 200,
+  "sha256": "550b4a214be67c0a71f257a6a937d92696637a2bb6e4c88286dd84d18aa0435e",
+  "bytes": 16908
+ },
+ {
+  "file": "GetIssuesByYear-1953.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1953
+  },
+  "fetched_at": "2026-10-30T02:17:23+00:00",
+  "status": 200,
+  "sha256": "8dde95843824df92f5c451a21bc1c7f25d07d7abf80a08315861ae1e55d2819f",
+  "bytes": 17343
+ },
+ {
+  "file": "GetIssuesByYear-1987.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1987
+  },
+  "fetched_at": "2026-10-30T02:16:00+00:00",
+  "status": 200,
+  "sha256": "bed1f3fbb3a8ce46586ec0fecaf2d6c4dc385139f3eceab580220614941cea6f",
+  "bytes": 23631
+ },
+ {
+  "file": "GetIssuesByYear-2015.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2015
+  },
+  "fetched_at": "2026-10-30T02:14:55+00:00",
+  "status": 200,
+  "sha256": "4efd2c27919c37149a07c026d3b70e7b06e9050666a59a1096496bc805889c31",
+  "bytes": 39836
+ },
+ {
+  "file": "GetIssuesByYear-1959.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1959
+  },
+  "fetched_at": "2026-10-30T02:17:08+00:00",
+  "status": 200,
+  "sha256": "60ffdc806a5c3d8ccf6e99846214bdd885297ac8f0243c4308c26c351d458229",
+  "bytes": 16991
+ },
+ {
+  "file": "GetIssuesByYear-2006.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2006
+  },
+  "fetched_at": "2026-10-30T02:15:17+00:00",
+  "status": 200,
+  "sha256": "7472b0e9f50f1ee2280f901bd3183b04f5a3ee32b35310ed7046fbe8426f744a",
+  "bytes": 24091
+ },
+ {
+  "file": "GetIssuesByYear-2021.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2021
+  },
+  "fetched_at": "2026-10-30T02:14:40+00:00",
+  "status": 200,
+  "sha256": "7fa5067eef41828fba1b183c0c55f4f4daf1807731c7af586e81d1336d80250d",
+  "bytes": 52420
+ },
+ {
+  "file": "GetIssuesByYear-2018.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2018
+  },
+  "fetched_at": "2026-10-30T02:14:48+00:00",
+  "status": 200,
+  "sha256": "5534a613bd59b720f5d6717603cd1aff927234b7701683f835be915fd74b4ef9",
+  "bytes": 42751
+ },
+ {
+  "file": "GetIssuesByYear-1980.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1980
+  },
+  "fetched_at": "2026-10-30T02:16:17+00:00",
+  "status": 200,
+  "sha256": "87271061efad5b26e913e2997b900c31ab693373494d7a422581e3f96f48ef80",
+  "bytes": 20378
+ },
+ {
+  "file": "GetIssuesByYear-1969.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1969
+  },
+  "fetched_at": "2026-10-30T02:16:44+00:00",
+  "status": 200,
+  "sha256": "c89362f7b3594e98713041c6e5dd35483c0faad5db09a8dbd450fbc65a03b460",
+  "bytes": 17667
+ },
+ {
+  "file": "GetIssuesByYear-1955.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1955
+  },
+  "fetched_at": "2026-10-30T02:17:18+00:00",
+  "status": 200,
+  "sha256": "01086acd7e551f0da79df9ca7c0b2319b14a86fa68c1dae0023b02730ebfa23d",
+  "bytes": 17140
+ },
+ {
+  "file": "GetIssuesByYear-2011.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2011
+  },
+  "fetched_at": "2026-10-30T02:15:06+00:00",
+  "status": 200,
+  "sha256": "1295e9942c36d69c63e9181667bffec1e3b17ffca3b3e53aa776b9dea2bf02c2",
+  "bytes": 31984
+ },
+ {
+  "file": "GetIssuesByYear-2019.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2019
+  },
+  "fetched_at": "2026-10-30T02:14:46+00:00",
+  "status": 200,
+  "sha256": "58ec4d95e4b6274db280ae4f791bfc9bd07a49fd32b53885e662ab66c318e886",
+  "bytes": 48724
+ },
+ {
+  "file": "GetIssuesByYear-1958.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1958
+  },
+  "fetched_at": "2026-10-30T02:17:11+00:00",
+  "status": 200,
+  "sha256": "9d4523da00c64c3d7675dfad8965901c8cdc98ca1491915a4a112fad596a58b0",
+  "bytes": 15609
+ },
+ {
+  "file": "GetIssuesByYear-1965.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1965
+  },
+  "fetched_at": "2026-10-30T02:16:54+00:00",
+  "status": 200,
+  "sha256": "2f9544a53974b63b483159e8860f262da161a742c0af94b1e48427adb10df721",
+  "bytes": 17477
+ },
+ {
+  "file": "GetIssuesByYear-1986.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1986
+  },
+  "fetched_at": "2026-10-30T02:16:03+00:00",
+  "status": 200,
+  "sha256": "a742dde835c28ff33ee4f24ee2b616a7abe1d723ae6061a76c95bd9834d19f65",
+  "bytes": 20710
+ },
+ {
+  "file": "GetIssuesByYear-1967.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1967
+  },
+  "fetched_at": "2026-10-30T02:16:48+00:00",
+  "status": 200,
+  "sha256": "1af418ec72444d51be6abd9efbb040c170746990e6f1a9bbc0f35b08e5a3c535",
+  "bytes": 17156
+ },
+ {
+  "file": "GetIssuesByYear-1963.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1963
+  },
+  "fetched_at": "2026-10-30T02:16:58+00:00",
+  "status": 200,
+  "sha256": "47276224f033e354c6e6dcb3d0c22a5c71cacfc8f9a5f1b1265eaf9715bc5cc6",
+  "bytes": 16467
+ },
+ {
+  "file": "GetIssuesByYear-1988.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1988
+  },
+  "fetched_at": "2026-10-30T02:15:58+00:00",
+  "status": 200,
+  "sha256": "3145b59125f27a218dbd12218bd0c5b697b905504f910a351a498d2c8c22c9ad",
+  "bytes": 22263
+ },
+ {
+  "file": "GetIssuesByYear-1981.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1981
+  },
+  "fetched_at": "2026-10-30T02:16:15+00:00",
+  "status": 200,
+  "sha256": "fa028bdebdad2ec1694cac01afe4b1cf13dbfa648f9690f9f86044629adbc3ff",
+  "bytes": 20058
+ },
+ {
+  "file": "GetIssuesByYear-2022.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2022
+  },
+  "fetched_at": "2026-10-30T02:14:38+00:00",
+  "status": 200,
+  "sha256": "5f3a45dc07ddf7bb0e9d33992605bc999349fbb116aceb56e1a93aa57022f244",
+  "bytes": 50521
+ },
+ {
+  "file": "GetIssuesByYear-1997.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1997
+  },
+  "fetched_at": "2026-10-30T02:15:39+00:00",
+  "status": 200,
+  "sha256": "9c20dcd09d062a2109fe08dcee14059cd9b412584c9e3ac39eab3c058fc9f515",
+  "bytes": 12319
+ },
+ {
+  "file": "GetIssuesByYear-1966.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1966
+  },
+  "fetched_at": "2026-10-30T02:16:51+00:00",
+  "status": 200,
+  "sha256": "af3fb2fafdc1b74575f50950030afce1a950ed0ea1259b90b120392e96ae624d",
+  "bytes": 15774
+ },
+ {
+  "file": "GetIssuesByYear-1999.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1999
+  },
+  "fetched_at": "2026-10-30T02:15:34+00:00",
+  "status": 200,
+  "sha256": "f82e4105839881905f14ee312c6b997d5a59caad68ec6f8c3bf1b5159270302a",
+  "bytes": 15032
+ },
+ {
+  "file": "GetIssuesByYear-1984.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1984
+  },
+  "fetched_at": "2026-10-30T02:16:07+00:00",
+  "status": 200,
+  "sha256": "5dd878bf1adb72ece0ff7143ddb36a44ea1cb8b52ff38dec6c3cd407f41817d0",
+  "bytes": 18843
+ },
+ {
+  "file": "GetIssuesByYear-1972.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1972
+  },
+  "fetched_at": "2026-10-30T02:16:36+00:00",
+  "status": 200,
+  "sha256": "6aa9721a75b1c09454d5ff39cef9ce811351a06deb1aec1cddc3c5a47474ddd7",
+  "bytes": 20407
+ },
+ {
+  "file": "GetIssuesByYear-1952.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1952
+  },
+  "fetched_at": "2026-10-30T02:17:26+00:00",
+  "status": 200,
+  "sha256": "0f16d24b3f22d01ed1641a4690585cd3e053913afab7632f064e5401790804f2",
+  "bytes": 17125
+ },
+ {
+  "file": "GetIssuesByYear-1971.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1971
+  },
+  "fetched_at": "2026-10-30T02:16:39+00:00",
+  "status": 200,
+  "sha256": "79644985ea6cb16e3c462460e6346f48c6758a9b37735a4cb0cacc32ace41c18",
+  "bytes": 18013
+ },
+ {
+  "file": "GetIssuesByYear-1993.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1993
+  },
+  "fetched_at": "2026-10-30T02:15:46+00:00",
+  "status": 200,
+  "sha256": "d7377da32f2912604a5742d788e3c097d23bcbed8058750aaf60f32a414840f5",
+  "bytes": 14176
+ },
+ {
+  "file": "GetIssuesByYear-1991.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1991
+  },
+  "fetched_at": "2026-10-30T02:15:51+00:00",
+  "status": 200,
+  "sha256": "26e25e55b781ee6f84feff627a364ec38f669c0f3e3f2bcc40a3ccdb7f066eb3",
+  "bytes": 26632
+ },
+ {
+  "file": "GetIssuesByYear-1974.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1974
+  },
+  "fetched_at": "2026-10-30T02:16:32+00:00",
+  "status": 200,
+  "sha256": "5db767df4ffa5f669f86b7be6589d327a8f6cf5cf6afd20b38e9f54a4e8bc93a",
+  "bytes": 20236
+ },
+ {
+  "file": "GetIssuesByYear-1962.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1962
+  },
+  "fetched_at": "2026-10-30T02:17:01+00:00",
+  "status": 200,
+  "sha256": "4675f9c012a27ce64d420ad939ed307fc8c34928269f436a7e6bcedc12fbef67",
+  "bytes": 16470
+ },
+ {
+  "file": "GetIssuesByYear-1968.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1968
+  },
+  "fetched_at": "2026-10-30T02:16:46+00:00",
+  "status": 200,
+  "sha256": "1d2280bdfeed5f9c3feac5b6d66b07a73227f6a1a7873bfd72e12f3acb0f6e4f",
+  "bytes": 17500
+ },
+ {
+  "file": "GetIssuesByYear-2009.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2009
+  },
+  "fetched_at": "2026-10-30T02:15:10+00:00",
+  "status": 200,
+  "sha256": "cd58ac499c710c05d648601d4091e160d61b1b6ba272bfce78b995b8216505b8",
+  "bytes": 28214
+ },
+ {
+  "file": "GetIssuesByYear-1982.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1982
+  },
+  "fetched_at": "2026-10-30T02:16:12+00:00",
+  "status": 200,
+  "sha256": "282f5f99ed8ac6539a67b7f48f5a345a5f582eb807b630d10481403ba11781fb",
+  "bytes": 21749
+ },
+ {
+  "file": "GetIssuesByYear-2001.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2001
+  },
+  "fetched_at": "2026-10-30T02:15:29+00:00",
+  "status": 200,
+  "sha256": "91b8d1a217454787b12572dc0bf41064b79d7e43b743ad2e607af01200bbce1a",
+  "bytes": 18461
+ },
+ {
+  "file": "GetIssuesByYear-1976.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1976
+  },
+  "fetched_at": "2026-10-30T02:16:27+00:00",
+  "status": 200,
+  "sha256": "65553fb6d9d3851a7789f85fee2039384af55e212513b87f0f96da84fbbc1a15",
+  "bytes": 18002
+ },
+ {
+  "file": "GetIssuesByYear-1978.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1978
+  },
+  "fetched_at": "2026-10-30T02:16:22+00:00",
+  "status": 200,
+  "sha256": "b6bc2fbca15825047cd078f3f305f24a189335427267781bb16b55b7a7feb9c0",
+  "bytes": 20214
+ },
+ {
+  "file": "GetIssuesByYear-1979.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1979
+  },
+  "fetched_at": "2026-10-30T02:16:19+00:00",
+  "status": 200,
+  "sha256": "9f60007f389216f94754140da43de62ab5febaf623d9343efe07a9eafc3aad4c",
+  "bytes": 19193
+ },
+ {
+  "file": "GetIssuesByYear-1970.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1970
+  },
+  "fetched_at": "2026-10-30T02:16:41+00:00",
+  "status": 200,
+  "sha256": "9d8683aedf139e65f10b95f4c15742de82e6909d5ef56a3e1d9f063ec2da4b9f",
+  "bytes": 16280
+ },
+ {
+  "file": "GetIssuesByYear-2000.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2000
+  },
+  "fetched_at": "2026-10-30T02:15:32+00:00",
+  "status": 200,
+  "sha256": "38f499b8f71afae81ce5ea53a6b47078df08f62f94f4b6abc8a8bae240ce4b78",
+  "bytes": 19470
+ },
+ {
+  "file": "GetIssuesByYear-2017.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2017
+  },
+  "fetched_at": "2026-10-30T02:14:51+00:00",
+  "status": 200,
+  "sha256": "3a79b7fe2e5e744697c5dd3e744a97957c84949cdc48d7769406dca9d30266ab",
+  "bytes": 34230
+ },
+ {
+  "file": "GetIssuesByYear-1960.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1960
+  },
+  "fetched_at": "2026-10-30T02:17:06+00:00",
+  "status": 200,
+  "sha256": "0c6ca342b041492cb515d6a9c36702277de5694cdcaa86db1d57e96227f40ede",
+  "bytes": 16299
+ },
+ {
+  "file": "GetIssuesByYear-1947.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1947
+  },
+  "fetched_at": "2026-10-30T02:17:38+00:00",
+  "status": 200,
+  "sha256": "86dace662f9a81ca5fe7d78f5a1a643901e0bd64ddd3c21b4e3cfa336b395261",
+  "bytes": 25490
+ },
+ {
+  "file": "GetIssuesByYear-1989.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1989
+  },
+  "fetched_at": "2026-10-30T02:15:56+00:00",
+  "status": 200,
+  "sha256": "bc8d8feee2680dc7c99e36e564e45e5fc33b13db1ec986387ee573d3cc3956e2",
+  "bytes": 23654
+ },
+ {
+  "file": "GetIssuesByYear-1949.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1949
+  },
+  "fetched_at": "2026-10-30T02:17:33+00:00",
+  "status": 200,
+  "sha256": "70c7ded63bc2e9389a9dd238000d7deb85eb72b6401fbab46ffbf4ff6919cdf0",
+  "bytes": 23873
+ },
+ {
+  "file": "GetIssuesByYear-1954.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 1954
+  },
+  "fetched_at": "2026-10-30T02:17:21+00:00",
+  "status": 200,
+  "sha256": "8c8b0c69d1bc434a9f9fe6a4cd6f0367b1d972250a597e1bcd89220d631bd4ea",
+  "bytes": 16981
+ },
+ {
+  "file": "GetIssuesByYear-2010.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2010
+  },
+  "fetched_at": "2026-10-30T02:15:08+00:00",
+  "status": 200,
+  "sha256": "481cdd9c2014644780cd98d041d2bd95922957f764cd2703a1d436f729a25718",
+  "bytes": 29744
+ },
+ {
+  "file": "GetIssuesByYear-2012.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2012
+  },
+  "fetched_at": "2026-10-30T02:15:03+00:00",
+  "status": 200,
+  "sha256": "e50eec7ff156ef7a2434ece2f00dffdd1f125c6187d24f357942dbf522f7c864",
+  "bytes": 29935
+ },
+ {
+  "file": "GetIssuesByYear-2008.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2008
+  },
+  "fetched_at": "2026-10-30T02:15:13+00:00",
+  "status": 200,
+  "sha256": "7f4df7afec587f1a7e9f0e54b73f8f0baceb2f52002568378589ab643255e6f9",
+  "bytes": 29072
+ },
+ {
+  "file": "GetIssuesByYear-2013.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2013
+  },
+  "fetched_at": "2026-10-30T02:15:00+00:00",
+  "status": 200,
+  "sha256": "e9eee9f79628edd7fa1df9953be50fe751e3b88b2597c59b7a4b5a645e6b9012",
+  "bytes": 32664
+ },
+ {
+  "file": "GetIssuesByYear-2003.json",
+  "url": "https://slvesnik.com.mk/FreeIssue/GetIssuesByYear",
+  "method": "POST",
+  "body": {
+   "year": 2003
+  },
+  "fetched_at": "2026-10-30T02:15:25+00:00",
+  "status": 200,
+  "sha256": "2fdd21bd0ec39fe0bd7d3aad05a5e90318f8e9b6281c6b2d39a61fd1fcb15df0",
+  "bytes": 14868
+ }
+]
