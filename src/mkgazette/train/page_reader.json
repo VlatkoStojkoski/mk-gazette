@@ -1,0 +1,48 @@
+{
+ "about": "The settings the shipped page reader was trained with (train.page_reader.train reads them). `lora` is copied field for field from the adapter's adapter_config.json; the rest from the training log.",
+ "base_model": {
+  "repo": "Qwen/Qwen3.5-2B-Base",
+  "revision": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c",
+  "licence": "Apache-2.0"
+ },
+ "mode": "lora",
+ "lora": {
+  "r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "bias": "none",
+  "target_modules": ".*(language_model|model\\.layers).*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj|in_proj_qkvz|in_proj_ba|in_proj_qkv|in_proj_z|in_proj_a|in_proj_b|out_proj)"
+ },
+ "size": "6000",
+ "examples": 7480,
+ "steps": 935,
+ "trainable_parameters": 16819200,
+ "lr": 0.0001,
+ "weight_decay": 0.0,
+ "optimizer": "torch AdamW (fp32 LoRA weights)",
+ "accum": 8,
+ "grad_clip": 1.0,
+ "schedule": "linear warm-up over 20 steps, then linear decay to 0 at the last step",
+ "seed": 0,
+ "dtype": "bfloat16",
+ "max_target": 3000,
+ "long_side": 1540,
+ "dpi": 200,
+ "loss_chunk": 512,
+ "val_pages": 40,
+ "checkpoint_minutes": 10,
+ "versions": {
+  "python": "3.12",
+  "torch": "2.14.0",
+  "transformers": "5.20.2",
+  "peft": "0.22.0",
+  "accelerate": "1.16.0",
+  "flash-linear-attention": "0.6.0",
+  "safetensors": "0.8.0",
+  "tokenizers": "0.23.3",
+  "pillow": "13.0.0",
+  "pymupdf": "2.1",
+  "vllm": "0.33.0"
+ },
+ "machine": "one NVIDIA L4 (24 GB), 4 vCPUs (AWS g6.xlarge spot)"
+}

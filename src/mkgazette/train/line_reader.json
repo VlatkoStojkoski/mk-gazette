@@ -1,0 +1,45 @@
+{
+ "about": "The settings the shipped line reader was trained with (train.line_reader.train reads them). `job` and `hyper` are copied field for field from the model's own training record; the rest says what they ran on.",
+ "base_model": {
+  "repo": "mjurukov/macedonian-ocr-v8",
+  "revision": "145c91a9d4a30963a8584142b282383231b9b03b",
+  "files": ["inference.json", "inference.pdiparams", "inference.yml"],
+  "licence": "CC BY 4.0 (model card); attribution required"
+ },
+ "paddleocr": {
+  "repo": "https://github.com/PaddlePaddle/PaddleOCR",
+  "branch": "release/3.3",
+  "commit": "c0522b89e2218741f174ec8b45588dec93fa66b3",
+  "commit_note": "the training machines cloned the branch, not a commit, and recorded no commit; this is the branch's head on the training day (its last commit is of 2026-01-19 and it has not moved since), read from the public repository on 2026-12-02"
+ },
+ "paddlepaddle": "paddlepaddle-gpu==3.3.1 (CUDA 12.6 build)",
+ "job": {
+  "init": "base",
+  "seed": 2,
+  "groups": ["e45", "e60", "e80", "e91", "mod", "modx"],
+  "lr": 0.00015,
+  "minutes": 110,
+  "max_steps": null,
+  "max_px": 16000,
+  "backbone": "train"
+ },
+ "hyper": {
+  "lr": 0.00015,
+  "warmup": 300,
+  "schedule": "cosine over the wall-clock budget to 2% of lr",
+  "max_px": 16000,
+  "optimizer": "Adam, L2 3e-5, gradient norm clipped at 5",
+  "backbone": "train (use_guide off: the CTC loss reaches the backbone)",
+  "batchnorm": "statistics frozen",
+  "augment": "half the batches: contrast 0.7-1.3, brightness +-25, noise sigma 2-10 on half of those",
+  "sampling": "group uniform, width bin uniform, lines uniform in the bin"
+ },
+ "min_char": 50,
+ "max_width": 3200,
+ "bin_lines": 512,
+ "classes": 205,
+ "checkpoint_minutes": 5,
+ "eval_minutes": 6,
+ "eval_lines_per_group": 250,
+ "machine": "one NVIDIA A10G (24 GB), 4 vCPUs (AWS g5.xlarge spot), shared with a second training job of the same settings from another start"
+}

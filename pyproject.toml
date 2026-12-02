@@ -35,3 +35,4 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 mkgazette = ["certs/*.pem", "grade_rules.json"]
+"mkgazette.train" = ["*.json"]
