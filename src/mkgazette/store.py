@@ -26,6 +26,58 @@ ORDER = {"pages": ("sha256", "page"), "page_text": ("sha256", "page"), "tokens":
          "lines": ("sha256", "page", "i"), "issues": ("year", "issue")}
 
 
+def _schemas():
+    import pyarrow as pa
+    s, i16, i32, i64, f32, b = pa.string(), pa.int16(), pa.int32(), pa.int64(), pa.float32(), pa.bool_()
+    li, lf, ls = pa.list_(i32), pa.list_(f32), pa.list_(s)
+    key = [("sha256", s), ("page", i32)]
+    return {
+        "issues": [("issue", s), ("series", s), ("year", i16), ("number", i32), ("month", i16), ("sha256", s), ("bytes", i64),
+                   ("pages", i32), ("half", s), ("held_out", s), ("url", s), ("hf_path", s), ("note", s), ("parts", s)],
+        "pages": key + [("pid", s), ("issue", s), ("series", s), ("year", i16), ("number", i32), ("page_class", s),
+                        ("path", s), ("stratum", s), ("half", s), ("held_out", s), ("part", s), ("rotation", i16),
+                        ("render_sha256", s), ("render_size", li), ("text_source", s), ("cut_at_heading", b),
+                        ("pivot", s), ("agreed_share", f32), ("tokens", i32), ("grade_counts", s)],
+        "page_text": key + [("issue", s), ("year", i16), ("text", s)],
+        "tokens": key + [("i", i32), ("text", s), ("grade", s), ("reader", s), ("basis", s), ("families", ls),
+                         ("box", li), ("box_source", s), ("conf", i16), ("hyphen", s)],
+        "readings": key + [("reader", s), ("n", i16), ("text", s), ("status", s), ("cut_at_heading", b), ("source", s)],
+        "tesseract_words": key + [("i", i32), ("text", s), ("conf", f32), ("box", li), ("block", i16), ("par", i16),
+                                  ("line", i16)],
+        "lines": key + [("i", i32), ("id", s), ("tesseract_key", li), ("verdict", s), ("box_200", li),
+                        ("level_box_200", li), ("box_300", li), ("rect_300", lf), ("source", s), ("ncc", f32),
+                        ("width", i32), ("height", i32), ("text", s), ("conf", pa.list_(i16)), ("start_frame", li),
+                        ("width_48", i32), ("skip", s)],
+    }
+
+
+def schema(table):
+    import pyarrow as pa
+    return pa.schema(_schemas()[table])
+
+
+def _coerce(r, sch):
+    out = {}
+    for f in sch:
+        v = r.get(f.name)
+        if v is None or v == "":
+            out[f.name] = None if v is None or str(f.type) != "string" else v
+            continue
+        t = str(f.type)
+        if t in ("int16", "int32", "int64"):
+            v = int(v)
+        elif t == "float":
+            v = float(v)
+        elif t == "string" and not isinstance(v, str):
+            v = json.dumps(v, ensure_ascii=False, sort_keys=True)
+        elif t.startswith("list<item: int"):
+            v = [int(round(x)) for x in v]
+        elif t.startswith("list<item: float"):
+            v = [float(x) for x in v]
+        out[f.name] = v
+    return out
+
+
 def write_issue(root, issue, year, tables):
     """Write one issue's rows: <root>/_issues/<year>/<issue>/<table>.jsonl.gz."""
     d = Path(root) / "_issues" / str(year) / issue
@@ -60,13 +112,11 @@ def compact(root, year, tables=TABLES):
             continue
         key = ORDER[table]
         rows.sort(key=lambda r: tuple(r.get(k) for k in key))
-        for r in rows:              # nested values that vary in shape are kept as JSON text
-            for k, v in r.items():
-                if isinstance(v, dict):
-                    r[k] = json.dumps(v, ensure_ascii=False, sort_keys=True)
+        sch = schema(table)
         out = Path(root) / table / f"{year}.parquet"
         out.parent.mkdir(parents=True, exist_ok=True)
-        pq.write_table(pa.Table.from_pylist(rows), out, compression="zstd", compression_level=6,
+        pq.write_table(pa.Table.from_pylist([_coerce(r, sch) for r in rows], schema=sch), out, compression="zstd",
+                       compression_level=6,
                        row_group_size=250_000, write_statistics=True)
 
 

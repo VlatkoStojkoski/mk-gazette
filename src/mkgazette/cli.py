@@ -18,7 +18,30 @@ def main(argv=None):
     f.add_argument("--years", help="a range, e.g. 1990-2001")
     f.add_argument("--issues", nargs="*", help="issue ids, e.g. rm-1995-012")
 
+    for name, helptext in (("pages", "the page table of every issue"), ("lexicon", "word lists of the typed text"),
+                           ("assemble", "every issue's rows of every table"), ("compact", "Parquet tables by year"),
+                           ("search", "the full-text search file")):
+        s = sub.add_parser(name, help=helptext)
+        s.add_argument("--root", type=Path, required=True, help="the working folder (see pipeline.py)")
+        if name in ("pages", "lexicon", "assemble"):
+            s.add_argument("--jobs", type=int, default=8)
+        if name == "assemble":
+            s.add_argument("--issues", nargs="*")
+
     a = ap.parse_args(argv)
+    if a.cmd in ("pages", "lexicon", "assemble", "compact", "search"):
+        from . import pipeline
+        if a.cmd == "pages":
+            pipeline.run_pages(a.root, a.jobs)
+        elif a.cmd == "lexicon":
+            pipeline.run_lexicon(a.root, a.jobs)
+        elif a.cmd == "assemble":
+            pipeline.run_assemble(a.root, a.jobs, a.issues)
+        elif a.cmd == "compact":
+            pipeline.run_compact(a.root)
+        else:
+            pipeline.run_search(a.root)
+        return
     if a.cmd == "fetch":
         from . import fetch
         years = tuple(int(x) for x in a.years.split("-")) if a.years else None

@@ -104,8 +104,9 @@ def born_digital(row, fixed, boxes, lex):
     toks = []
     for lid, line in fixed:
         box = boxes.get(lid)
-        for tok in compare.tokens(line):
-            toks.append({"text": tok, "grade": "exact", "reader": "pdf_layer", "basis": "layer", "families": ["pdf_layer"],
+        clean, spans = compare.tokens(line)
+        for a, b in spans:
+            toks.append({"text": clean[a:b], "grade": "exact", "reader": "pdf_layer", "basis": "layer", "families": ["pdf_layer"],
                          "box": box, "box_source": "pdf_line"})
     return text, toks, cut
 
