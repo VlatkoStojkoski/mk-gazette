@@ -111,25 +111,25 @@ def born_digital(row, fixed, boxes, lex):
 
 
 def read_page(row, inp: PageInputs):
-    """Grade one page read from its image. -> (graded page or None, cut readings, cut words, cut line record)"""
+    """Grade one page read from its image. -> (graded page, readings, words, line record), all above the advertisements
+    heading. The inputs are cut first and graded as cut, so grading the published tables again gives the same result."""
     issue, sha, page = row["issue"], row["sha256"], row["page"]
-    readings, reads_cut = {}, {}
+    reads_cut = {}
     for reader, reads in inp.readings.items():
         kept = []
         for r in reads:
             text, cut = _cut_text(issue, page, r.get("text") or "")
             kept.append({**r, "text": text, "cut": cut})
         reads_cut[reader] = kept
-        # grading sees the whole page: the cut is applied to its output, so the alignment is the same as without it
-        readings[reader] = [r.get("text") or "" for r in reads if r.get("status", "read") == "read"]
-    graded = grade.grade_page({k: v for k, v in readings.items() if v}, inp.line,
-                              word_rows((inp.tesseract or {}).get("words")) or None, STRATUM_ERA[row["stratum"]], row["page_class"],
-                              (inp.render or {}).get("png_sha256"))
     words = _cut_words(issue, page, (inp.tesseract or {}).get("words") or [])
     line = inp.line
     if line and line.get("lines"):
         keep = ads.keep_lines(issue, page, [l.get("text") or "" for l in line["lines"]])
         line = {**line, "lines": line["lines"][:keep]}
+    readings = {reader: [r["text"] for r in rs if r.get("status", "read") == "read" and r["text"]]
+                for reader, rs in reads_cut.items()}
+    graded = grade.grade_page({k: v for k, v in readings.items() if v}, line, word_rows(words) or None,
+                              STRATUM_ERA[row["stratum"]], row["page_class"], (inp.render or {}).get("png_sha256"))
     return graded, reads_cut, words, line
 
 
@@ -165,7 +165,8 @@ def assemble(issue_row, page_rows, doc, pdf_records, inputs: dict, lex):
             counts = {}
             for t in toks:
                 counts[t["grade"]] = counts.get(t["grade"], 0) + 1
-            prow.update(text_source="graded", cut_at_heading=len(toks) < len(graded["tokens"]), pivot=graded.get("pivot"),
+            was_cut = len(toks) < len(graded["tokens"]) or any(r["cut"] for rs in reads.values() for r in rs)
+            prow.update(text_source="graded", cut_at_heading=was_cut, pivot=graded.get("pivot"),
                         agreed_share=graded.get("agreed_share"), tokens=len(toks), grade_counts=json.dumps(counts))
             for reader, rs in reads.items():
                 for n, r in enumerate(rs):
