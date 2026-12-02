@@ -1,0 +1,709 @@
+held_out_tokens,reader,kind,family,group,half,pages,pages_whole,tok,right,missing,dtok,dright
+counted,chandra-2,open,chandra,pooled,both,127,16,10381,9992,108,600,566
+counted,chandra-2,open,chandra,pooled,dev,64,9,5495,5245,76,294,273
+counted,chandra-2,open,chandra,pooled,test,63,7,4886,4747,32,306,293
+counted,chandra-2,open,chandra,old_1945_1989,both,60,7,6117,5934,9,264,257
+counted,chandra-2,open,chandra,old_1945_1989,dev,32,4,3198,3091,5,107,104
+counted,chandra-2,open,chandra,old_1945_1989,test,28,3,2919,2843,4,157,153
+counted,chandra-2,open,chandra,old_1990_2001,both,23,4,2500,2366,68,166,155
+counted,chandra-2,open,chandra,old_1990_2001,dev,11,2,1310,1190,68,75,66
+counted,chandra-2,open,chandra,old_1990_2001,test,12,2,1190,1176,0,91,89
+counted,chandra-2,open,chandra,modern_2002on,both,44,5,1764,1692,31,170,154
+counted,chandra-2,open,chandra,modern_2002on,dev,21,3,987,964,3,112,103
+counted,chandra-2,open,chandra,modern_2002on,test,23,2,777,728,28,58,51
+counted,dots.mocr,open,dots,pooled,both,127,16,10381,10047,137,600,564
+counted,dots.mocr,open,dots,pooled,dev,64,9,5495,5294,75,294,272
+counted,dots.mocr,open,dots,pooled,test,63,7,4886,4753,62,306,292
+counted,dots.mocr,open,dots,old_1945_1989,both,60,7,6117,5964,38,264,256
+counted,dots.mocr,open,dots,old_1945_1989,dev,32,4,3198,3130,4,107,104
+counted,dots.mocr,open,dots,old_1945_1989,test,28,3,2919,2834,34,157,152
+counted,dots.mocr,open,dots,old_1990_2001,both,23,4,2500,2378,68,166,155
+counted,dots.mocr,open,dots,old_1990_2001,dev,11,2,1310,1200,68,75,66
+counted,dots.mocr,open,dots,old_1990_2001,test,12,2,1190,1178,0,91,89
+counted,dots.mocr,open,dots,modern_2002on,both,44,5,1764,1705,31,170,153
+counted,dots.mocr,open,dots,modern_2002on,dev,21,3,987,964,3,112,102
+counted,dots.mocr,open,dots,modern_2002on,test,23,2,777,741,28,58,51
+counted,haiku,claude,claude,pooled,both,63,6,3294,3090,100,186,168
+counted,haiku,claude,claude,pooled,dev,36,5,2823,2632,92,159,144
+counted,haiku,claude,claude,pooled,test,27,1,471,458,8,27,24
+counted,haiku,claude,claude,old_1945_1989,both,35,3,2509,2431,11,86,83
+counted,haiku,claude,claude,old_1945_1989,dev,23,3,2453,2375,11,84,81
+counted,haiku,claude,claude,old_1945_1989,test,12,0,56,56,0,2,2
+counted,haiku,claude,claude,old_1990_2001,both,20,2,671,554,81,50,38
+counted,haiku,claude,claude,old_1990_2001,dev,9,1,287,175,81,27,16
+counted,haiku,claude,claude,old_1990_2001,test,11,1,384,379,0,23,22
+counted,haiku,claude,claude,modern_2002on,both,8,1,114,105,8,50,47
+counted,haiku,claude,claude,modern_2002on,dev,4,1,83,82,0,48,47
+counted,haiku,claude,claude,modern_2002on,test,4,0,31,23,8,2,0
+counted,indra,classical,indra,pooled,both,127,16,10381,9620,283,600,516
+counted,indra,classical,indra,pooled,dev,64,9,5495,5043,179,294,240
+counted,indra,classical,indra,pooled,test,63,7,4886,4577,104,306,276
+counted,indra,classical,indra,old_1945_1989,both,60,7,6117,5602,133,264,221
+counted,indra,classical,indra,old_1945_1989,dev,32,4,3198,2924,67,107,83
+counted,indra,classical,indra,old_1945_1989,test,28,3,2919,2678,66,157,138
+counted,indra,classical,indra,old_1990_2001,both,23,4,2500,2305,133,166,132
+counted,indra,classical,indra,old_1990_2001,dev,11,2,1310,1152,108,75,50
+counted,indra,classical,indra,old_1990_2001,test,12,2,1190,1153,25,91,82
+counted,indra,classical,indra,modern_2002on,both,44,5,1764,1713,17,170,163
+counted,indra,classical,indra,modern_2002on,dev,21,3,987,967,4,112,107
+counted,indra,classical,indra,modern_2002on,test,23,2,777,746,13,58,56
+counted,kimi-k2.5,hosted,kimi,pooled,both,127,16,10381,9931,131,600,569
+counted,kimi-k2.5,hosted,kimi,pooled,dev,64,9,5495,5164,90,294,276
+counted,kimi-k2.5,hosted,kimi,pooled,test,63,7,4886,4767,41,306,293
+counted,kimi-k2.5,hosted,kimi,old_1945_1989,both,60,7,6117,5869,12,264,256
+counted,kimi-k2.5,hosted,kimi,old_1945_1989,dev,32,4,3198,3012,4,107,104
+counted,kimi-k2.5,hosted,kimi,old_1945_1989,test,28,3,2919,2857,8,157,152
+counted,kimi-k2.5,hosted,kimi,old_1990_2001,both,23,4,2500,2373,67,166,155
+counted,kimi-k2.5,hosted,kimi,old_1990_2001,dev,11,2,1310,1199,67,75,66
+counted,kimi-k2.5,hosted,kimi,old_1990_2001,test,12,2,1190,1174,0,91,89
+counted,kimi-k2.5,hosted,kimi,modern_2002on,both,44,5,1764,1689,52,170,158
+counted,kimi-k2.5,hosted,kimi,modern_2002on,dev,21,3,987,953,19,112,106
+counted,kimi-k2.5,hosted,kimi,modern_2002on,test,23,2,777,736,33,58,52
+counted,kimi-k3,hosted,kimi,pooled,both,27,16,9784,9559,95,531,507
+counted,kimi-k3,hosted,kimi,pooled,dev,15,9,5197,5029,74,244,227
+counted,kimi-k3,hosted,kimi,pooled,test,12,7,4587,4530,21,287,280
+counted,kimi-k3,hosted,kimi,old_1945_1989,both,13,7,5856,5787,5,244,238
+counted,kimi-k3,hosted,kimi,old_1945_1989,dev,7,4,3063,3021,4,91,88
+counted,kimi-k3,hosted,kimi,old_1945_1989,test,6,3,2793,2766,1,153,150
+counted,kimi-k3,hosted,kimi,old_1990_2001,both,6,4,2411,2299,67,150,141
+counted,kimi-k3,hosted,kimi,old_1990_2001,dev,4,2,1275,1169,67,68,60
+counted,kimi-k3,hosted,kimi,old_1990_2001,test,2,2,1136,1130,0,82,81
+counted,kimi-k3,hosted,kimi,modern_2002on,both,8,5,1517,1473,23,137,128
+counted,kimi-k3,hosted,kimi,modern_2002on,dev,4,3,859,839,3,85,79
+counted,kimi-k3,hosted,kimi,modern_2002on,test,4,2,658,634,20,52,49
+counted,lightonocr-3-0.8b,open,lighton,pooled,both,127,16,10381,9644,125,600,555
+counted,lightonocr-3-0.8b,open,lighton,pooled,dev,64,9,5495,5054,96,294,268
+counted,lightonocr-3-0.8b,open,lighton,pooled,test,63,7,4886,4590,29,306,287
+counted,lightonocr-3-0.8b,open,lighton,old_1945_1989,both,60,7,6117,5709,15,264,253
+counted,lightonocr-3-0.8b,open,lighton,old_1945_1989,dev,32,4,3198,2979,14,107,102
+counted,lightonocr-3-0.8b,open,lighton,old_1945_1989,test,28,3,2919,2730,1,157,151
+counted,lightonocr-3-0.8b,open,lighton,old_1990_2001,both,23,4,2500,2290,77,166,155
+counted,lightonocr-3-0.8b,open,lighton,old_1990_2001,dev,11,2,1310,1150,77,75,66
+counted,lightonocr-3-0.8b,open,lighton,old_1990_2001,test,12,2,1190,1140,0,91,89
+counted,lightonocr-3-0.8b,open,lighton,modern_2002on,both,44,5,1764,1645,33,170,147
+counted,lightonocr-3-0.8b,open,lighton,modern_2002on,dev,21,3,987,925,5,112,100
+counted,lightonocr-3-0.8b,open,lighton,modern_2002on,test,23,2,777,720,28,58,47
+counted,lightonocr-3-1b,open,lighton,pooled,both,127,16,10381,9843,113,600,564
+counted,lightonocr-3-1b,open,lighton,pooled,dev,64,9,5495,5158,82,294,273
+counted,lightonocr-3-1b,open,lighton,pooled,test,63,7,4886,4685,31,306,291
+counted,lightonocr-3-1b,open,lighton,old_1945_1989,both,60,7,6117,5826,6,264,254
+counted,lightonocr-3-1b,open,lighton,old_1945_1989,dev,32,4,3198,3036,5,107,103
+counted,lightonocr-3-1b,open,lighton,old_1945_1989,test,28,3,2919,2790,1,157,151
+counted,lightonocr-3-1b,open,lighton,old_1990_2001,both,23,4,2500,2327,74,166,154
+counted,lightonocr-3-1b,open,lighton,old_1990_2001,dev,11,2,1310,1163,74,75,65
+counted,lightonocr-3-1b,open,lighton,old_1990_2001,test,12,2,1190,1164,0,91,89
+counted,lightonocr-3-1b,open,lighton,modern_2002on,both,44,5,1764,1690,33,170,156
+counted,lightonocr-3-1b,open,lighton,modern_2002on,dev,21,3,987,959,3,112,105
+counted,lightonocr-3-1b,open,lighton,modern_2002on,test,23,2,777,731,30,58,51
+counted,lightonocr-3-4b,open,lighton,pooled,both,127,16,10381,9935,134,600,558
+counted,lightonocr-3-4b,open,lighton,pooled,dev,64,9,5495,5213,94,294,269
+counted,lightonocr-3-4b,open,lighton,pooled,test,63,7,4886,4722,40,306,289
+counted,lightonocr-3-4b,open,lighton,old_1945_1989,both,60,7,6117,5899,19,264,251
+counted,lightonocr-3-4b,open,lighton,old_1945_1989,dev,32,4,3198,3076,9,107,102
+counted,lightonocr-3-4b,open,lighton,old_1945_1989,test,28,3,2919,2823,10,157,149
+counted,lightonocr-3-4b,open,lighton,old_1990_2001,both,23,4,2500,2347,82,166,153
+counted,lightonocr-3-4b,open,lighton,old_1990_2001,dev,11,2,1310,1176,82,75,64
+counted,lightonocr-3-4b,open,lighton,old_1990_2001,test,12,2,1190,1171,0,91,89
+counted,lightonocr-3-4b,open,lighton,modern_2002on,both,44,5,1764,1689,33,170,154
+counted,lightonocr-3-4b,open,lighton,modern_2002on,dev,21,3,987,961,3,112,103
+counted,lightonocr-3-4b,open,lighton,modern_2002on,test,23,2,777,728,30,58,51
+counted,line_reader,line,ctc-ours,pooled,both,127,16,10381,10113,11,600,562
+counted,line_reader,line,ctc-ours,pooled,dev,64,9,5495,5345,8,294,271
+counted,line_reader,line,ctc-ours,pooled,test,63,7,4886,4768,3,306,291
+counted,line_reader,line,ctc-ours,old_1945_1989,both,60,7,6117,5991,5,264,257
+counted,line_reader,line,ctc-ours,old_1945_1989,dev,32,4,3198,3135,4,107,104
+counted,line_reader,line,ctc-ours,old_1945_1989,test,28,3,2919,2856,1,157,153
+counted,line_reader,line,ctc-ours,old_1990_2001,both,23,4,2500,2425,4,166,155
+counted,line_reader,line,ctc-ours,old_1990_2001,dev,11,2,1310,1247,4,75,68
+counted,line_reader,line,ctc-ours,old_1990_2001,test,12,2,1190,1178,0,91,87
+counted,line_reader,line,ctc-ours,modern_2002on,both,44,5,1764,1697,2,170,150
+counted,line_reader,line,ctc-ours,modern_2002on,dev,21,3,987,963,0,112,99
+counted,line_reader,line,ctc-ours,modern_2002on,test,23,2,777,734,2,58,51
+counted,mineru-2.5,open,mineru,pooled,both,127,16,10381,9845,112,600,556
+counted,mineru-2.5,open,mineru,pooled,dev,64,9,5495,5194,78,294,267
+counted,mineru-2.5,open,mineru,pooled,test,63,7,4886,4651,34,306,289
+counted,mineru-2.5,open,mineru,old_1945_1989,both,60,7,6117,5834,9,264,254
+counted,mineru-2.5,open,mineru,old_1945_1989,dev,32,4,3198,3057,7,107,102
+counted,mineru-2.5,open,mineru,old_1945_1989,test,28,3,2919,2777,2,157,152
+counted,mineru-2.5,open,mineru,old_1990_2001,both,23,4,2500,2363,68,166,155
+counted,mineru-2.5,open,mineru,old_1990_2001,dev,11,2,1310,1193,68,75,65
+counted,mineru-2.5,open,mineru,old_1990_2001,test,12,2,1190,1170,0,91,90
+counted,mineru-2.5,open,mineru,modern_2002on,both,44,5,1764,1648,35,170,147
+counted,mineru-2.5,open,mineru,modern_2002on,dev,21,3,987,944,3,112,100
+counted,mineru-2.5,open,mineru,modern_2002on,test,23,2,777,704,32,58,47
+counted,mistral-large-3,hosted,mistral,pooled,both,127,16,10381,9268,201,600,524
+counted,mistral-large-3,hosted,mistral,pooled,dev,64,9,5495,4932,121,294,262
+counted,mistral-large-3,hosted,mistral,pooled,test,63,7,4886,4336,80,306,262
+counted,mistral-large-3,hosted,mistral,old_1945_1989,both,60,7,6117,5442,53,264,245
+counted,mistral-large-3,hosted,mistral,old_1945_1989,dev,32,4,3198,2895,22,107,104
+counted,mistral-large-3,hosted,mistral,old_1945_1989,test,28,3,2919,2547,31,157,141
+counted,mistral-large-3,hosted,mistral,old_1990_2001,both,23,4,2500,2183,110,166,129
+counted,mistral-large-3,hosted,mistral,old_1990_2001,dev,11,2,1310,1107,92,75,58
+counted,mistral-large-3,hosted,mistral,old_1990_2001,test,12,2,1190,1076,18,91,71
+counted,mistral-large-3,hosted,mistral,modern_2002on,both,44,5,1764,1643,38,170,150
+counted,mistral-large-3,hosted,mistral,modern_2002on,dev,21,3,987,930,7,112,100
+counted,mistral-large-3,hosted,mistral,modern_2002on,test,23,2,777,713,31,58,50
+counted,nova-2-lite,hosted,nova,pooled,both,127,16,10381,6770,1691,600,480
+counted,nova-2-lite,hosted,nova,pooled,dev,64,9,5495,3436,1075,294,227
+counted,nova-2-lite,hosted,nova,pooled,test,63,7,4886,3334,616,306,253
+counted,nova-2-lite,hosted,nova,old_1945_1989,both,60,7,6117,3758,1147,264,198
+counted,nova-2-lite,hosted,nova,old_1945_1989,dev,32,4,3198,1816,800,107,69
+counted,nova-2-lite,hosted,nova,old_1945_1989,test,28,3,2919,1942,347,157,129
+counted,nova-2-lite,hosted,nova,old_1990_2001,both,23,4,2500,1749,273,166,144
+counted,nova-2-lite,hosted,nova,old_1990_2001,dev,11,2,1310,773,243,75,57
+counted,nova-2-lite,hosted,nova,old_1990_2001,test,12,2,1190,976,30,91,87
+counted,nova-2-lite,hosted,nova,modern_2002on,both,44,5,1764,1263,271,170,138
+counted,nova-2-lite,hosted,nova,modern_2002on,dev,21,3,987,847,32,112,101
+counted,nova-2-lite,hosted,nova,modern_2002on,test,23,2,777,416,239,58,37
+counted,nova-lite,hosted,nova,pooled,both,127,16,10381,1336,8140,600,203
+counted,nova-lite,hosted,nova,pooled,dev,64,9,5495,703,4271,294,134
+counted,nova-lite,hosted,nova,pooled,test,63,7,4886,633,3869,306,69
+counted,nova-lite,hosted,nova,old_1945_1989,both,60,7,6117,503,5167,264,57
+counted,nova-lite,hosted,nova,old_1945_1989,dev,32,4,3198,407,2404,107,43
+counted,nova-lite,hosted,nova,old_1945_1989,test,28,3,2919,96,2763,157,14
+counted,nova-lite,hosted,nova,old_1990_2001,both,23,4,2500,540,1610,166,71
+counted,nova-lite,hosted,nova,old_1990_2001,dev,11,2,1310,83,1159,75,21
+counted,nova-lite,hosted,nova,old_1990_2001,test,12,2,1190,457,451,91,50
+counted,nova-lite,hosted,nova,modern_2002on,both,44,5,1764,293,1363,170,75
+counted,nova-lite,hosted,nova,modern_2002on,dev,21,3,987,213,708,112,70
+counted,nova-lite,hosted,nova,modern_2002on,test,23,2,777,80,655,58,5
+counted,nova-pro,hosted,nova,pooled,both,127,16,10381,2703,6443,600,313
+counted,nova-pro,hosted,nova,pooled,dev,64,9,5495,1385,3409,294,169
+counted,nova-pro,hosted,nova,pooled,test,63,7,4886,1318,3034,306,144
+counted,nova-pro,hosted,nova,old_1945_1989,both,60,7,6117,1105,4288,264,113
+counted,nova-pro,hosted,nova,old_1945_1989,dev,32,4,3198,746,1949,107,51
+counted,nova-pro,hosted,nova,old_1945_1989,test,28,3,2919,359,2339,157,62
+counted,nova-pro,hosted,nova,old_1990_2001,both,23,4,2500,785,1416,166,78
+counted,nova-pro,hosted,nova,old_1990_2001,dev,11,2,1310,210,1017,75,28
+counted,nova-pro,hosted,nova,old_1990_2001,test,12,2,1190,575,399,91,50
+counted,nova-pro,hosted,nova,modern_2002on,both,44,5,1764,813,739,170,122
+counted,nova-pro,hosted,nova,modern_2002on,dev,21,3,987,429,443,112,90
+counted,nova-pro,hosted,nova,modern_2002on,test,23,2,777,384,296,58,32
+counted,ovisocr2,open,ovis,pooled,both,127,16,10381,7364,1102,600,497
+counted,ovisocr2,open,ovis,pooled,dev,64,9,5495,3957,387,294,240
+counted,ovisocr2,open,ovis,pooled,test,63,7,4886,3407,715,306,257
+counted,ovisocr2,open,ovis,old_1945_1989,both,60,7,6117,4037,920,264,221
+counted,ovisocr2,open,ovis,old_1945_1989,dev,32,4,3198,2217,247,107,87
+counted,ovisocr2,open,ovis,old_1945_1989,test,28,3,2919,1820,673,157,134
+counted,ovisocr2,open,ovis,old_1990_2001,both,23,4,2500,1879,144,166,130
+counted,ovisocr2,open,ovis,old_1990_2001,dev,11,2,1310,918,135,75,54
+counted,ovisocr2,open,ovis,old_1990_2001,test,12,2,1190,961,9,91,76
+counted,ovisocr2,open,ovis,modern_2002on,both,44,5,1764,1448,38,170,146
+counted,ovisocr2,open,ovis,modern_2002on,dev,21,3,987,822,5,112,99
+counted,ovisocr2,open,ovis,modern_2002on,test,23,2,777,626,33,58,47
+counted,paddleocr-vl-1.6,open,paddle,pooled,both,127,16,10381,9397,332,600,477
+counted,paddleocr-vl-1.6,open,paddle,pooled,dev,64,9,5495,4925,203,294,239
+counted,paddleocr-vl-1.6,open,paddle,pooled,test,63,7,4886,4472,129,306,238
+counted,paddleocr-vl-1.6,open,paddle,old_1945_1989,both,60,7,6117,5562,128,264,216
+counted,paddleocr-vl-1.6,open,paddle,old_1945_1989,dev,32,4,3198,2894,67,107,87
+counted,paddleocr-vl-1.6,open,paddle,old_1945_1989,test,28,3,2919,2668,61,157,129
+counted,paddleocr-vl-1.6,open,paddle,old_1990_2001,both,23,4,2500,2212,120,166,116
+counted,paddleocr-vl-1.6,open,paddle,old_1990_2001,dev,11,2,1310,1127,92,75,53
+counted,paddleocr-vl-1.6,open,paddle,old_1990_2001,test,12,2,1190,1085,28,91,63
+counted,paddleocr-vl-1.6,open,paddle,modern_2002on,both,44,5,1764,1623,84,170,145
+counted,paddleocr-vl-1.6,open,paddle,modern_2002on,dev,21,3,987,904,44,112,99
+counted,paddleocr-vl-1.6,open,paddle,modern_2002on,test,23,2,777,719,40,58,46
+counted,page_reader,open,qwen-ours,pooled,both,127,16,10381,9872,150,600,567
+counted,page_reader,open,qwen-ours,pooled,dev,64,9,5495,5184,99,294,275
+counted,page_reader,open,qwen-ours,pooled,test,63,7,4886,4688,51,306,292
+counted,page_reader,open,qwen-ours,old_1945_1989,both,60,7,6117,5862,24,264,256
+counted,page_reader,open,qwen-ours,old_1945_1989,dev,32,4,3198,3060,12,107,104
+counted,page_reader,open,qwen-ours,old_1945_1989,test,28,3,2919,2802,12,157,152
+counted,page_reader,open,qwen-ours,old_1990_2001,both,23,4,2500,2323,77,166,154
+counted,page_reader,open,qwen-ours,old_1990_2001,dev,11,2,1310,1162,77,75,65
+counted,page_reader,open,qwen-ours,old_1990_2001,test,12,2,1190,1161,0,91,89
+counted,page_reader,open,qwen-ours,modern_2002on,both,44,5,1764,1687,49,170,157
+counted,page_reader,open,qwen-ours,modern_2002on,dev,21,3,987,962,10,112,106
+counted,page_reader,open,qwen-ours,modern_2002on,test,23,2,777,725,39,58,51
+counted,page_reader_08b,open,qwen-ours,pooled,both,127,16,10381,8934,432,600,536
+counted,page_reader_08b,open,qwen-ours,pooled,dev,64,9,5495,4773,92,294,276
+counted,page_reader_08b,open,qwen-ours,pooled,test,63,7,4886,4161,340,306,260
+counted,page_reader_08b,open,qwen-ours,old_1945_1989,both,60,7,6117,5165,304,264,222
+counted,page_reader_08b,open,qwen-ours,old_1945_1989,dev,32,4,3198,2783,20,107,103
+counted,page_reader_08b,open,qwen-ours,old_1945_1989,test,28,3,2919,2382,284,157,119
+counted,page_reader_08b,open,qwen-ours,old_1990_2001,both,23,4,2500,2131,70,166,154
+counted,page_reader_08b,open,qwen-ours,old_1990_2001,dev,11,2,1310,1041,64,75,66
+counted,page_reader_08b,open,qwen-ours,old_1990_2001,test,12,2,1190,1090,6,91,88
+counted,page_reader_08b,open,qwen-ours,modern_2002on,both,44,5,1764,1638,58,170,160
+counted,page_reader_08b,open,qwen-ours,modern_2002on,dev,21,3,987,949,8,112,107
+counted,page_reader_08b,open,qwen-ours,modern_2002on,test,23,2,777,689,50,58,53
+counted,page_reader_08b_lora,open,qwen-ours,pooled,both,127,16,10381,8795,895,600,503
+counted,page_reader_08b_lora,open,qwen-ours,pooled,dev,64,9,5495,4580,546,294,241
+counted,page_reader_08b_lora,open,qwen-ours,pooled,test,63,7,4886,4215,349,306,262
+counted,page_reader_08b_lora,open,qwen-ours,old_1945_1989,both,60,7,6117,4928,756,264,196
+counted,page_reader_08b_lora,open,qwen-ours,old_1945_1989,dev,32,4,3198,2508,455,107,74
+counted,page_reader_08b_lora,open,qwen-ours,old_1945_1989,test,28,3,2919,2420,301,157,122
+counted,page_reader_08b_lora,open,qwen-ours,old_1990_2001,both,23,4,2500,2219,81,166,149
+counted,page_reader_08b_lora,open,qwen-ours,old_1990_2001,dev,11,2,1310,1115,81,75,60
+counted,page_reader_08b_lora,open,qwen-ours,old_1990_2001,test,12,2,1190,1104,0,91,89
+counted,page_reader_08b_lora,open,qwen-ours,modern_2002on,both,44,5,1764,1648,58,170,158
+counted,page_reader_08b_lora,open,qwen-ours,modern_2002on,dev,21,3,987,957,10,112,107
+counted,page_reader_08b_lora,open,qwen-ours,modern_2002on,test,23,2,777,691,48,58,51
+counted,page_reader_2b_lowres,open,lighton,pooled,both,127,16,10381,9106,954,600,511
+counted,page_reader_2b_lowres,open,lighton,pooled,dev,64,9,5495,5198,102,294,275
+counted,page_reader_2b_lowres,open,lighton,pooled,test,63,7,4886,3908,852,306,236
+counted,page_reader_2b_lowres,open,lighton,old_1945_1989,both,60,7,6117,5092,847,264,201
+counted,page_reader_2b_lowres,open,lighton,old_1945_1989,dev,32,4,3198,3087,12,107,104
+counted,page_reader_2b_lowres,open,lighton,old_1945_1989,test,28,3,2919,2005,835,157,97
+counted,page_reader_2b_lowres,open,lighton,old_1990_2001,both,23,4,2500,2302,83,166,153
+counted,page_reader_2b_lowres,open,lighton,old_1990_2001,dev,11,2,1310,1141,83,75,64
+counted,page_reader_2b_lowres,open,lighton,old_1990_2001,test,12,2,1190,1161,0,91,89
+counted,page_reader_2b_lowres,open,lighton,modern_2002on,both,44,5,1764,1712,24,170,157
+counted,page_reader_2b_lowres,open,lighton,modern_2002on,dev,21,3,987,970,7,112,107
+counted,page_reader_2b_lowres,open,lighton,modern_2002on,test,23,2,777,742,17,58,50
+counted,page_reader_4b,open,qwen-ours,pooled,both,127,16,10381,9879,158,600,565
+counted,page_reader_4b,open,qwen-ours,pooled,dev,64,9,5495,5176,104,294,272
+counted,page_reader_4b,open,qwen-ours,pooled,test,63,7,4886,4703,54,306,293
+counted,page_reader_4b,open,qwen-ours,old_1945_1989,both,60,7,6117,5872,21,264,256
+counted,page_reader_4b,open,qwen-ours,old_1945_1989,dev,32,4,3198,3053,11,107,104
+counted,page_reader_4b,open,qwen-ours,old_1945_1989,test,28,3,2919,2819,10,157,152
+counted,page_reader_4b,open,qwen-ours,old_1990_2001,both,23,4,2500,2319,83,166,150
+counted,page_reader_4b,open,qwen-ours,old_1990_2001,dev,11,2,1310,1155,83,75,60
+counted,page_reader_4b,open,qwen-ours,old_1990_2001,test,12,2,1190,1164,0,91,90
+counted,page_reader_4b,open,qwen-ours,modern_2002on,both,44,5,1764,1688,54,170,159
+counted,page_reader_4b,open,qwen-ours,modern_2002on,dev,21,3,987,968,10,112,108
+counted,page_reader_4b,open,qwen-ours,modern_2002on,test,23,2,777,720,44,58,51
+counted,palmyra-vision-7b,hosted,palmyra,pooled,both,127,16,10381,6,10349,600,6
+counted,palmyra-vision-7b,hosted,palmyra,pooled,dev,64,9,5495,6,5463,294,6
+counted,palmyra-vision-7b,hosted,palmyra,pooled,test,63,7,4886,0,4886,306,0
+counted,palmyra-vision-7b,hosted,palmyra,old_1945_1989,both,60,7,6117,0,6117,264,0
+counted,palmyra-vision-7b,hosted,palmyra,old_1945_1989,dev,32,4,3198,0,3198,107,0
+counted,palmyra-vision-7b,hosted,palmyra,old_1945_1989,test,28,3,2919,0,2919,157,0
+counted,palmyra-vision-7b,hosted,palmyra,old_1990_2001,both,23,4,2500,0,2500,166,0
+counted,palmyra-vision-7b,hosted,palmyra,old_1990_2001,dev,11,2,1310,0,1310,75,0
+counted,palmyra-vision-7b,hosted,palmyra,old_1990_2001,test,12,2,1190,0,1190,91,0
+counted,palmyra-vision-7b,hosted,palmyra,modern_2002on,both,44,5,1764,6,1732,170,6
+counted,palmyra-vision-7b,hosted,palmyra,modern_2002on,dev,21,3,987,6,955,112,6
+counted,palmyra-vision-7b,hosted,palmyra,modern_2002on,test,23,2,777,0,777,58,0
+counted,pdf_layer,classical,abbyy,pooled,both,80,11,8563,7528,657,433,327
+counted,pdf_layer,classical,abbyy,pooled,dev,39,6,4575,3956,382,184,133
+counted,pdf_layer,classical,abbyy,pooled,test,41,5,3988,3572,275,249,194
+counted,pdf_layer,classical,abbyy,old_1945_1989,both,59,7,6110,5759,79,264,227
+counted,pdf_layer,classical,abbyy,old_1945_1989,dev,31,4,3191,2963,41,107,91
+counted,pdf_layer,classical,abbyy,old_1945_1989,test,28,3,2919,2796,38,157,136
+counted,pdf_layer,classical,abbyy,old_1990_2001,both,9,2,1869,1753,10,123,96
+counted,pdf_layer,classical,abbyy,old_1990_2001,dev,3,1,1038,983,5,48,38
+counted,pdf_layer,classical,abbyy,old_1990_2001,test,6,1,831,770,5,75,58
+counted,pdf_layer,classical,abbyy,modern_2002on,both,12,2,584,16,568,46,4
+counted,pdf_layer,classical,abbyy,modern_2002on,dev,5,1,346,10,336,29,4
+counted,pdf_layer,classical,abbyy,modern_2002on,test,7,1,238,6,232,17,0
+counted,pdf_layer_corrected,classical,abbyy,pooled,both,68,9,7979,7543,89,387,324
+counted,pdf_layer_corrected,classical,abbyy,pooled,dev,34,5,4229,3959,46,155,129
+counted,pdf_layer_corrected,classical,abbyy,pooled,test,34,4,3750,3584,43,232,195
+counted,pdf_layer_corrected,classical,abbyy,old_1945_1989,both,59,7,6110,5779,79,264,228
+counted,pdf_layer_corrected,classical,abbyy,old_1945_1989,dev,31,4,3191,2970,41,107,91
+counted,pdf_layer_corrected,classical,abbyy,old_1945_1989,test,28,3,2919,2809,38,157,137
+counted,pdf_layer_corrected,classical,abbyy,old_1990_2001,both,9,2,1869,1764,10,123,96
+counted,pdf_layer_corrected,classical,abbyy,old_1990_2001,dev,3,1,1038,989,5,48,38
+counted,pdf_layer_corrected,classical,abbyy,old_1990_2001,test,6,1,831,775,5,75,58
+counted,qwen3-vl-235b,hosted,qwen,pooled,both,127,16,10381,10069,119,600,564
+counted,qwen3-vl-235b,hosted,qwen,pooled,dev,64,9,5495,5305,83,294,274
+counted,qwen3-vl-235b,hosted,qwen,pooled,test,63,7,4886,4764,36,306,290
+counted,qwen3-vl-235b,hosted,qwen,old_1945_1989,both,60,7,6117,6001,12,264,256
+counted,qwen3-vl-235b,hosted,qwen,old_1945_1989,dev,32,4,3198,3136,6,107,102
+counted,qwen3-vl-235b,hosted,qwen,old_1945_1989,test,28,3,2919,2865,6,157,154
+counted,qwen3-vl-235b,hosted,qwen,old_1990_2001,both,23,4,2500,2357,74,166,153
+counted,qwen3-vl-235b,hosted,qwen,old_1990_2001,dev,11,2,1310,1194,74,75,65
+counted,qwen3-vl-235b,hosted,qwen,old_1990_2001,test,12,2,1190,1163,0,91,88
+counted,qwen3-vl-235b,hosted,qwen,modern_2002on,both,44,5,1764,1711,33,170,155
+counted,qwen3-vl-235b,hosted,qwen,modern_2002on,dev,21,3,987,975,3,112,107
+counted,qwen3-vl-235b,hosted,qwen,modern_2002on,test,23,2,777,736,30,58,48
+counted,sonnet-4.6,claude,claude,pooled,both,27,16,9784,9446,111,531,503
+counted,sonnet-4.6,claude,claude,pooled,dev,15,9,5197,4965,88,244,227
+counted,sonnet-4.6,claude,claude,pooled,test,12,7,4587,4481,23,287,276
+counted,sonnet-4.6,claude,claude,old_1945_1989,both,13,7,5856,5696,9,244,236
+counted,sonnet-4.6,claude,claude,old_1945_1989,dev,7,4,3063,2971,4,91,88
+counted,sonnet-4.6,claude,claude,old_1945_1989,test,6,3,2793,2725,5,153,148
+counted,sonnet-4.6,claude,claude,old_1990_2001,both,6,4,2411,2279,81,150,137
+counted,sonnet-4.6,claude,claude,old_1990_2001,dev,4,2,1275,1156,81,68,58
+counted,sonnet-4.6,claude,claude,old_1990_2001,test,2,2,1136,1123,0,82,79
+counted,sonnet-4.6,claude,claude,modern_2002on,both,8,5,1517,1471,21,137,130
+counted,sonnet-4.6,claude,claude,modern_2002on,dev,4,3,859,838,3,85,81
+counted,sonnet-4.6,claude,claude,modern_2002on,test,4,2,658,633,18,52,49
+counted,tess_ft,classical,tesseract,pooled,both,83,11,8617,7973,26,430,380
+counted,tess_ft,classical,tesseract,pooled,dev,43,6,4508,4085,17,182,164
+counted,tess_ft,classical,tesseract,pooled,test,40,5,4109,3888,9,248,216
+counted,tess_ft,classical,tesseract,old_1945_1989,both,60,7,6117,5703,17,264,230
+counted,tess_ft,classical,tesseract,old_1945_1989,dev,32,4,3198,2892,14,107,95
+counted,tess_ft,classical,tesseract,old_1945_1989,test,28,3,2919,2811,3,157,135
+counted,tess_ft,classical,tesseract,old_1990_2001,both,23,4,2500,2270,9,166,150
+counted,tess_ft,classical,tesseract,old_1990_2001,dev,11,2,1310,1193,3,75,69
+counted,tess_ft,classical,tesseract,old_1990_2001,test,12,2,1190,1077,6,91,81
+counted,tesseract,classical,tesseract,pooled,both,127,16,10381,8955,350,600,478
+counted,tesseract,classical,tesseract,pooled,dev,64,9,5495,4786,76,294,236
+counted,tesseract,classical,tesseract,pooled,test,63,7,4886,4169,274,306,242
+counted,tesseract,classical,tesseract,old_1945_1989,both,60,7,6117,5378,33,264,215
+counted,tesseract,classical,tesseract,old_1945_1989,dev,32,4,3198,2769,15,107,87
+counted,tesseract,classical,tesseract,old_1945_1989,test,28,3,2919,2609,18,157,128
+counted,tesseract,classical,tesseract,old_1990_2001,both,23,4,2500,2205,19,166,143
+counted,tesseract,classical,tesseract,old_1990_2001,dev,11,2,1310,1143,14,75,63
+counted,tesseract,classical,tesseract,old_1990_2001,test,12,2,1190,1062,5,91,80
+counted,tesseract,classical,tesseract,modern_2002on,both,44,5,1764,1372,298,170,120
+counted,tesseract,classical,tesseract,modern_2002on,dev,21,3,987,874,47,112,86
+counted,tesseract,classical,tesseract,modern_2002on,test,23,2,777,498,251,58,34
+counted,tesseract_300,classical,tesseract,pooled,both,127,16,10381,8968,187,600,434
+counted,tesseract_300,classical,tesseract,pooled,dev,64,9,5495,4633,146,294,196
+counted,tesseract_300,classical,tesseract,pooled,test,63,7,4886,4335,41,306,238
+counted,tesseract_300,classical,tesseract,old_1945_1989,both,60,7,6117,5274,30,264,213
+counted,tesseract_300,classical,tesseract,old_1945_1989,dev,32,4,3198,2693,15,107,91
+counted,tesseract_300,classical,tesseract,old_1945_1989,test,28,3,2919,2581,15,157,122
+counted,tesseract_300,classical,tesseract,old_1990_2001,both,23,4,2500,2120,93,166,134
+counted,tesseract_300,classical,tesseract,old_1990_2001,dev,11,2,1310,1066,82,75,58
+counted,tesseract_300,classical,tesseract,old_1990_2001,test,12,2,1190,1054,11,91,76
+counted,tesseract_300,classical,tesseract,modern_2002on,both,44,5,1764,1574,64,170,87
+counted,tesseract_300,classical,tesseract,modern_2002on,dev,21,3,987,874,49,112,47
+counted,tesseract_300,classical,tesseract,modern_2002on,test,23,2,777,700,15,58,40
+left out,chandra-2,open,chandra,pooled,both,127,16,10342,9991,108,592,566
+left out,chandra-2,open,chandra,pooled,dev,64,9,5474,5245,76,290,273
+left out,chandra-2,open,chandra,pooled,test,63,7,4868,4746,32,302,293
+left out,chandra-2,open,chandra,old_1945_1989,both,60,7,6093,5933,9,260,257
+left out,chandra-2,open,chandra,old_1945_1989,dev,32,4,3187,3091,5,105,104
+left out,chandra-2,open,chandra,old_1945_1989,test,28,3,2906,2842,4,155,153
+left out,chandra-2,open,chandra,old_1990_2001,both,23,4,2487,2366,68,164,155
+left out,chandra-2,open,chandra,old_1990_2001,dev,11,2,1301,1190,68,74,66
+left out,chandra-2,open,chandra,old_1990_2001,test,12,2,1186,1176,0,90,89
+left out,chandra-2,open,chandra,modern_2002on,both,44,5,1762,1692,31,168,154
+left out,chandra-2,open,chandra,modern_2002on,dev,21,3,986,964,3,111,103
+left out,chandra-2,open,chandra,modern_2002on,test,23,2,776,728,28,57,51
+left out,dots.mocr,open,dots,pooled,both,127,16,10342,10046,137,592,564
+left out,dots.mocr,open,dots,pooled,dev,64,9,5474,5293,75,290,272
+left out,dots.mocr,open,dots,pooled,test,63,7,4868,4753,62,302,292
+left out,dots.mocr,open,dots,old_1945_1989,both,60,7,6093,5963,38,260,256
+left out,dots.mocr,open,dots,old_1945_1989,dev,32,4,3187,3129,4,105,104
+left out,dots.mocr,open,dots,old_1945_1989,test,28,3,2906,2834,34,155,152
+left out,dots.mocr,open,dots,old_1990_2001,both,23,4,2487,2378,68,164,155
+left out,dots.mocr,open,dots,old_1990_2001,dev,11,2,1301,1200,68,74,66
+left out,dots.mocr,open,dots,old_1990_2001,test,12,2,1186,1178,0,90,89
+left out,dots.mocr,open,dots,modern_2002on,both,44,5,1762,1705,31,168,153
+left out,dots.mocr,open,dots,modern_2002on,dev,21,3,986,964,3,111,102
+left out,dots.mocr,open,dots,modern_2002on,test,23,2,776,741,28,57,51
+left out,haiku,claude,claude,pooled,both,63,6,3279,3090,100,182,168
+left out,haiku,claude,claude,pooled,dev,36,5,2809,2632,92,155,144
+left out,haiku,claude,claude,pooled,test,27,1,470,458,8,27,24
+left out,haiku,claude,claude,old_1945_1989,both,35,3,2500,2431,11,84,83
+left out,haiku,claude,claude,old_1945_1989,dev,23,3,2444,2375,11,82,81
+left out,haiku,claude,claude,old_1945_1989,test,12,0,56,56,0,2,2
+left out,haiku,claude,claude,old_1990_2001,both,20,2,666,554,81,49,38
+left out,haiku,claude,claude,old_1990_2001,dev,9,1,283,175,81,26,16
+left out,haiku,claude,claude,old_1990_2001,test,11,1,383,379,0,23,22
+left out,haiku,claude,claude,modern_2002on,both,8,1,113,105,8,49,47
+left out,haiku,claude,claude,modern_2002on,dev,4,1,82,82,0,47,47
+left out,haiku,claude,claude,modern_2002on,test,4,0,31,23,8,2,0
+left out,indra,classical,indra,pooled,both,127,16,10342,9612,281,592,516
+left out,indra,classical,indra,pooled,dev,64,9,5474,5039,177,290,240
+left out,indra,classical,indra,pooled,test,63,7,4868,4573,104,302,276
+left out,indra,classical,indra,old_1945_1989,both,60,7,6093,5596,132,260,221
+left out,indra,classical,indra,old_1945_1989,dev,32,4,3187,2921,66,105,83
+left out,indra,classical,indra,old_1945_1989,test,28,3,2906,2675,66,155,138
+left out,indra,classical,indra,old_1990_2001,both,23,4,2487,2303,132,164,132
+left out,indra,classical,indra,old_1990_2001,dev,11,2,1301,1151,107,74,50
+left out,indra,classical,indra,old_1990_2001,test,12,2,1186,1152,25,90,82
+left out,indra,classical,indra,modern_2002on,both,44,5,1762,1713,17,168,163
+left out,indra,classical,indra,modern_2002on,dev,21,3,986,967,4,111,107
+left out,indra,classical,indra,modern_2002on,test,23,2,776,746,13,57,56
+left out,kimi-k2.5,hosted,kimi,pooled,both,127,16,10342,9931,131,592,569
+left out,kimi-k2.5,hosted,kimi,pooled,dev,64,9,5474,5164,90,290,276
+left out,kimi-k2.5,hosted,kimi,pooled,test,63,7,4868,4767,41,302,293
+left out,kimi-k2.5,hosted,kimi,old_1945_1989,both,60,7,6093,5869,12,260,256
+left out,kimi-k2.5,hosted,kimi,old_1945_1989,dev,32,4,3187,3012,4,105,104
+left out,kimi-k2.5,hosted,kimi,old_1945_1989,test,28,3,2906,2857,8,155,152
+left out,kimi-k2.5,hosted,kimi,old_1990_2001,both,23,4,2487,2373,67,164,155
+left out,kimi-k2.5,hosted,kimi,old_1990_2001,dev,11,2,1301,1199,67,74,66
+left out,kimi-k2.5,hosted,kimi,old_1990_2001,test,12,2,1186,1174,0,90,89
+left out,kimi-k2.5,hosted,kimi,modern_2002on,both,44,5,1762,1689,52,168,158
+left out,kimi-k2.5,hosted,kimi,modern_2002on,dev,21,3,986,953,19,111,106
+left out,kimi-k2.5,hosted,kimi,modern_2002on,test,23,2,776,736,33,57,52
+left out,kimi-k3,hosted,kimi,pooled,both,27,16,9748,9559,95,523,507
+left out,kimi-k3,hosted,kimi,pooled,dev,15,9,5177,5029,74,240,227
+left out,kimi-k3,hosted,kimi,pooled,test,12,7,4571,4530,21,283,280
+left out,kimi-k3,hosted,kimi,old_1945_1989,both,13,7,5835,5787,5,240,238
+left out,kimi-k3,hosted,kimi,old_1945_1989,dev,7,4,3053,3021,4,89,88
+left out,kimi-k3,hosted,kimi,old_1945_1989,test,6,3,2782,2766,1,151,150
+left out,kimi-k3,hosted,kimi,old_1990_2001,both,6,4,2398,2299,67,148,141
+left out,kimi-k3,hosted,kimi,old_1990_2001,dev,4,2,1266,1169,67,67,60
+left out,kimi-k3,hosted,kimi,old_1990_2001,test,2,2,1132,1130,0,81,81
+left out,kimi-k3,hosted,kimi,modern_2002on,both,8,5,1515,1473,23,135,128
+left out,kimi-k3,hosted,kimi,modern_2002on,dev,4,3,858,839,3,84,79
+left out,kimi-k3,hosted,kimi,modern_2002on,test,4,2,657,634,20,51,49
+left out,lightonocr-3-0.8b,open,lighton,pooled,both,127,16,10342,9640,125,592,555
+left out,lightonocr-3-0.8b,open,lighton,pooled,dev,64,9,5474,5052,96,290,268
+left out,lightonocr-3-0.8b,open,lighton,pooled,test,63,7,4868,4588,29,302,287
+left out,lightonocr-3-0.8b,open,lighton,old_1945_1989,both,60,7,6093,5705,15,260,253
+left out,lightonocr-3-0.8b,open,lighton,old_1945_1989,dev,32,4,3187,2977,14,105,102
+left out,lightonocr-3-0.8b,open,lighton,old_1945_1989,test,28,3,2906,2728,1,155,151
+left out,lightonocr-3-0.8b,open,lighton,old_1990_2001,both,23,4,2487,2290,77,164,155
+left out,lightonocr-3-0.8b,open,lighton,old_1990_2001,dev,11,2,1301,1150,77,74,66
+left out,lightonocr-3-0.8b,open,lighton,old_1990_2001,test,12,2,1186,1140,0,90,89
+left out,lightonocr-3-0.8b,open,lighton,modern_2002on,both,44,5,1762,1645,33,168,147
+left out,lightonocr-3-0.8b,open,lighton,modern_2002on,dev,21,3,986,925,5,111,100
+left out,lightonocr-3-0.8b,open,lighton,modern_2002on,test,23,2,776,720,28,57,47
+left out,lightonocr-3-1b,open,lighton,pooled,both,127,16,10342,9842,113,592,564
+left out,lightonocr-3-1b,open,lighton,pooled,dev,64,9,5474,5157,82,290,273
+left out,lightonocr-3-1b,open,lighton,pooled,test,63,7,4868,4685,31,302,291
+left out,lightonocr-3-1b,open,lighton,old_1945_1989,both,60,7,6093,5825,6,260,254
+left out,lightonocr-3-1b,open,lighton,old_1945_1989,dev,32,4,3187,3035,5,105,103
+left out,lightonocr-3-1b,open,lighton,old_1945_1989,test,28,3,2906,2790,1,155,151
+left out,lightonocr-3-1b,open,lighton,old_1990_2001,both,23,4,2487,2327,74,164,154
+left out,lightonocr-3-1b,open,lighton,old_1990_2001,dev,11,2,1301,1163,74,74,65
+left out,lightonocr-3-1b,open,lighton,old_1990_2001,test,12,2,1186,1164,0,90,89
+left out,lightonocr-3-1b,open,lighton,modern_2002on,both,44,5,1762,1690,33,168,156
+left out,lightonocr-3-1b,open,lighton,modern_2002on,dev,21,3,986,959,3,111,105
+left out,lightonocr-3-1b,open,lighton,modern_2002on,test,23,2,776,731,30,57,51
+left out,lightonocr-3-4b,open,lighton,pooled,both,127,16,10342,9934,133,592,558
+left out,lightonocr-3-4b,open,lighton,pooled,dev,64,9,5474,5213,93,290,269
+left out,lightonocr-3-4b,open,lighton,pooled,test,63,7,4868,4721,40,302,289
+left out,lightonocr-3-4b,open,lighton,old_1945_1989,both,60,7,6093,5898,18,260,251
+left out,lightonocr-3-4b,open,lighton,old_1945_1989,dev,32,4,3187,3076,8,105,102
+left out,lightonocr-3-4b,open,lighton,old_1945_1989,test,28,3,2906,2822,10,155,149
+left out,lightonocr-3-4b,open,lighton,old_1990_2001,both,23,4,2487,2347,82,164,153
+left out,lightonocr-3-4b,open,lighton,old_1990_2001,dev,11,2,1301,1176,82,74,64
+left out,lightonocr-3-4b,open,lighton,old_1990_2001,test,12,2,1186,1171,0,90,89
+left out,lightonocr-3-4b,open,lighton,modern_2002on,both,44,5,1762,1689,33,168,154
+left out,lightonocr-3-4b,open,lighton,modern_2002on,dev,21,3,986,961,3,111,103
+left out,lightonocr-3-4b,open,lighton,modern_2002on,test,23,2,776,728,30,57,51
+left out,line_reader,line,ctc-ours,pooled,both,127,16,10342,10111,11,592,562
+left out,line_reader,line,ctc-ours,pooled,dev,64,9,5474,5344,8,290,271
+left out,line_reader,line,ctc-ours,pooled,test,63,7,4868,4767,3,302,291
+left out,line_reader,line,ctc-ours,old_1945_1989,both,60,7,6093,5990,5,260,257
+left out,line_reader,line,ctc-ours,old_1945_1989,dev,32,4,3187,3134,4,105,104
+left out,line_reader,line,ctc-ours,old_1945_1989,test,28,3,2906,2856,1,155,153
+left out,line_reader,line,ctc-ours,old_1990_2001,both,23,4,2487,2424,4,164,155
+left out,line_reader,line,ctc-ours,old_1990_2001,dev,11,2,1301,1247,4,74,68
+left out,line_reader,line,ctc-ours,old_1990_2001,test,12,2,1186,1177,0,90,87
+left out,line_reader,line,ctc-ours,modern_2002on,both,44,5,1762,1697,2,168,150
+left out,line_reader,line,ctc-ours,modern_2002on,dev,21,3,986,963,0,111,99
+left out,line_reader,line,ctc-ours,modern_2002on,test,23,2,776,734,2,57,51
+left out,mineru-2.5,open,mineru,pooled,both,127,16,10342,9836,112,592,554
+left out,mineru-2.5,open,mineru,pooled,dev,64,9,5474,5188,78,290,266
+left out,mineru-2.5,open,mineru,pooled,test,63,7,4868,4648,34,302,288
+left out,mineru-2.5,open,mineru,old_1945_1989,both,60,7,6093,5830,9,260,253
+left out,mineru-2.5,open,mineru,old_1945_1989,dev,32,4,3187,3053,7,105,101
+left out,mineru-2.5,open,mineru,old_1945_1989,test,28,3,2906,2777,2,155,152
+left out,mineru-2.5,open,mineru,old_1990_2001,both,23,4,2487,2359,68,164,155
+left out,mineru-2.5,open,mineru,old_1990_2001,dev,11,2,1301,1191,68,74,65
+left out,mineru-2.5,open,mineru,old_1990_2001,test,12,2,1186,1168,0,90,90
+left out,mineru-2.5,open,mineru,modern_2002on,both,44,5,1762,1647,35,168,146
+left out,mineru-2.5,open,mineru,modern_2002on,dev,21,3,986,944,3,111,100
+left out,mineru-2.5,open,mineru,modern_2002on,test,23,2,776,703,32,57,46
+left out,mistral-large-3,hosted,mistral,pooled,both,127,16,10342,9264,201,592,524
+left out,mistral-large-3,hosted,mistral,pooled,dev,64,9,5474,4931,121,290,262
+left out,mistral-large-3,hosted,mistral,pooled,test,63,7,4868,4333,80,302,262
+left out,mistral-large-3,hosted,mistral,old_1945_1989,both,60,7,6093,5438,53,260,245
+left out,mistral-large-3,hosted,mistral,old_1945_1989,dev,32,4,3187,2894,22,105,104
+left out,mistral-large-3,hosted,mistral,old_1945_1989,test,28,3,2906,2544,31,155,141
+left out,mistral-large-3,hosted,mistral,old_1990_2001,both,23,4,2487,2183,110,164,129
+left out,mistral-large-3,hosted,mistral,old_1990_2001,dev,11,2,1301,1107,92,74,58
+left out,mistral-large-3,hosted,mistral,old_1990_2001,test,12,2,1186,1076,18,90,71
+left out,mistral-large-3,hosted,mistral,modern_2002on,both,44,5,1762,1643,38,168,150
+left out,mistral-large-3,hosted,mistral,modern_2002on,dev,21,3,986,930,7,111,100
+left out,mistral-large-3,hosted,mistral,modern_2002on,test,23,2,776,713,31,57,50
+left out,nova-2-lite,hosted,nova,pooled,both,127,16,10342,6767,1684,592,480
+left out,nova-2-lite,hosted,nova,pooled,dev,64,9,5474,3434,1071,290,227
+left out,nova-2-lite,hosted,nova,pooled,test,63,7,4868,3333,613,302,253
+left out,nova-2-lite,hosted,nova,old_1945_1989,both,60,7,6093,3756,1143,260,198
+left out,nova-2-lite,hosted,nova,old_1945_1989,dev,32,4,3187,1815,798,105,69
+left out,nova-2-lite,hosted,nova,old_1945_1989,test,28,3,2906,1941,345,155,129
+left out,nova-2-lite,hosted,nova,old_1990_2001,both,23,4,2487,1748,270,164,144
+left out,nova-2-lite,hosted,nova,old_1990_2001,dev,11,2,1301,772,241,74,57
+left out,nova-2-lite,hosted,nova,old_1990_2001,test,12,2,1186,976,29,90,87
+left out,nova-2-lite,hosted,nova,modern_2002on,both,44,5,1762,1263,271,168,138
+left out,nova-2-lite,hosted,nova,modern_2002on,dev,21,3,986,847,32,111,101
+left out,nova-2-lite,hosted,nova,modern_2002on,test,23,2,776,416,239,57,37
+left out,nova-lite,hosted,nova,pooled,both,127,16,10342,1336,8111,592,203
+left out,nova-lite,hosted,nova,pooled,dev,64,9,5474,703,4257,290,134
+left out,nova-lite,hosted,nova,pooled,test,63,7,4868,633,3854,302,69
+left out,nova-lite,hosted,nova,old_1945_1989,both,60,7,6093,503,5148,260,57
+left out,nova-lite,hosted,nova,old_1945_1989,dev,32,4,3187,407,2398,105,43
+left out,nova-lite,hosted,nova,old_1945_1989,test,28,3,2906,96,2750,155,14
+left out,nova-lite,hosted,nova,old_1990_2001,both,23,4,2487,540,1601,164,71
+left out,nova-lite,hosted,nova,old_1990_2001,dev,11,2,1301,83,1151,74,21
+left out,nova-lite,hosted,nova,old_1990_2001,test,12,2,1186,457,450,90,50
+left out,nova-lite,hosted,nova,modern_2002on,both,44,5,1762,293,1362,168,75
+left out,nova-lite,hosted,nova,modern_2002on,dev,21,3,986,213,708,111,70
+left out,nova-lite,hosted,nova,modern_2002on,test,23,2,776,80,654,57,5
+left out,nova-pro,hosted,nova,pooled,both,127,16,10342,2703,6420,592,313
+left out,nova-pro,hosted,nova,pooled,dev,64,9,5474,1385,3396,290,169
+left out,nova-pro,hosted,nova,pooled,test,63,7,4868,1318,3024,302,144
+left out,nova-pro,hosted,nova,old_1945_1989,both,60,7,6093,1105,4274,260,113
+left out,nova-pro,hosted,nova,old_1945_1989,dev,32,4,3187,746,1944,105,51
+left out,nova-pro,hosted,nova,old_1945_1989,test,28,3,2906,359,2330,155,62
+left out,nova-pro,hosted,nova,old_1990_2001,both,23,4,2487,785,1407,164,78
+left out,nova-pro,hosted,nova,old_1990_2001,dev,11,2,1301,210,1009,74,28
+left out,nova-pro,hosted,nova,old_1990_2001,test,12,2,1186,575,398,90,50
+left out,nova-pro,hosted,nova,modern_2002on,both,44,5,1762,813,739,168,122
+left out,nova-pro,hosted,nova,modern_2002on,dev,21,3,986,429,443,111,90
+left out,nova-pro,hosted,nova,modern_2002on,test,23,2,776,384,296,57,32
+left out,ovisocr2,open,ovis,pooled,both,127,16,10342,7361,1097,592,496
+left out,ovisocr2,open,ovis,pooled,dev,64,9,5474,3955,384,290,240
+left out,ovisocr2,open,ovis,pooled,test,63,7,4868,3406,713,302,256
+left out,ovisocr2,open,ovis,old_1945_1989,both,60,7,6093,4035,916,260,221
+left out,ovisocr2,open,ovis,old_1945_1989,dev,32,4,3187,2215,245,105,87
+left out,ovisocr2,open,ovis,old_1945_1989,test,28,3,2906,1820,671,155,134
+left out,ovisocr2,open,ovis,old_1990_2001,both,23,4,2487,1879,143,164,130
+left out,ovisocr2,open,ovis,old_1990_2001,dev,11,2,1301,918,134,74,54
+left out,ovisocr2,open,ovis,old_1990_2001,test,12,2,1186,961,9,90,76
+left out,ovisocr2,open,ovis,modern_2002on,both,44,5,1762,1447,38,168,145
+left out,ovisocr2,open,ovis,modern_2002on,dev,21,3,986,822,5,111,99
+left out,ovisocr2,open,ovis,modern_2002on,test,23,2,776,625,33,57,46
+left out,paddleocr-vl-1.6,open,paddle,pooled,both,127,16,10342,9392,330,592,476
+left out,paddleocr-vl-1.6,open,paddle,pooled,dev,64,9,5474,4921,201,290,239
+left out,paddleocr-vl-1.6,open,paddle,pooled,test,63,7,4868,4471,129,302,237
+left out,paddleocr-vl-1.6,open,paddle,old_1945_1989,both,60,7,6093,5559,127,260,216
+left out,paddleocr-vl-1.6,open,paddle,old_1945_1989,dev,32,4,3187,2891,66,105,87
+left out,paddleocr-vl-1.6,open,paddle,old_1945_1989,test,28,3,2906,2668,61,155,129
+left out,paddleocr-vl-1.6,open,paddle,old_1990_2001,both,23,4,2487,2211,119,164,116
+left out,paddleocr-vl-1.6,open,paddle,old_1990_2001,dev,11,2,1301,1126,91,74,53
+left out,paddleocr-vl-1.6,open,paddle,old_1990_2001,test,12,2,1186,1085,28,90,63
+left out,paddleocr-vl-1.6,open,paddle,modern_2002on,both,44,5,1762,1622,84,168,144
+left out,paddleocr-vl-1.6,open,paddle,modern_2002on,dev,21,3,986,904,44,111,99
+left out,paddleocr-vl-1.6,open,paddle,modern_2002on,test,23,2,776,718,40,57,45
+left out,page_reader,open,qwen-ours,pooled,both,127,16,10342,9871,149,592,567
+left out,page_reader,open,qwen-ours,pooled,dev,64,9,5474,5184,98,290,275
+left out,page_reader,open,qwen-ours,pooled,test,63,7,4868,4687,51,302,292
+left out,page_reader,open,qwen-ours,old_1945_1989,both,60,7,6093,5862,23,260,256
+left out,page_reader,open,qwen-ours,old_1945_1989,dev,32,4,3187,3060,11,105,104
+left out,page_reader,open,qwen-ours,old_1945_1989,test,28,3,2906,2802,12,155,152
+left out,page_reader,open,qwen-ours,old_1990_2001,both,23,4,2487,2322,77,164,154
+left out,page_reader,open,qwen-ours,old_1990_2001,dev,11,2,1301,1162,77,74,65
+left out,page_reader,open,qwen-ours,old_1990_2001,test,12,2,1186,1160,0,90,89
+left out,page_reader,open,qwen-ours,modern_2002on,both,44,5,1762,1687,49,168,157
+left out,page_reader,open,qwen-ours,modern_2002on,dev,21,3,986,962,10,111,106
+left out,page_reader,open,qwen-ours,modern_2002on,test,23,2,776,725,39,57,51
+left out,page_reader_08b,open,qwen-ours,pooled,both,127,16,10342,8932,429,592,535
+left out,page_reader_08b,open,qwen-ours,pooled,dev,64,9,5474,4771,91,290,275
+left out,page_reader_08b,open,qwen-ours,pooled,test,63,7,4868,4161,338,302,260
+left out,page_reader_08b,open,qwen-ours,old_1945_1989,both,60,7,6093,5164,302,260,221
+left out,page_reader_08b,open,qwen-ours,old_1945_1989,dev,32,4,3187,2782,20,105,102
+left out,page_reader_08b,open,qwen-ours,old_1945_1989,test,28,3,2906,2382,282,155,119
+left out,page_reader_08b,open,qwen-ours,old_1990_2001,both,23,4,2487,2130,69,164,154
+left out,page_reader_08b,open,qwen-ours,old_1990_2001,dev,11,2,1301,1040,63,74,66
+left out,page_reader_08b,open,qwen-ours,old_1990_2001,test,12,2,1186,1090,6,90,88
+left out,page_reader_08b,open,qwen-ours,modern_2002on,both,44,5,1762,1638,58,168,160
+left out,page_reader_08b,open,qwen-ours,modern_2002on,dev,21,3,986,949,8,111,107
+left out,page_reader_08b,open,qwen-ours,modern_2002on,test,23,2,776,689,50,57,53
+left out,page_reader_08b_lora,open,qwen-ours,pooled,both,127,16,10342,8793,892,592,503
+left out,page_reader_08b_lora,open,qwen-ours,pooled,dev,64,9,5474,4580,544,290,241
+left out,page_reader_08b_lora,open,qwen-ours,pooled,test,63,7,4868,4213,348,302,262
+left out,page_reader_08b_lora,open,qwen-ours,old_1945_1989,both,60,7,6093,4926,753,260,196
+left out,page_reader_08b_lora,open,qwen-ours,old_1945_1989,dev,32,4,3187,2508,453,105,74
+left out,page_reader_08b_lora,open,qwen-ours,old_1945_1989,test,28,3,2906,2418,300,155,122
+left out,page_reader_08b_lora,open,qwen-ours,old_1990_2001,both,23,4,2487,2219,81,164,149
+left out,page_reader_08b_lora,open,qwen-ours,old_1990_2001,dev,11,2,1301,1115,81,74,60
+left out,page_reader_08b_lora,open,qwen-ours,old_1990_2001,test,12,2,1186,1104,0,90,89
+left out,page_reader_08b_lora,open,qwen-ours,modern_2002on,both,44,5,1762,1648,58,168,158
+left out,page_reader_08b_lora,open,qwen-ours,modern_2002on,dev,21,3,986,957,10,111,107
+left out,page_reader_08b_lora,open,qwen-ours,modern_2002on,test,23,2,776,691,48,57,51
+left out,page_reader_2b_lowres,open,lighton,pooled,both,127,16,10342,9105,947,592,511
+left out,page_reader_2b_lowres,open,lighton,pooled,dev,64,9,5474,5198,100,290,275
+left out,page_reader_2b_lowres,open,lighton,pooled,test,63,7,4868,3907,847,302,236
+left out,page_reader_2b_lowres,open,lighton,old_1945_1989,both,60,7,6093,5091,841,260,201
+left out,page_reader_2b_lowres,open,lighton,old_1945_1989,dev,32,4,3187,3087,11,105,104
+left out,page_reader_2b_lowres,open,lighton,old_1945_1989,test,28,3,2906,2004,830,155,97
+left out,page_reader_2b_lowres,open,lighton,old_1990_2001,both,23,4,2487,2302,82,164,153
+left out,page_reader_2b_lowres,open,lighton,old_1990_2001,dev,11,2,1301,1141,82,74,64
+left out,page_reader_2b_lowres,open,lighton,old_1990_2001,test,12,2,1186,1161,0,90,89
+left out,page_reader_2b_lowres,open,lighton,modern_2002on,both,44,5,1762,1712,24,168,157
+left out,page_reader_2b_lowres,open,lighton,modern_2002on,dev,21,3,986,970,7,111,107
+left out,page_reader_2b_lowres,open,lighton,modern_2002on,test,23,2,776,742,17,57,50
+left out,page_reader_4b,open,qwen-ours,pooled,both,127,16,10342,9878,158,592,565
+left out,page_reader_4b,open,qwen-ours,pooled,dev,64,9,5474,5176,104,290,272
+left out,page_reader_4b,open,qwen-ours,pooled,test,63,7,4868,4702,54,302,293
+left out,page_reader_4b,open,qwen-ours,old_1945_1989,both,60,7,6093,5871,21,260,256
+left out,page_reader_4b,open,qwen-ours,old_1945_1989,dev,32,4,3187,3053,11,105,104
+left out,page_reader_4b,open,qwen-ours,old_1945_1989,test,28,3,2906,2818,10,155,152
+left out,page_reader_4b,open,qwen-ours,old_1990_2001,both,23,4,2487,2319,83,164,150
+left out,page_reader_4b,open,qwen-ours,old_1990_2001,dev,11,2,1301,1155,83,74,60
+left out,page_reader_4b,open,qwen-ours,old_1990_2001,test,12,2,1186,1164,0,90,90
+left out,page_reader_4b,open,qwen-ours,modern_2002on,both,44,5,1762,1688,54,168,159
+left out,page_reader_4b,open,qwen-ours,modern_2002on,dev,21,3,986,968,10,111,108
+left out,page_reader_4b,open,qwen-ours,modern_2002on,test,23,2,776,720,44,57,51
+left out,palmyra-vision-7b,hosted,palmyra,pooled,both,127,16,10342,5,10311,592,5
+left out,palmyra-vision-7b,hosted,palmyra,pooled,dev,64,9,5474,5,5443,290,5
+left out,palmyra-vision-7b,hosted,palmyra,pooled,test,63,7,4868,0,4868,302,0
+left out,palmyra-vision-7b,hosted,palmyra,old_1945_1989,both,60,7,6093,0,6093,260,0
+left out,palmyra-vision-7b,hosted,palmyra,old_1945_1989,dev,32,4,3187,0,3187,105,0
+left out,palmyra-vision-7b,hosted,palmyra,old_1945_1989,test,28,3,2906,0,2906,155,0
+left out,palmyra-vision-7b,hosted,palmyra,old_1990_2001,both,23,4,2487,0,2487,164,0
+left out,palmyra-vision-7b,hosted,palmyra,old_1990_2001,dev,11,2,1301,0,1301,74,0
+left out,palmyra-vision-7b,hosted,palmyra,old_1990_2001,test,12,2,1186,0,1186,90,0
+left out,palmyra-vision-7b,hosted,palmyra,modern_2002on,both,44,5,1762,5,1731,168,5
+left out,palmyra-vision-7b,hosted,palmyra,modern_2002on,dev,21,3,986,5,955,111,5
+left out,palmyra-vision-7b,hosted,palmyra,modern_2002on,test,23,2,776,0,776,57,0
+left out,pdf_layer,classical,abbyy,pooled,both,80,11,8531,7525,656,428,327
+left out,pdf_layer,classical,abbyy,pooled,dev,39,6,4559,3953,381,182,133
+left out,pdf_layer,classical,abbyy,pooled,test,41,5,3972,3572,275,246,194
+left out,pdf_layer,classical,abbyy,old_1945_1989,both,59,7,6086,5758,78,260,227
+left out,pdf_layer,classical,abbyy,old_1945_1989,dev,31,4,3180,2962,40,105,91
+left out,pdf_layer,classical,abbyy,old_1945_1989,test,28,3,2906,2796,38,155,136
+left out,pdf_layer,classical,abbyy,old_1990_2001,both,9,2,1861,1751,10,122,96
+left out,pdf_layer,classical,abbyy,old_1990_2001,dev,3,1,1033,981,5,48,38
+left out,pdf_layer,classical,abbyy,old_1990_2001,test,6,1,828,770,5,74,58
+left out,pdf_layer,classical,abbyy,modern_2002on,both,12,2,584,16,568,46,4
+left out,pdf_layer,classical,abbyy,modern_2002on,dev,5,1,346,10,336,29,4
+left out,pdf_layer,classical,abbyy,modern_2002on,test,7,1,238,6,232,17,0
+left out,pdf_layer_corrected,classical,abbyy,pooled,both,68,9,7947,7538,88,382,324
+left out,pdf_layer_corrected,classical,abbyy,pooled,dev,34,5,4213,3954,45,153,129
+left out,pdf_layer_corrected,classical,abbyy,pooled,test,34,4,3734,3584,43,229,195
+left out,pdf_layer_corrected,classical,abbyy,old_1945_1989,both,59,7,6086,5776,78,260,228
+left out,pdf_layer_corrected,classical,abbyy,old_1945_1989,dev,31,4,3180,2967,40,105,91
+left out,pdf_layer_corrected,classical,abbyy,old_1945_1989,test,28,3,2906,2809,38,155,137
+left out,pdf_layer_corrected,classical,abbyy,old_1990_2001,both,9,2,1861,1762,10,122,96
+left out,pdf_layer_corrected,classical,abbyy,old_1990_2001,dev,3,1,1033,987,5,48,38
+left out,pdf_layer_corrected,classical,abbyy,old_1990_2001,test,6,1,828,775,5,74,58
+left out,qwen3-vl-235b,hosted,qwen,pooled,both,127,16,10342,10068,119,592,564
+left out,qwen3-vl-235b,hosted,qwen,pooled,dev,64,9,5474,5304,83,290,274
+left out,qwen3-vl-235b,hosted,qwen,pooled,test,63,7,4868,4764,36,302,290
+left out,qwen3-vl-235b,hosted,qwen,old_1945_1989,both,60,7,6093,6000,12,260,256
+left out,qwen3-vl-235b,hosted,qwen,old_1945_1989,dev,32,4,3187,3135,6,105,102
+left out,qwen3-vl-235b,hosted,qwen,old_1945_1989,test,28,3,2906,2865,6,155,154
+left out,qwen3-vl-235b,hosted,qwen,old_1990_2001,both,23,4,2487,2357,74,164,153
+left out,qwen3-vl-235b,hosted,qwen,old_1990_2001,dev,11,2,1301,1194,74,74,65
+left out,qwen3-vl-235b,hosted,qwen,old_1990_2001,test,12,2,1186,1163,0,90,88
+left out,qwen3-vl-235b,hosted,qwen,modern_2002on,both,44,5,1762,1711,33,168,155
+left out,qwen3-vl-235b,hosted,qwen,modern_2002on,dev,21,3,986,975,3,111,107
+left out,qwen3-vl-235b,hosted,qwen,modern_2002on,test,23,2,776,736,30,57,48
+left out,sonnet-4.6,claude,claude,pooled,both,27,16,9748,9444,111,523,503
+left out,sonnet-4.6,claude,claude,pooled,dev,15,9,5177,4964,88,240,227
+left out,sonnet-4.6,claude,claude,pooled,test,12,7,4571,4480,23,283,276
+left out,sonnet-4.6,claude,claude,old_1945_1989,both,13,7,5835,5694,9,240,236
+left out,sonnet-4.6,claude,claude,old_1945_1989,dev,7,4,3053,2970,4,89,88
+left out,sonnet-4.6,claude,claude,old_1945_1989,test,6,3,2782,2724,5,151,148
+left out,sonnet-4.6,claude,claude,old_1990_2001,both,6,4,2398,2279,81,148,137
+left out,sonnet-4.6,claude,claude,old_1990_2001,dev,4,2,1266,1156,81,67,58
+left out,sonnet-4.6,claude,claude,old_1990_2001,test,2,2,1132,1123,0,81,79
+left out,sonnet-4.6,claude,claude,modern_2002on,both,8,5,1515,1471,21,135,130
+left out,sonnet-4.6,claude,claude,modern_2002on,dev,4,3,858,838,3,84,81
+left out,sonnet-4.6,claude,claude,modern_2002on,test,4,2,657,633,18,51,49
+left out,tess_ft,classical,tesseract,pooled,both,83,11,8580,7971,24,424,379
+left out,tess_ft,classical,tesseract,pooled,dev,43,6,4488,4084,15,179,164
+left out,tess_ft,classical,tesseract,pooled,test,40,5,4092,3887,9,245,215
+left out,tess_ft,classical,tesseract,old_1945_1989,both,60,7,6093,5703,17,260,230
+left out,tess_ft,classical,tesseract,old_1945_1989,dev,32,4,3187,2892,14,105,95
+left out,tess_ft,classical,tesseract,old_1945_1989,test,28,3,2906,2811,3,155,135
+left out,tess_ft,classical,tesseract,old_1990_2001,both,23,4,2487,2268,7,164,149
+left out,tess_ft,classical,tesseract,old_1990_2001,dev,11,2,1301,1192,1,74,69
+left out,tess_ft,classical,tesseract,old_1990_2001,test,12,2,1186,1076,6,90,80
+left out,tesseract,classical,tesseract,pooled,both,127,16,10342,8946,348,592,475
+left out,tesseract,classical,tesseract,pooled,dev,64,9,5474,4782,74,290,235
+left out,tesseract,classical,tesseract,pooled,test,63,7,4868,4164,274,302,240
+left out,tesseract,classical,tesseract,old_1945_1989,both,60,7,6093,5373,33,260,214
+left out,tesseract,classical,tesseract,old_1945_1989,dev,32,4,3187,2765,15,105,86
+left out,tesseract,classical,tesseract,old_1945_1989,test,28,3,2906,2608,18,155,128
+left out,tesseract,classical,tesseract,old_1990_2001,both,23,4,2487,2202,17,164,142
+left out,tesseract,classical,tesseract,old_1990_2001,dev,11,2,1301,1143,12,74,63
+left out,tesseract,classical,tesseract,old_1990_2001,test,12,2,1186,1059,5,90,79
+left out,tesseract,classical,tesseract,modern_2002on,both,44,5,1762,1371,298,168,119
+left out,tesseract,classical,tesseract,modern_2002on,dev,21,3,986,874,47,111,86
+left out,tesseract,classical,tesseract,modern_2002on,test,23,2,776,497,251,57,33
+left out,tesseract_300,classical,tesseract,pooled,both,127,16,10342,8962,184,592,432
+left out,tesseract_300,classical,tesseract,pooled,dev,64,9,5474,4629,143,290,195
+left out,tesseract_300,classical,tesseract,pooled,test,63,7,4868,4333,41,302,237
+left out,tesseract_300,classical,tesseract,old_1945_1989,both,60,7,6093,5271,30,260,212
+left out,tesseract_300,classical,tesseract,old_1945_1989,dev,32,4,3187,2690,15,105,90
+left out,tesseract_300,classical,tesseract,old_1945_1989,test,28,3,2906,2581,15,155,122
+left out,tesseract_300,classical,tesseract,old_1990_2001,both,23,4,2487,2117,91,164,133
+left out,tesseract_300,classical,tesseract,old_1990_2001,dev,11,2,1301,1065,80,74,58
+left out,tesseract_300,classical,tesseract,old_1990_2001,test,12,2,1186,1052,11,90,75
+left out,tesseract_300,classical,tesseract,modern_2002on,both,44,5,1762,1574,63,168,87
+left out,tesseract_300,classical,tesseract,modern_2002on,dev,21,3,986,874,48,111,47
+left out,tesseract_300,classical,tesseract,modern_2002on,test,23,2,776,700,15,57,40

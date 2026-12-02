@@ -1,0 +1,5 @@
+who,lines,lines_wrong,chars,char_errors,cer
+truth,267,1,8788,1,0.000114
+k1 Claude Sonnet 4.6,268,4,8897,98,0.011015
+k2 Qwen3-VL 235B A22B,268,7,8897,7,0.000787
+k3 Kimi K3,9,1,388,1,0.002577

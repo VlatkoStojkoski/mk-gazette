@@ -1,0 +1,16 @@
+group,lines,undecided,share
+abbyy_1990_2001,565,22,0.03894
+abbyy_fed_1945_69,693,42,0.06061
+abbyy_fed_1970_89,685,37,0.05401
+abbyy_rep_1945_69,379,26,0.0686
+abbyy_rep_1970_89,620,29,0.04677
+all,5001,245,0.04899
+bd_image_2002on,428,16,0.03738
+born_digital_control,268,1,0.00373
+layer_raster_2002on,450,14,0.03111
+nolayer_to_2001,431,46,0.10673
+scanned_2002on,482,12,0.0249
+set control,268,1,0.00373
+set hard,788,47,0.05964
+set page,1584,96,0.06061
+set random,2361,101,0.04278
