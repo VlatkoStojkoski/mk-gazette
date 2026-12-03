@@ -24,7 +24,7 @@ def main(argv=None):
                            ("summary", "results/corpus: the corpus figures the case study quotes")):
         s = sub.add_parser(name, help=helptext)
         s.add_argument("--root", type=Path, required=True, help="the working folder (see pipeline.py)")
-        if name in ("pages", "lexicon", "assemble"):
+        if name in ("pages", "lexicon", "assemble", "compact"):
             s.add_argument("--jobs", type=int, default=8)
         if name == "assemble":
             s.add_argument("--issues", nargs="*")
@@ -39,7 +39,7 @@ def main(argv=None):
         elif a.cmd == "assemble":
             pipeline.run_assemble(a.root, a.jobs, a.issues)
         elif a.cmd == "compact":
-            pipeline.run_compact(a.root)
+            pipeline.run_compact(a.root, a.jobs)
         elif a.cmd == "search":
             pipeline.run_search(a.root)
         else:

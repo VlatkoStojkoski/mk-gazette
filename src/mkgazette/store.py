@@ -93,31 +93,30 @@ def done(root, issue, year):
     return (Path(root) / "_issues" / str(year) / issue / "DONE").exists()
 
 
-def _rows(root, year, table):
-    for d in sorted((Path(root) / "_issues" / str(year)).glob("*")):
-        f = d / f"{table}.jsonl.gz"
-        if f.exists():
-            with gzip.open(f, "rt", encoding="utf-8") as fh:
-                for line in fh:
-                    yield json.loads(line)
+def _issue_files(root, year, table):
+    return [f for f in (d / f"{table}.jsonl.gz" for d in sorted((Path(root) / "_issues" / str(year)).glob("*"))) if f.exists()]
 
 
 def compact(root, year, tables=TABLES):
-    """Per-issue rows of one year -> <root>/<table>/<year>.parquet."""
+    """Per-issue rows of one year -> <root>/<table>/<year>.parquet, sorted by the table's key (a stable sort).
+
+    Rows are turned into Arrow one issue at a time, so a year's largest table stays a few GB in memory."""
     import pyarrow as pa
     import pyarrow.parquet as pq
     for table in tables:
-        rows = list(_rows(root, year, table))
-        if not rows:
-            continue
-        key = ORDER[table]
-        rows.sort(key=lambda r: tuple(r.get(k) for k in key))
         sch = schema(table)
+        parts = []
+        for f in _issue_files(root, year, table):
+            with gzip.open(f, "rt", encoding="utf-8") as fh:
+                rows = [_coerce(json.loads(line), sch) for line in fh]
+            if rows:
+                parts.append(pa.Table.from_pylist(rows, schema=sch))
+        if not parts:
+            continue
+        t = pa.concat_tables(parts).sort_by([(k, "ascending") for k in ORDER[table]]).combine_chunks()
         out = Path(root) / table / f"{year}.parquet"
         out.parent.mkdir(parents=True, exist_ok=True)
-        pq.write_table(pa.Table.from_pylist([_coerce(r, sch) for r in rows], schema=sch), out, compression="zstd",
-                       compression_level=6,
-                       row_group_size=250_000, write_statistics=True)
+        pq.write_table(t, out, compression="zstd", compression_level=6, row_group_size=250_000, write_statistics=True)
 
 
 def build_search(root, out):

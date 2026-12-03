@@ -13,7 +13,7 @@ status, source}]}, tesseract: {words: [...]}, line: {...}} (see corpus.PageInput
     gz pages    --root R [--jobs N]     page table of every issue
     gz lexicon  --root R                the word lists of the typed text (2009 on, advertisements left out)
     gz assemble --root R [--jobs N]     every issue's rows (corpus.assemble)
-    gz compact  --root R                Parquet tables by year
+    gz compact  --root R [--jobs N]     Parquet tables by year
     gz search   --root R                the full-text search file
     gz summary  --root R                results/corpus: the corpus figures the case study quotes
 """
@@ -135,11 +135,20 @@ def run_assemble(root, jobs=8, issues=None):
                 print(f"assemble: {i}/{len(todo)} issues", flush=True)
 
 
-def run_compact(root):
+def _compact_one(args):
+    root, year, table = args
+    store.compact(Path(root) / "store", year, (table,))
+    return year, table
+
+
+def run_compact(root, jobs=8):
+    """One process per (year, table); the token tables of the largest years go first."""
     years = sorted({r["year"] for r in _issues()})
-    for y in years:
-        store.compact(Path(root) / "store", y)
-        print(f"compact: {y}", flush=True)
+    todo = sorted(((root, y, t) for y in years for t in store.TABLES), key=lambda a: (a[2] != "tokens", -int(a[1])))
+    with ProcessPoolExecutor(jobs) as ex:
+        for i, (y, t) in enumerate(ex.map(_compact_one, todo), 1):
+            if i % 50 == 0:
+                print(f"compact: {i}/{len(todo)}", flush=True)
 
 
 def run_search(root):

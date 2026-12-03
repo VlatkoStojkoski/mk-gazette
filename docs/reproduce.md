@@ -42,7 +42,7 @@ gz lexicon --root root --jobs 16
 # readers: render + Tesseract (~4 CPU-seconds a page), the line reader (~13 CPU-seconds a page),
 # the page reader (~1.4 L4-seconds a page); write each read page's inputs to root/work/inputs (see pipeline.py)
 gz assemble --root root --jobs 16
-gz compact --root root
+gz compact --root root --jobs 16
 gz search --root root
 ```
 
