@@ -240,7 +240,8 @@ The first month was spent finding out what works. Most of what we measured befor
     caption: [The words of the corpus by grade. On the test half, the `agreed` words of 1945–1989 print were all right (§6).]
   )
 
-  *Readers on the picture pages.* Our line reader read every one; stock and 300-dpi Tesseract every one; Claude Haiku #c.readers.at("haiku", default: "0") of them; our page reader #c.readers.at("page_reader", default: "0"). The other #c.without_page_reader picture pages are graded without our page reader, so fewer of their words reach `agreed`: one independent family less. Reading them takes about #c.rest_l4_hours L4-hours, which is the first thing more compute buys (§11).
+  #let r(k) = c.readers.at(k, default: "0")
+  *Readers on the #c.graded_pages pages read from their images.* Stock Tesseract read #r("tesseract") of them, Tesseract at 300 dpi #r("tesseract_300"), indra-ocr #r("indra"), our line reader #r("line_reader")\; the Gazette's own OCR layer gives a reading on the #r("pdf_layer") that have one, Tesseract fine-tuned per era on #r("tess_ft")\; Claude Haiku read #r("haiku"), our earlier 0.8B page reader #r("page_reader_08b"), our 2B page reader #r("page_reader"). The other #c.without_page_reader pages are graded without the 2B page reader, so fewer of their words reach `agreed`: one independent family less. Reading them takes about #c.rest_l4_hours L4-hours, which is the first thing more compute buys (§11).
 ]
 
 // ------------------------------------------------------------------------------------------------------------ limits
@@ -260,7 +261,7 @@ The first month was spent finding out what works. Most of what we measured befor
 
 Everything above ran on rented cloud machines: a handful of L4 GPUs at a time, often fewer, and CPUs. The binding limit was GPU time, not ideas.
 
-#if c != none [*First, finish this release:* read the #c.without_page_reader picture pages that still lack our page reader, about #c.rest_l4_hours L4-hours; the build regrades them and the tables are republished. Then:]
+#if c != none [*First, finish this release:* read the #c.without_page_reader pages that still lack our 2B page reader, about #c.rest_l4_hours L4-hours; the build regrades them and the tables are republished. Then:]
 
 + *Read every picture page with the best open readers.* dots.mocr on all #n.picture_pages picture pages is about #n.l4_hours.at("dots.mocr") L4-hours; a second strong reader (LightOnOCR-3 4B) about #n.l4_hours.at("lightonocr-3-4b"). Two more strong, independent families on every page would raise the agreed share on modern pages, where the panel is thinnest.
 + *Train a page reader on this corpus's own clean text.* The line pass left 32 million line images with text that several readers agree on. A page reader fine-tuned on hundreds of thousands of such pages, from a stronger base than 2B, is the step most likely to reach hosted-model accuracy at local cost.

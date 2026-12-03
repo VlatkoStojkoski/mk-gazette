@@ -22,5 +22,34 @@
   "modern_image": 254597,
   "old_1945_1989": 106694,
   "old_1990_2001": 44084
+ },
+ "pages_by_text_source": {
+  "None": 106261,
+  "graded": 381817,
+  "pdf_layer": 114233
+ },
+ "pages_read_by_reader": {
+  "haiku": 115565,
+  "indra": 381153,
+  "line_reader": 381638,
+  "page_reader": 123780,
+  "page_reader_08b": 102447,
+  "pdf_layer": 154129,
+  "tess_ft": 134346,
+  "tesseract": 381639,
+  "tesseract_300": 381343
+ },
+ "tokens": 311450442,
+ "tokens_by_stratum_and_grade": {
+  "born_digital|exact": 112121944,
+  "modern_image|agreed": 42867567,
+  "modern_image|disputed": 32013824,
+  "modern_image|single": 8304709,
+  "old_1945_1989|agreed": 78216382,
+  "old_1945_1989|disputed": 9174727,
+  "old_1945_1989|single": 1743080,
+  "old_1990_2001|agreed": 20614795,
+  "old_1990_2001|disputed": 4546209,
+  "old_1990_2001|single": 1847205
  }
 }
