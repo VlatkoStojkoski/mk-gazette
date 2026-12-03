@@ -8,7 +8,7 @@ Every table in `results/` and every number in the case study is computed from pu
 
 ```bash
 pip install -e ".[case-study]"
-hf download vlatkostoj/mk-gazette --repo-type dataset --include "truth/*" "bench/*" --local-dir hf
+hf download vlatkostoj/mk-gazette --repo-type dataset --include "truth/*" --include "bench/*" --local-dir hf
 python -m mkgazette.bench all --truth hf/truth --bench hf/bench --out results/bench
 python case-study/build.py
 git diff --stat results/            # nothing should change
