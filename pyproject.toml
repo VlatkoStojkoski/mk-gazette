@@ -23,7 +23,7 @@ dependencies = [
 [project.optional-dependencies]
 # the CPU witness indra-ocr (its weights carry a modified OpenRAIL-M licence; see docs)
 indra = ["indra-ocr==1.1.2", "onnxruntime==1.32.0", "opencv-python-headless==5.1.0.95"]
-# the line reader (CPU)
+# the line reader (CPU; x86-64: paddlepaddle 3.3.1 has no ARM wheel on PyPI)
 lines = ["paddlepaddle==3.3.1"]
 # the page reader (one GPU; tested on an NVIDIA L4)
 page_reader = ["vllm==0.33.0"]
