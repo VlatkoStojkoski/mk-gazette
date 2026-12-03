@@ -7,7 +7,7 @@ Three levels, from minutes on a laptop to a few days of rented machines.
 Every table in `results/` and every number in the case study is computed from published data by code in this repository.
 
 ```bash
-pip install -e .
+pip install -e ".[case-study]"
 hf download vlatkostoj/mk-gazette --repo-type dataset --include "truth/*" "bench/*" --local-dir hf
 python -m mkgazette.bench all --truth hf/truth --bench hf/bench --out results/bench
 python case-study/build.py

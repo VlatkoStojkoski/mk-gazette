@@ -20,7 +20,7 @@ Data and models: [huggingface.co/datasets/vlatkostoj/mk-gazette](https://hugging
 ## Quick start
 
 ```bash
-pip install -e .                       # Python 3.12
+pip install -e ".[case-study]"         # Python 3.12; the extra builds the case study
 gz fetch --years 1995 --dest work      # the 1995 issues, from the dataset, checked against the manifest
 hf download vlatkostoj/mk-gazette --repo-type dataset --include "truth/*" "bench/*" --local-dir hf
 python -m mkgazette.bench all --truth hf/truth --bench hf/bench --out results/bench   # every benchmark table
