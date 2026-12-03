@@ -19,6 +19,7 @@ stored, field by field.
 | Page reader | 42,098 pages of the corpus pass | every validator verdict, retry decision, stitched text and token count identical (the model's own text needs a GPU to recompare) |
 | Grading | 393 pages, 312,391 tokens | every token's text, grade, families, box and confidence identical |
 | Assembly | 354 pages off advertisement and heading pages | identical to the stored grading |
+| Grading again from the published tables (`gz verify`) | 1995: 1,717 read pages, 1,365,910 tokens | every token and page text identical |
 | Benchmarks | every published table of the private run | identical on the original truth set (one table differed only because it had been scored under an older comparison rule) |
 | Training data recipes | line labels of 1,512 pages; the draw of 1.49 million lines; the page reader's 7,480 examples | identical |
 | Training settings | both models | field by field identical to the stored configurations |

@@ -273,7 +273,7 @@ Everything above ran on rented cloud machines: a handful of L4 GPUs at a time, o
 
 Three levels, each a few commands (`docs/reproduce.md`):
 
-+ *Check.* Download the published tables and recompute every benchmark table and every number in this document: `python -m mkgazette.bench all` and `python case-study/build.py`. CPU only, minutes, exactly the same output.
++ *Check.* Download the published tables and recompute every benchmark table and every number in this document: `python -m mkgazette.bench all` and `python case-study/build.py`. CPU only, minutes, exactly the same output. `gz verify` grades any year's pages again from the published readings and gives the same words, grades and boxes.
 + *Re-read the benchmark pages.* Run the line reader (CPU) and the page reader (one GPU) on the truth pages and score them. The line reader gives the same text; the page reader the same text on nearly every page (GPU batching in bf16 is not bit-exact).
 + *Rebuild the corpus.* Fetch the PDFs (from the dataset, or from the publisher one request every 1.5 seconds), then `gz pages`, the readers, `gz assemble`, `gz compact`. The line pass costs about \$24 of CPU, the page pass about \$110 of GPU at 2026 spot prices.
 
