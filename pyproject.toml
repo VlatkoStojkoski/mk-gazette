@@ -13,9 +13,10 @@ dependencies = [
     "pymupdf==2.1",
     "pypdfium2==5.15.2",
     "pillow==13.0.0",
-    "numpy==2.5.4",
+    "numpy>=2.3.5,<2.6",
     "rapidfuzz==3.14.7",
     "pyarrow==26.0.1",
+    "duckdb==2.0.1",
     "huggingface_hub>=0.26",
 ]
 
