@@ -85,11 +85,28 @@ def main():
     n["picture_share"] = f"{round(100 * pic / cs['pages'])}%"
     n["ads_pages"] = f"{cs['pages_by_kind']['advertisements']:,}"
     n["l4_hours"] = {k: f"{round(pic * float(v['gpu_seconds_per_page']) / 3600, -1):,.0f}" for k, v in sp.items()}
-    corpus = RES / "corpus" / "summary.json"
-    n["corpus"] = cs if "tokens" in cs else None
+    n["corpus"] = corpus_numbers(cs, pic, float(sp["page_reader"]["gpu_seconds_per_page"])) if "tokens" in cs else None
     (HERE / "out").mkdir(exist_ok=True)
     (HERE / "out" / "numbers.json").write_text(json.dumps(n, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     print("numbers:", len(json.dumps(n)), "bytes")
+
+
+def corpus_numbers(cs, picture_pages, page_reader_s):
+    """The corpus section's figures, from the store summary (gz summary)."""
+    g = cs["tokens_by_stratum_and_grade"]
+    by = {}
+    for s in ("born_digital", "old_1945_1989", "old_1990_2001", "modern_image"):
+        t = {k.split("|")[1]: v for k, v in g.items() if k.split("|")[0] == s}
+        tot = sum(t.values())
+        by[s] = {"tokens": f"{tot:,}", "tokens_m": f"{tot / 1e6:.1f}",
+                 **{k: f"{100 * t.get(k, 0) / tot:.1f}%" if tot else "-" for k in ("exact", "agreed", "disputed", "single", "unread")}}
+    rd, src = cs["pages_read_by_reader"], cs["pages_by_text_source"]
+    graded = src.get("graded", 0)
+    rest = graded - rd.get("page_reader", 0)
+    return {"tokens": f"{cs['tokens']:,}", "tokens_m": f"{cs['tokens'] / 1e6:.0f}", "by": by,
+            "graded_pages": f"{graded:,}", "layer_pages": f"{src.get('pdf_layer', 0):,}",
+            "readers": {k: f"{v:,}" for k, v in rd.items()},
+            "without_page_reader": f"{rest:,}", "rest_l4_hours": f"{round(rest * page_reader_s / 3600, -1):,.0f}"}
 
 
 if __name__ == "__main__":

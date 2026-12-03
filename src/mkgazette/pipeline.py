@@ -201,7 +201,8 @@ def _store_summary(store_dir):
     q = lambda sql: db.execute(sql).fetchall()  # noqa: E731
     grades = {f"{s}|{g}": n for s, g, n in q(
         f"SELECT p.stratum, t.grade, count(*) FROM '{t}' t JOIN '{p}' p USING (sha256, page) GROUP BY 1, 2")}
-    readings = {k: n for k, n in q(f"SELECT reader, count(DISTINCT sha256 || page) FROM '{r}' GROUP BY 1")}
+    readings = {k: n for k, n in q(
+        f"SELECT reader, count(DISTINCT sha256 || '-' || page) FROM '{r}' WHERE status = 'read' GROUP BY 1")}
     text_pages = q(f"SELECT text_source, count(*) FROM '{p}' GROUP BY 1")
     return {"tokens_by_stratum_and_grade": grades, "pages_read_by_reader": readings,
             "pages_by_text_source": {str(k): v for k, v in text_pages},
