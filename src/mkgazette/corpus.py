@@ -143,7 +143,7 @@ def assemble(issue_row, page_rows, doc, pdf_records, inputs: dict, lex):
     for row in page_rows:
         sha, page = row["sha256"], row["page"]
         part = next((p for p, a, b in ads.parts(issue) if a <= page <= b), "main")
-        prow = {**row, "part": part, "text_source": None, "cut_at_heading": False, "pivot": None, "agreed_share": None,
+        prow = {**row, "part": part, "text_source": None, "cut_at_heading": False, "pivot": None, "skew": None, "agreed_share": None,
                 "tokens": 0, "grade_counts": None}
         inp = inputs.get(page)
         if inp and inp.render:
@@ -167,7 +167,7 @@ def assemble(issue_row, page_rows, doc, pdf_records, inputs: dict, lex):
             for t in toks:
                 counts[t["grade"]] = counts.get(t["grade"], 0) + 1
             was_cut = len(toks) < len(graded["tokens"]) or any(r["cut"] for rs in reads.values() for r in rs)
-            prow.update(text_source="graded", cut_at_heading=was_cut, pivot=graded.get("pivot"),
+            prow.update(text_source="graded", cut_at_heading=was_cut, pivot=graded.get("pivot"), skew=(line or {}).get("skew"),
                         agreed_share=graded.get("agreed_share"), tokens=len(toks), grade_counts=json.dumps(counts))
             for reader, rs in reads.items():
                 for n, r in enumerate(rs):

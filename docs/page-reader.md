@@ -41,7 +41,7 @@ one folder; the reader checks their sizes and SHA-256 before it loads them (`has
 size only, and skips hashing 4.4 GB).
 
 ```bash
-huggingface-cli download vlatkostoj/mk-gazette-page-reader --local-dir models/page_reader
+hf download vlatkostoj/mk-gazette-page-reader --local-dir models/page_reader
 ```
 
 ```python

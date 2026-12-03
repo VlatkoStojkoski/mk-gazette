@@ -31,7 +31,7 @@ Every table is keyed by `sha256` (the PDF) and `page` (1-based). Pages inside th
 `parts` is a JSON list of `[part, first_page, last_page]`.
 
 ### `pages`
-`sha256, page, pid, issue, series, year, number, page_class, path, stratum, half, held_out, part, rotation,
+`sha256, page, pid, issue, series, year, number, page_class, path, stratum, half, held_out, part, rotation, skew,
 render_sha256, render_size, text_source, cut_at_heading, pivot, agreed_share, tokens, grade_counts`.
 
 | Field | Values |
@@ -44,6 +44,7 @@ render_sha256, render_size, text_source, cut_at_heading, pivot, agreed_share, to
 | `part` | `main`, `ads`, `contents_closing`, `colophon`, ... (see `data/structure/README.md`) |
 | `text_source` | `pdf_layer` (exact), `graded`, or empty (blank or advertisements) |
 | `pivot` | the reader whose reading the page's text follows, where no vote overrides it |
+| `skew` | degrees the page was turned to level its lines before the line reader cut them (the boxes of `lines` are on the levelled page) |
 | `grade_counts` | JSON: tokens per grade |
 
 ### `page_text`

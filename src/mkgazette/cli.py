@@ -29,7 +29,15 @@ def main(argv=None):
         if name == "assemble":
             s.add_argument("--issues", nargs="*")
 
+    v = sub.add_parser("verify", help="grade pages again from the published tables and compare (see verify.py)")
+    v.add_argument("--data", type=Path, required=True, help="folder with <table>/<year>.parquet")
+    v.add_argument("--year", type=int, nargs="+", required=True)
+    v.add_argument("--limit", type=int, help="the first N read pages of each year")
+
     a = ap.parse_args(argv)
+    if a.cmd == "verify":
+        from . import verify
+        raise SystemExit(verify.main(a.data, a.year, a.limit))
     if a.cmd in ("pages", "lexicon", "assemble", "compact", "search", "summary"):
         from . import pipeline
         if a.cmd == "pages":

@@ -28,24 +28,24 @@ ORDER = {"pages": ("sha256", "page"), "page_text": ("sha256", "page"), "tokens":
 
 def _schemas():
     import pyarrow as pa
-    s, i16, i32, i64, f32, b = pa.string(), pa.int16(), pa.int32(), pa.int64(), pa.float32(), pa.bool_()
-    li, lf, ls = pa.list_(i32), pa.list_(f32), pa.list_(s)
+    s, i16, i32, i64, f32, f64, b = pa.string(), pa.int16(), pa.int32(), pa.int64(), pa.float32(), pa.float64(), pa.bool_()
+    li, lf, ls = pa.list_(i32), pa.list_(f64), pa.list_(s)
     key = [("sha256", s), ("page", i32)]
     return {
         "issues": [("issue", s), ("series", s), ("year", i16), ("number", i32), ("month", i16), ("sha256", s), ("bytes", i64),
                    ("pages", i32), ("half", s), ("held_out", s), ("url", s), ("hf_path", s), ("note", s), ("parts", s)],
         "pages": key + [("pid", s), ("issue", s), ("series", s), ("year", i16), ("number", i32), ("page_class", s),
-                        ("path", s), ("stratum", s), ("half", s), ("held_out", s), ("part", s), ("rotation", i16),
+                        ("path", s), ("stratum", s), ("half", s), ("held_out", s), ("part", s), ("rotation", i16), ("skew", f64),
                         ("render_sha256", s), ("render_size", li), ("text_source", s), ("cut_at_heading", b),
                         ("pivot", s), ("agreed_share", f32), ("tokens", i32), ("grade_counts", s)],
         "page_text": key + [("issue", s), ("year", i16), ("text", s)],
         "tokens": key + [("i", i32), ("text", s), ("grade", s), ("reader", s), ("basis", s), ("families", ls),
                          ("box", li), ("box_source", s), ("conf", i16), ("hyphen", s)],
         "readings": key + [("reader", s), ("n", i16), ("text", s), ("status", s), ("cut_at_heading", b), ("source", s)],
-        "tesseract_words": key + [("i", i32), ("text", s), ("conf", f32), ("box", li), ("block", i16), ("par", i16),
+        "tesseract_words": key + [("i", i32), ("text", s), ("conf", f64), ("box", li), ("block", i16), ("par", i16),
                                   ("line", i16)],
         "lines": key + [("i", i32), ("id", s), ("tesseract_key", li), ("verdict", s), ("box_200", li),
-                        ("level_box_200", li), ("box_300", li), ("rect_300", lf), ("source", s), ("ncc", f32),
+                        ("level_box_200", lf), ("box_300", lf), ("rect_300", lf), ("source", s), ("ncc", f64),
                         ("width", i32), ("height", i32), ("text", s), ("conf", pa.list_(i16)), ("start_frame", li),
                         ("width_48", i32), ("skip", s)],
     }
@@ -66,13 +66,13 @@ def _coerce(r, sch):
         t = str(f.type)
         if t in ("int16", "int32", "int64"):
             v = int(v)
-        elif t == "float":
+        elif t in ("float", "double"):
             v = float(v)
         elif t == "string" and not isinstance(v, str):
             v = json.dumps(v, ensure_ascii=False, sort_keys=True)
         elif t.startswith("list<item: int"):
             v = [int(round(x)) for x in v]
-        elif t.startswith("list<item: float"):
+        elif t.startswith(("list<item: float", "list<item: double")):
             v = [float(x) for x in v]
         out[f.name] = v
     return out

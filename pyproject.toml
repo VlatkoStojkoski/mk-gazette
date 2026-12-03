@@ -17,7 +17,7 @@ dependencies = [
     "rapidfuzz==3.14.7",
     "pyarrow==26.0.1",
     "duckdb==2.0.1",
-    "huggingface_hub>=0.26",
+    "huggingface_hub>=0.34",
 ]
 
 [project.optional-dependencies]

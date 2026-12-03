@@ -22,8 +22,10 @@ Data and models: [huggingface.co/datasets/vlatkostoj/mk-gazette](https://hugging
 ```bash
 pip install -e .                       # Python 3.12
 gz fetch --years 1995 --dest work      # the 1995 issues, from the dataset, checked against the manifest
-python -m mkgazette.bench all --truth <truth dir> --bench <bench dir> --out results/bench   # every benchmark table
+hf download vlatkostoj/mk-gazette --repo-type dataset --include "truth/*" "bench/*" --local-dir hf
+python -m mkgazette.bench all --truth hf/truth --bench hf/bench --out results/bench   # every benchmark table
 python case-study/build.py             # the case study from the result files
+git diff --stat results/               # nothing changes
 ```
 
 Reading the text without running anything: the dataset's Parquet tables (`page_text`, `tokens`, `readings`, `lines`,

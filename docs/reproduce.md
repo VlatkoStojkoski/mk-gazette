@@ -8,15 +8,19 @@ Every table in `results/` and every number in the case study is computed from pu
 
 ```bash
 pip install -e .
-huggingface-cli download vlatkostoj/mk-gazette --repo-type dataset --include "truth/*" "bench/*" --local-dir hf
+hf download vlatkostoj/mk-gazette --repo-type dataset --include "truth/*" "bench/*" --local-dir hf
 python -m mkgazette.bench all --truth hf/truth --bench hf/bench --out results/bench
 python case-study/build.py
 git diff --stat results/            # nothing should change
 ```
 
-To check the graded text itself, regrade any pages from the published readings: `corpus.read_page` takes a page's
-readings, Tesseract words and line record from the tables `readings`, `tesseract_words` and `lines`, and gives the
-same tokens as the `tokens` table.
+To check the graded text itself, grade the pages again from the published tables (`readings`, `tesseract_words`,
+`lines`, `pages`) and compare with `tokens` and `page_text`; no PDF or model is needed:
+
+```bash
+hf download vlatkostoj/mk-gazette --repo-type dataset --include "data/*/1995.parquet" --local-dir hf
+gz verify --data hf/data --year 1995      # 1,717 pages: every token and every page text equal
+```
 
 ## 2. Re-read the benchmark pages (one GPU, under an hour)
 
