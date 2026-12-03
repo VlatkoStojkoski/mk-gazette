@@ -11,9 +11,12 @@ data/<table>/<year>.parquet          the tables below, one file per table and ye
 search/search.sqlite                 full-text search over page_text (SQLite FTS5, trigram)
 truth/                               the truth set: lines.jsonl, crops/<id>.png, held_out_tokens.jsonl
 bench/                               the benchmark pages and every reader's readings of them
-models/line_reader/, models/page_reader/   the two models we trained (also as separate model repositories)
+models/tess_ft/                      Tesseract fine-tuned per print era (1945-2001), with SHA256SUMS
 train/                               the lists of training lines and pages, with their labels
 ```
+
+The two models we trained are model repositories of their own: `vlatkostoj/mk-gazette-line-reader` (CTC, CPU) and
+`vlatkostoj/mk-gazette-page-reader` (Qwen3.5-2B, one GPU).
 
 `<series>` is one of `fem nrm srm rm rsm` (the republic's gazette under each state's name) and `fnrj sfrj` (the
 Macedonian edition of the federal Yugoslav gazette); an issue id is `<series>-<year>-<number:03d>`.

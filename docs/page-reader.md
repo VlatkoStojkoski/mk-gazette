@@ -40,6 +40,10 @@ The model is seven files (`page_reader.MODEL_FILES`, 4.4 GB in all, almost all o
 one folder; the reader checks their sizes and SHA-256 before it loads them (`hash_weights=False` checks the weights'
 size only, and skips hashing 4.4 GB).
 
+```bash
+huggingface-cli download vlatkostoj/mk-gazette-page-reader --local-dir models/page_reader
+```
+
 ```python
 from mkgazette import page_reader, render, validators
 

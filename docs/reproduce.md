@@ -26,8 +26,8 @@ gz fetch --issues $(python -c "import json;print(' '.join(sorted({p['issue'] for
 
 - **Render and classical readers:** `mkgazette.render.render_page`, `mkgazette.witness`. For byte-identical Tesseract
   output use the containers in `reproduce/containers` (Tesseract's words depend on its exact build).
-- **Line reader** (CPU, `pip install -e .[lines]`): `mkgazette.line_reader.read_page` with the model from the dataset's
-  `models/line_reader`. Same text as published.
+- **Line reader** (CPU, `pip install -e .[lines]`): `mkgazette.line_reader.read_page` with the model
+  `vlatkostoj/mk-gazette-line-reader`. Same text as published.
 - **Page reader** (one GPU, `pip install -e .[page_reader]`, see `docs/page-reader.md`): same text on most pages; GPU
   batching in bf16 is not bit-exact.
 
