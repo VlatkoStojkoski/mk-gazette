@@ -424,7 +424,7 @@ def cp_upper(k, n, conf=0.975):
             lo = mid
         else:
             hi = mid
-    return hi
+    return round(hi, 9)  # libm's lgamma/exp differ in the last bits between x86-64 and ARM; 9 places keep the CSVs identical
 
 
 def upper(x):
