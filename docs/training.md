@@ -122,9 +122,13 @@ Per group:
 | mod | 128,461 | 153,071 |
 | modx | 0 | 0 |
 
-**Seeds and inputs.** Every choice by hash is salted with a seed string. The shipped set's seed string is not in this repository.
-The default seed draws a different set, made the same way. Rebuilding the shipped set exactly takes that seed and the same
-stored readings.
+**Advertisement pages.** The draw did not leave out the advertisements part (Огласен дел), whose notices name private persons.
+331,002 training lines (17.5%) come from pages inside an advertisements part or on the page just before one: 302,141 inside, 28,861
+on the page before. 195,043 of them are born-digital exact pairs, 46% of that group. The published training list leaves those
+pages out.
+
+**Seeds and inputs.** Every choice by hash is salted with a seed string. The shipped set's seed string is not in this repository;
+the shipped set itself is published as a list of lines instead. The default seed draws a different set, made the same way.
 
 ### Settings (`train/line_reader.json`)
 
@@ -265,6 +269,9 @@ The earlier 0.8B reader was itself trained on born-digital pairs and on ABBYY pa
 
 - Each image is the page drawn in grey at 200 dpi, turned upright, and shrunk so that its long side is at most 1,540 px.
 - Targets are cut at 3,000 tokens; 230 examples were cut.
+
+**Advertisement pages.** 729 of the 7,480 examples (9.7%) are pages inside an advertisements part or just before one: 348 born-digital
+pairs and 381 scanned pages. The published list leaves them out.
 
 **Seeds.** As for the line reader, the shipped draw's salt strings are not in this repository.
 
