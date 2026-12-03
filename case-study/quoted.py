@@ -8,6 +8,8 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# the headline figures leave out the truth tokens with no single right answer (see docs/benchmarks.md)
+HEADLINE = "left out"
 RES = HERE.parent / "results"
 MAN = HERE.parent / "data" / "manifest"
 
@@ -45,11 +47,11 @@ def main():
     for r in rows(RES / "bench" / "page_readers.csv"):
         if r["subset"] == "all" and r["set"] == "all" and r["half"] == "both" and r["by"] == "pooled":
             pr.setdefault(r["held_out_tokens"], {})[r["reader"]] = r
-    n["wer"] = {k: pct(v["wer_v"]) for k, v in pr["counted"].items()}
-    n["wer_held_out"] = {k: pct(v["wer_v"]) for k, v in pr["left out"].items()}
+    n["wer"] = {k: pct(v["wer_v"]) for k, v in pr[HEADLINE].items()}
+    n["wer_counted"] = {k: pct(v["wer_v"]) for k, v in pr["counted"].items()}
 
     n["cer_old"] = {r["reader"]: pct(r["cer_all_v"], 2) for r in rows(RES / "bench" / "page_readers.csv")
-                    if r["held_out_tokens"] == "counted" and r["subset"] == "all" and r["set"] == "all" and r["half"] == "test"
+                    if r["held_out_tokens"] == HEADLINE and r["subset"] == "all" and r["set"] == "all" and r["half"] == "test"
                     and r["by"] == "era" and r["group"] == "old_1945_1989"}
     sp = {r["reader"]: r for r in rows(RES / "bench" / "speed.csv")}
     n["gpu_s"] = {k: f"{float(v['gpu_seconds_per_page']):.2f}" for k, v in sp.items()}
@@ -57,7 +59,7 @@ def main():
 
     lr = {}
     for r in rows(RES / "bench" / "line_readers.csv"):
-        if r["held_out_tokens"] == "counted" and r["group"].startswith("test "):
+        if r["held_out_tokens"] == HEADLINE and r["group"].startswith("test "):
             lr.setdefault(r["reader"], {})[r["group"][5:]] = pct(r["cer_v"], 2)
     n["line_cer"] = lr
 

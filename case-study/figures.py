@@ -17,6 +17,8 @@ import matplotlib.ticker  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
+# the headline figures leave out the truth tokens with no single right answer (see docs/benchmarks.md)
+HEADLINE = "left out"
 ROOT = HERE.parent
 RES = ROOT / "results"
 OUT = HERE / "out"
@@ -61,7 +63,7 @@ def save(fig, name):
 def page_readers(era="pooled", half="both"):
     by = "pooled" if era == "pooled" else "era"
     return {r["reader"]: r for r in rows(RES / "bench" / "page_readers.csv")
-            if r["held_out_tokens"] == "counted" and r["subset"] == "all" and r["set"] == "all" and r["half"] == half
+            if r["held_out_tokens"] == HEADLINE and r["subset"] == "all" and r["set"] == "all" and r["half"] == half
             and r["by"] == by and r["group"] == era}
 
 
@@ -114,7 +116,7 @@ def fig_speed():
 
 def fig_lines():
     """Line readers on the truth crops of the test half, character error by era."""
-    lr = [r for r in rows(RES / "bench" / "line_readers.csv") if r["held_out_tokens"] == "counted"]
+    lr = [r for r in rows(RES / "bench" / "line_readers.csv") if r["held_out_tokens"] == HEADLINE]
     eras = [("old_1945_1989", "1945–89"), ("old_1990_2001", "1990–2001"), ("modern_2002on", "2002 on")]
     readers = [("line_reader", "line reader (ours)", OURS), ("tess_ft-psm7", "Tesseract fine-tuned (ours)", OPEN),
                ("macedonian-ocr-v8", "public base model", CLASSIC), ("tesseract-psm7", "Tesseract", "#c7cbd2")]
@@ -168,7 +170,7 @@ def fig_joined():
 
 def fig_grades():
     """The grader on the truth pages: where tokens land, and how often agreed tokens are wrong, by era."""
-    g = {(r["era"], r["half"]): r for r in rows(RES / "bench" / "grader.csv") if r["held_out_tokens"] == "counted"}
+    g = {(r["era"], r["half"]): r for r in rows(RES / "bench" / "grader.csv") if r["held_out_tokens"] == HEADLINE}
     eras = [("old_1945_1989", "1945–89"), ("old_1990_2001", "1990–2001"), ("modern_2002on", "2002 on")]
     parts = [("agreed", OURS), ("disputed", OPEN), ("single", "#c7cbd2"), ("missing", HOSTED)]
     fig, ax = plt.subplots(figsize=(6.3, 1.7))
