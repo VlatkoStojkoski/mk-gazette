@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this corpus, its tables or its models, please cite it as below."
+title: "mk-gazette: the Official Gazette of North Macedonia, 1945-2025"
+abstract: "Every free issue of the Official Gazette of North Macedonia (Службен весник), 1945-2025, its text read and graded word by word, two OCR models trained on it, and the pipeline that makes it."
+type: software
+authors:
+  - name: "The mk-gazette authors"
+version: 1.0.0
+date-released: 2026-12-04
+license: Apache-2.0
+repository-code: "https://github.com/VlatkoStojkoski/mk-gazette"
+url: "https://huggingface.co/datasets/vlatkostoj/mk-gazette"
+keywords:
+  - ocr
+  - official gazette
+  - North Macedonia
+  - Macedonian
+  - Cyrillic
+  - historical documents

@@ -1,13 +1,14 @@
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "mk-gazette"
-version = "1.0.0.dev0"
+version = "1.0.0"
 description = "The Official Gazette of North Macedonia, 1945-2025: every free issue, read and graded token by token"
 readme = "README.md"
-license = {text = "Apache-2.0"}
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "pymupdf==2.1",
@@ -19,6 +20,12 @@ dependencies = [
     "duckdb==2.0.1",
     "huggingface_hub>=0.34",
 ]
+
+[project.urls]
+Repository = "https://github.com/VlatkoStojkoski/mk-gazette"
+Dataset = "https://huggingface.co/datasets/vlatkostoj/mk-gazette"
+"Line reader" = "https://huggingface.co/vlatkostoj/mk-gazette-line-reader"
+"Page reader" = "https://huggingface.co/vlatkostoj/mk-gazette-page-reader"
 
 [project.optional-dependencies]
 # the CPU witness indra-ocr (its weights carry a modified OpenRAIL-M licence; see docs)

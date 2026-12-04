@@ -48,7 +48,7 @@ Reading the text without running anything: the dataset's Parquet tables (`page_t
 | Benchmarks | `python -m mkgazette.bench all` | `bench/` | every reader and the grader against the truth set |
 | Training | | `train/` | the data recipes and fine-tunes of both models, as run |
 
-Every stage was checked against the outputs of the private run it was ported from; the checks are summarised in
+Every stage was checked against the outputs of the earlier run it was ported from; the checks are summarised in
 [docs/fidelity.md](docs/fidelity.md). To reproduce the results at three levels of effort, see
 [docs/reproduce.md](docs/reproduce.md).
 
@@ -79,3 +79,7 @@ Code: Apache-2.0. Truth set, readings and graded text: CC BY 4.0. The line reade
 (Apache-2.0). Part of both models' training labels are outputs of Claude Haiku 5.5 and other models
 ([docs/training.md](docs/training.md)). The PDFs are the publisher's, as published at
 <https://slvesnik.com.mk/besplaten-pristap-do-izdanija.nspx>.
+
+## Citation
+
+Cite with [CITATION.cff](CITATION.cff) (GitHub's *Cite this repository* reads it).

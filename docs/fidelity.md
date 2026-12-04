@@ -1,8 +1,8 @@
 # Fidelity: does this code reproduce what was run?
 
-The corpus was first read by a private research pipeline, built over five weeks with many experiments around it. This
+The corpus was first read by an earlier research pipeline, with many experiments around it. This
 repository is a clean rewrite of the parts that made the final outputs. Each stage was checked by running the public code
-on a sample of 29 issues (548 pages, every page class and era) and comparing its output with what the private pipeline
+on a sample of 29 issues (548 pages, every page class and era) and comparing its output with what the earlier pipeline
 stored, field by field.
 
 | Stage | Compared | Result |
@@ -22,13 +22,13 @@ stored, field by field.
 | Grading again from the published tables (`gz verify`), on fresh x86-64 and ARM machines | 1948, 1962, 1977, 1995, 2001, 2009, 2015, 2024: 53,671 read pages, 24,925,184 tokens | every token and page text identical |
 | The README's quick start on fresh x86-64 and ARM machines (clean clone, packages from PyPI, data from the dataset) | every benchmark table and the case study's numbers | every file in `results/` identical |
 | Line reader on a fresh x86-64 machine, from the published model and tables | 40 pages of 1995, 5,106 lines | every render and every line's text identical; 2 lines' confidences differ by 1 per mille |
-| Benchmarks | every published table of the private run | identical on the original truth set (one table differed only because it had been scored under an older comparison rule) |
+| Benchmarks | every published table of the earlier run | identical on the original truth set (one table differed only because it had been scored under an older comparison rule) |
 | Training data recipes | line labels of 1,512 pages; the draw of 1.49 million lines; the page reader's 7,480 examples | identical |
 | Training settings | both models | field by field identical to the stored configurations |
 
 ## Deliberate differences
 
-- **Born-digital text is per page.** The private pipeline stored typed text per act (an act's blocks, a paragraph that
+- **Born-digital text is per page.** The earlier pipeline stored typed text per act (an act's blocks, a paragraph that
   runs over a page break placed on the page where it starts). Here a page's text is that page's own lines, in reading
   order, with the same character fixes.
 - **The word lists** used to decide line-end hyphens are rebuilt from the typed pages outside the advertisements part.
